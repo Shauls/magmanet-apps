@@ -336,7 +336,7 @@
   // the site works the same when the beacon fails. See docs/attribution.md.
   var mgMeta = function (n) { var m = $('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
   var statsApi = mgMeta('mg-api'), statsPage = mgMeta('mg-page');
-  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|email|uptodown|apkpure|play|appstore|github|home|collection|referral|other)$/;
+  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|email|uptodown|apkpure|play|appstore|github|home|collection|guide|referral|other)$/;
   var statsOff = !statsApi || !statsPage || navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
     navigator.globalPrivacyControl === true || navigator.webdriver === true ||
     /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent || '');
