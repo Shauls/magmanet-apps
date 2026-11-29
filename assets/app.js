@@ -326,4 +326,92 @@
       sx = sy = null;
     });
   }
+
+  /* ---------- anonymous source stats ---------- */
+  // Where visits and downloads come from: one tiny beacon per page view and per
+  // outbound click (APK, Google Play, App Store) to the Magmanet API, with the page,
+  // the traffic source (?src= / utm_source, else the referrer's category), the device
+  // class and the site language. No cookies, no ids, nothing personal; the server keeps
+  // only daily counters. Skipped for Do Not Track / Global Privacy Control and bots, and
+  // the site works the same when the beacon fails. See docs/attribution.md.
+  var mgMeta = function (n) { var m = $('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
+  var statsApi = mgMeta('mg-api'), statsPage = mgMeta('mg-page');
+  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|email|uptodown|apkpure|play|appstore|github|home|collection|referral|other)$/;
+  var statsOff = !statsApi || !statsPage || navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
+    navigator.globalPrivacyControl === true || navigator.webdriver === true ||
+    /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent || '');
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function srcFromReferrer() {
+    var h = '';
+    try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) { h = ''; }
+    if (!h) return 'direct';
+    if (h === location.hostname) return ''; // moving around the site: keep the visit's source
+    var rules = [
+      [/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|ecosia\.org|baidu\.com|search\.brave\.com|startpage\.com|qwant\.com)$/, 'search'],
+      [/(^|\.)(whatsapp\.com|wa\.me)$/, 'whatsapp'], [/(^|\.)(t\.me|telegram\.org|telegram\.me)$/, 'telegram'],
+      [/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'],
+      [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)(t\.co|twitter\.com|x\.com)$/, 'twitter'],
+      [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'], [/(^|\.)reddit\.com$/, 'reddit'],
+      [/(^|\.)uptodown\.(com|net)$/, 'uptodown'], [/(^|\.)apkpure\.(com|net)$/, 'apkpure'],
+      [/^play\.google\.com$/, 'play'], [/^(apps|itunes)\.apple\.com$/, 'appstore'], [/(^|\.)github\.com$/, 'github'],
+      [/(^|\.)(mail\.google\.com|outlook\.(live|office)\.com|mail\.yahoo\.com)$/, 'email']
+    ];
+    for (var i = 0; i < rules.length; i++) if (rules[i][0].test(h)) return rules[i][1];
+    return 'referral';
+  }
+  function statsSource() {
+    var q = null, s = '';
+    try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+    if (q) s = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
+    if (s) {
+      // Drop the tag from the address bar, so a link copied from here isn't counted
+      // under the same source again.
+      try {
+        ['src', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { q.delete(k); });
+        var rest = q.toString();
+        history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+      } catch (e) {}
+      return KNOWN_SRC.test(s) ? s : 'other';
+    }
+    if (/^#(j|c)=/.test(location.hash)) return 'invite';
+    return srcFromReferrer();
+  }
+  // The visit's source: the landing page's, kept for the rest of the tab's session
+  // (a direct or internal page load keeps it; a new external source replaces it).
+  var statsSrc = statsSource(), keptSrc = sess('mg-src');
+  if (!statsSrc || (statsSrc === 'direct' && keptSrc)) statsSrc = keptSrc || 'direct';
+  sess('mg-src', statsSrc);
+  var ua = navigator.userAgent || '';
+  var statsDevice = /Android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios' : 'desktop';
+  function track(ev, page) {
+    if (statsOff) return;
+    try {
+      var body = JSON.stringify({ p: page || statsPage, e: ev, s: statsSrc, d: statsDevice, l: isEn() ? 'en' : 'he' });
+      var url = statsApi + '/v1/site/event';
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+      if (window.fetch) fetch(url, { method: 'POST', body: body, mode: 'no-cors', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+    } catch (e) {}
+  }
+  // Google Play passes this to the app (Play Install Referrer), so Play installs can be
+  // counted by source too.
+  function playUrl(u) {
+    if (!/^https:\/\/play\.google\.com\/store\/apps\/details\?/.test(u || '')) return u;
+    var base = u.replace(/&referrer=[^&]*/, '');
+    var ref = 'utm_source=' + statsSrc + '&utm_medium=site&utm_campaign=' + (statsPage || 'site');
+    return base + '&referrer=' + encodeURIComponent(ref);
+  }
+  $$('a[data-out="play"]').forEach(function (a) { a.setAttribute('href', playUrl(a.getAttribute('href'))); });
+  var goStore = $('#goStore');
+  if (goStore && goStore.getAttribute('data-play')) goStore.setAttribute('data-play', playUrl(goStore.getAttribute('data-play')));
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-out]') : null;
+    if (a) track(a.getAttribute('data-out'), a.getAttribute('data-app'));
+  }, true);
+  // The store redirect card (phones on app pages in an official store) calls this.
+  window.mgGo = function (kind, url) {
+    track(kind);
+    location.href = kind === 'play' ? playUrl(url) : url;
+  };
+  track('view');
 })();
