@@ -337,24 +337,49 @@
   var mgMeta = function (n) { var m = $('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
   var statsApi = mgMeta('mg-api'), statsPage = mgMeta('mg-page');
   var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|email|uptodown|apkpure|play|appstore|github|home|collection|guide|referral|other)$/;
-  var statsOff = !statsApi || !statsPage || navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
-    navigator.globalPrivacyControl === true || navigator.webdriver === true ||
-    /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent || '');
+  // Common spellings of tagged links -> the canonical source. Same table as the server's
+  // site_stats.SOURCE_ALIASES (test_build.py checks they match), applied here so the beacon
+  // and the Play install referrer both carry the canonical name.
+  var SRC_ALIAS = {
+    google: 'search', bing: 'search', duckduckgo: 'search', organic: 'search',
+    wa: 'whatsapp', fb: 'facebook', ig: 'instagram', x: 'twitter', tg: 'telegram',
+    googleplay: 'play', playstore: 'play', apple: 'appstore', ios: 'appstore',
+    mail: 'email', newsletter: 'email', app: 'share', inapp: 'share',
+    none: 'direct'
+  };
+  // Android apps that open our links send android-app://<package> as the referrer.
+  var APP_REFERRERS = {
+    'com.google.android.googlequicksearchbox': 'search', 'com.google.android.gm': 'email',
+    'com.microsoft.office.outlook': 'email', 'com.whatsapp': 'whatsapp', 'com.whatsapp.w4b': 'whatsapp',
+    'org.telegram.messenger': 'telegram', 'com.facebook.katana': 'facebook', 'com.facebook.orca': 'facebook',
+    'com.facebook.lite': 'facebook', 'com.instagram.android': 'instagram', 'com.zhiliaoapp.musically': 'tiktok',
+    'com.twitter.android': 'twitter', 'com.google.android.youtube': 'youtube', 'com.reddit.frontpage': 'reddit'
+  };
+  // Do Not Track / Global Privacy Control: no beacon and no source on Play links.
+  var noTrack = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  var statsOff = !statsApi || !statsPage || noTrack || navigator.webdriver === true ||
+    /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|^whatsapp\//i.test(navigator.userAgent || '');
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function srcFromReferrer() {
-    var h = '';
-    try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) { h = ''; }
+    var h = '', proto = '';
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      if (r) { proto = r.protocol; h = r.hostname.toLowerCase().replace(/^www\./, ''); }
+    } catch (e) { h = ''; }
     if (!h) return 'direct';
+    if (proto === 'android-app:') return APP_REFERRERS[h] || 'referral';
+    if (proto !== 'http:' && proto !== 'https:') return 'referral';
     if (h === location.hostname) return ''; // moving around the site: keep the visit's source
     var rules = [
-      [/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|ecosia\.org|baidu\.com|search\.brave\.com|startpage\.com|qwant\.com)$/, 'search'],
+      [/(^|\.)(mail\.google\.com|outlook\.(live|office)\.com|mail\.yahoo\.com)$/, 'email'],
+      [/^play\.google\.com$/, 'play'],
+      [/(^|\.)(google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})|bing\.com|duckduckgo\.com|yahoo\.com|yandex\.[a-z]+|ecosia\.org|baidu\.com|search\.brave\.com|startpage\.com|qwant\.com)$/, 'search'],
       [/(^|\.)(whatsapp\.com|wa\.me)$/, 'whatsapp'], [/(^|\.)(t\.me|telegram\.org|telegram\.me)$/, 'telegram'],
       [/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'],
       [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)(t\.co|twitter\.com|x\.com)$/, 'twitter'],
       [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'], [/(^|\.)reddit\.com$/, 'reddit'],
       [/(^|\.)uptodown\.(com|net)$/, 'uptodown'], [/(^|\.)apkpure\.(com|net)$/, 'apkpure'],
-      [/^play\.google\.com$/, 'play'], [/^(apps|itunes)\.apple\.com$/, 'appstore'], [/(^|\.)github\.com$/, 'github'],
-      [/(^|\.)(mail\.google\.com|outlook\.(live|office)\.com|mail\.yahoo\.com)$/, 'email']
+      [/^(apps|itunes)\.apple\.com$/, 'appstore'], [/(^|\.)github\.com$/, 'github']
     ];
     for (var i = 0; i < rules.length; i++) if (rules[i][0].test(h)) return rules[i][1];
     return 'referral';
@@ -371,6 +396,7 @@
         var rest = q.toString();
         history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
       } catch (e) {}
+      if (Object.prototype.hasOwnProperty.call(SRC_ALIAS, s)) s = SRC_ALIAS[s];
       return KNOWN_SRC.test(s) ? s : 'other';
     }
     if (/^#(j|c)=/.test(location.hash)) return 'invite';
@@ -395,7 +421,9 @@
   }
   // Google Play passes this to the app (Play Install Referrer), so Play installs can be
   // counted by source too.
+  // With Do Not Track / Global Privacy Control: the plain store link.
   function playUrl(u) {
+    if (noTrack) return u;
     if (!/^https:\/\/play\.google\.com\/store\/apps\/details\?/.test(u || '')) return u;
     var base = u.replace(/&referrer=[^&]*/, '');
     var ref = 'utm_source=' + statsSrc + '&utm_medium=site&utm_campaign=' + (statsPage || 'site');

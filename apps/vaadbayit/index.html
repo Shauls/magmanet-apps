@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=831177116f">
+<link rel="stylesheet" href="../../assets/style.css?v=56498e7fa5">
 <script>(function(){var d=document.documentElement,l='he',t='';try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='he'){l=q;localStorage.setItem('mg-lang',q)}else{l=localStorage.getItem('mg-lang')||'he'}t=localStorage.getItem('mg-theme')||''}catch(e){}if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('en')}if(t)d.setAttribute('data-theme',t)})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","@id":"https://apps.magmanet.app/apps/vaadbayit/#app","name":"ועד בית","alternateName":"Building Committee","description":"הקופה של הבניין, שקופה לכל הדיירים.. חבר ועד פותח בניין ומזמין את הדיירים בקוד, בלי הרשמה ובלי מספר טלפון","applicationCategory":"UtilitiesApplication","genre":"פרודוקטיביות","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"image":"https://apps.magmanet.app/img/icons/vaadbayit-512.png","url":"https://apps.magmanet.app/apps/vaadbayit/","inLanguage":["he","en"],"author":{"@type":"Organization","name":"Magmanet","url":"https://apps.magmanet.app/"},"publisher":{"@type":"Organization","name":"Magmanet","url":"https://apps.magmanet.app/"},"downloadUrl":"https://apps.magmanet.app/apps/vaadbayit/","isAccessibleForFree":true,"softwareVersion":"1.0.0","dateModified":"2026-11-23","screenshot":["https://apps.magmanet.app/img/shots/vaadbayit/1-full.webp","https://apps.magmanet.app/img/shots/vaadbayit/2-full.webp","https://apps.magmanet.app/img/shots/vaadbayit/3-full.webp"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"בית","item":"https://apps.magmanet.app/"},{"@type":"ListItem","position":2,"name":"פרודוקטיביות","item":"https://apps.magmanet.app/?cat=productivity"},{"@type":"ListItem","position":3,"name":"ועד בית","item":"https://apps.magmanet.app/apps/vaadbayit/"}]}</script>
 </head>
@@ -140,7 +140,7 @@
   <div class="card-body">
     <h3><a class="stretch" href="../../apps/scansign/"><span class="t-he">סריקה וחתימה</span><span class="t-en" lang="en">Scan &amp; Sign</span></a></h3>
     <p class="tagline"><span class="t-he">מסמך מצולם ל-PDF נקי וחתום, בלי להעלות אותו לשום מקום.</span><span class="t-en" lang="en">From a photo to a clean, signed PDF, without uploading it anywhere.</span></p>
-    <div class="card-meta"><span class="cat-label">✅ <span class="t-he">פרודוקטיביות</span><span class="t-en" lang="en">Productivity</span></span></div>
+    <div class="card-meta"><span class="cat-label">✅ <span class="t-he">פרודוקטיביות</span><span class="t-en" lang="en">Productivity</span></span><span class="store-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg>Google Play</span></div>
   </div>
   <a class="btn btn-sm dl" href="https://github.com/Shauls/magmanet-apps/releases/download/scansign/ScanSign.apk" data-out="apk" data-app="scansign" aria-label="הורדה סריקה וחתימה" data-aria-label-he="הורדה סריקה וחתימה" data-aria-label-en="Download Scan &amp; Sign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span class="t-he">הורדה</span><span class="t-en" lang="en">Download</span></a>
 </article><article class="card compact" style="--accent:#ae740e">
@@ -180,8 +180,8 @@
 <script>(function(){var s=document.getElementById('invite');if(!s)return;
 var h=(location.hash||'').slice(1),m,k,v,x='',shown;
 if((m=/^j=([A-Za-z2-9]{3})-?([A-Za-z2-9]{3})((?:&[a-z]{1,8}=[A-Za-z0-9]{1,16})*)$/.exec(h))){k='j';v=(m[1]+'-'+m[2]).toUpperCase();x=m[3];if(!/^[A-Z2-9]{3}-[A-Z2-9]{3}$/.test(v))k=''}
-else if((m=/^c=(.{3,4000})$/.exec(h))){try{v=decodeURIComponent(m[1]).trim()}catch(e){v=''}
-if(/^[\x21-\x7e]{3,3000}$/.test(v))k='c'}
+else if((m=/^c=(.{3,12000})$/.exec(h))){try{v=decodeURIComponent(m[1]).trim()}catch(e){v=''}
+if(/^[\x21-\x7e]{3,4000}$/.test(v))k='c'}
 if(!k)return;
 shown=v.length>40?v.slice(0,36)+'\u2026':v;
 var app=s.getAttribute('data-app'),pkg=s.getAttribute('data-pkg'),o=document.getElementById('inviteOpen'),cp=document.getElementById('inviteCopy');
@@ -212,6 +212,6 @@ cp.addEventListener('click',function(){copy(function(){var l=document.documentEl
   </div>
   <div class="wrap copy">© 2026 Magmanet</div>
 </footer>
-<script src="../../assets/app.js?v=831177116f" defer></script>
+<script src="../../assets/app.js?v=56498e7fa5" defer></script>
 </body>
 </html>

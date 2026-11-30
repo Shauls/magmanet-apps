@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=831177116f">
+<link rel="stylesheet" href="../../assets/style.css?v=56498e7fa5">
 <script>(function(){var d=document.documentElement,l='he',t='';try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='he'){l=q;localStorage.setItem('mg-lang',q)}else{l=localStorage.getItem('mg-lang')||'he'}t=localStorage.getItem('mg-theme')||''}catch(e){}if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('en')}if(t)d.setAttribute('data-theme',t)})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","@id":"https://apps.magmanet.app/apps/hidehouse/#app","name":"מחבואים בבית: הופכים לחפץ","alternateName":"Hide House: Hide as a Teapot","description":"הופכים לקומקום. לא זזים. לא צוחקים. מחבואים בבית תלת־ממדי, לבד או עם חברים.. מחבואים בבית תלת־ממדי נעים: סלון, מטבח, חדר ילדים, מוסך וגינה, עם רהיטים ו־21 סוגי חפצים","applicationCategory":"GameApplication","genre":"משחקים וחידונים","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"image":"https://apps.magmanet.app/img/icons/hidehouse-512.png","url":"https://apps.magmanet.app/apps/hidehouse/","inLanguage":["he","en","fr"],"author":{"@type":"Organization","name":"Magmanet","url":"https://apps.magmanet.app/"},"publisher":{"@type":"Organization","name":"Magmanet","url":"https://apps.magmanet.app/"},"downloadUrl":"https://apps.magmanet.app/apps/hidehouse/","isAccessibleForFree":true,"softwareVersion":"1.0.1","dateModified":"2026-11-29","screenshot":["https://apps.magmanet.app/img/shots/hidehouse/1-full.webp","https://apps.magmanet.app/img/shots/hidehouse/2-full.webp","https://apps.magmanet.app/img/shots/hidehouse/3-full.webp","https://apps.magmanet.app/img/shots/hidehouse/4-full.webp"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"בית","item":"https://apps.magmanet.app/"},{"@type":"ListItem","position":2,"name":"משחקים וחידונים","item":"https://apps.magmanet.app/?cat=games"},{"@type":"ListItem","position":3,"name":"מחבואים בבית: הופכים לחפץ","item":"https://apps.magmanet.app/apps/hidehouse/"}]}</script>
 </head>
@@ -195,8 +195,8 @@
 <script>(function(){var s=document.getElementById('invite');if(!s)return;
 var h=(location.hash||'').slice(1),m,k,v,x='',shown;
 if((m=/^j=([A-Za-z2-9]{3})-?([A-Za-z2-9]{3})((?:&[a-z]{1,8}=[A-Za-z0-9]{1,16})*)$/.exec(h))){k='j';v=(m[1]+'-'+m[2]).toUpperCase();x=m[3];if(!/^[A-Z2-9]{3}-[A-Z2-9]{3}$/.test(v))k=''}
-else if((m=/^c=(.{3,4000})$/.exec(h))){try{v=decodeURIComponent(m[1]).trim()}catch(e){v=''}
-if(/^[\x21-\x7e]{3,3000}$/.test(v))k='c'}
+else if((m=/^c=(.{3,12000})$/.exec(h))){try{v=decodeURIComponent(m[1]).trim()}catch(e){v=''}
+if(/^[\x21-\x7e]{3,4000}$/.test(v))k='c'}
 if(!k)return;
 shown=v.length>40?v.slice(0,36)+'\u2026':v;
 var app=s.getAttribute('data-app'),pkg=s.getAttribute('data-pkg'),o=document.getElementById('inviteOpen'),cp=document.getElementById('inviteCopy');
@@ -227,6 +227,6 @@ cp.addEventListener('click',function(){copy(function(){var l=document.documentEl
   </div>
   <div class="wrap copy">© 2026 Magmanet</div>
 </footer>
-<script src="../../assets/app.js?v=831177116f" defer></script>
+<script src="../../assets/app.js?v=56498e7fa5" defer></script>
 </body>
 </html>
