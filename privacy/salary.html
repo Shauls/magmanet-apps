@@ -22,7 +22,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>�
 <p>האפליקציה עובדת גם בלי אינטרנט, עם נתוני המס המובנים בה. היא מתחברת לרשת רק לארבע מטרות:</p>
 <ol>
 <li><strong>עדכון נתוני המס:</strong> לכל היותר פעם ביום, ובכל פעם שתלחצו "בדיקת עדכון נתונים".
-   - האפליקציה מורידה קובץ נתונים ציבורי מ-GitHub Pages (shauls.github.io). הקובץ כולל מדרגות מס, שיעורי ביטוח לאומי, תקרות וקישורים רשמיים.</li>
+   - האפליקציה מורידה קובץ נתונים ציבורי מ-GitHub Pages (apps.magmanet.app). הקובץ כולל מדרגות מס, שיעורי ביטוח לאומי, תקרות וקישורים רשמיים.</li>
 <li><strong>בדיקת גרסה חדשה:</strong> פעם ביום האפליקציה בודקת אם יש גרסה חדשה יותר בפנייה לשרת של Magmanet (באיחוד האירופי, אצל Contabo) — הבקשה כוללת רק את שם האפליקציה, מספר הגרסה שלה ודרך ההתקנה (מהאתר/מ-Google Play); השרת סופר בדיקות לפי אפליקציה וגרסה באופן מצטבר בלבד, ולא שומר מזהים או כתובת IP; אם השרת לא זמין, האפליקציה מורידה במקום זאת את קובץ הגרסאות הציבורי מ-GitHub Pages (GitHub עשוי לראות את כתובת ה-IP שלך).
    - אפשר לכבות את הבדיקה בהגדרות.</li>
 <li><strong>דפי מידע רשמיים:</strong> כשאתם בוחרים קישור במסך "מידע רשמי" או מקור של נתון, הדף נפתח בדפדפן בתוך האפליקציה.
@@ -32,6 +32,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>�
 <p>בסעיפים 1 ו-2 לא נשלח שום מידע עליכם או על המכשיר: לא נתוני שכר, לא מידע אישי ולא מזהים. בהורדה מ-GitHub Pages, כמו בכל בקשה ברשת, השרת יכול לראות את כתובת ה-IP של המכשיר.</p>
 <h2>נתוני שימוש אנונימיים</h2>
 <p>האפליקציה שולחת נתוני שימוש אנונימיים (פינג קצר פעם ביום; אירועי שימוש לכל היותר כמה פעמים ביום, במנות) בחיבור מוצפן (HTTPS) לשרת של Magmanet, שמאוחסן באיחוד האירופי (אצל Contabo), ולא ל-Google או לכל צד שלישי אחר. נשלחים: שם האפליקציה והגרסה שלה, גרסת Android, יצרן ודגם הטלפון (למשל Samsung SM-S911B; לא השם שנתתם לטלפון), השפה, דרך ההתקנה (מ-Google Play, מהאתר או ממקור אחר), מזהה התקנה אקראי, ואירועי שימוש אנונימיים (באילו מסכים ותכונות משתמשים ולכמה זמן). המזהה האקראי נוצר על ידי האפליקציה בזמן ההתקנה, והוא אינו מזהה של המכשיר. לא נשלח שום תוכן אישי (לא נתוני שכר ולא פרטי פרופיל).</p>
+<p>אם האפליקציה הותקנה מ-Google Play, הדיווח היומי הראשון שולח גם, פעם אחת, את תג המקור של הפניית ההתקנה: מילה קצרה שאומרת איזה קישור הוביל להתקנה (למשל "site", "share" או "uptodown"). שום דבר אחר מהפניית ההתקנה לא נשלח, והתג משמש רק כדי לספור אילו קישורים מביאים התקנות.</p>
 <p>בשרת המזהה עובר גיבוב (hash), וכתובת ה-IP לא נשמרת. הנתונים הגולמיים נמחקים אחרי 400 יום. הם משמשים רק לספירת משתמשים פעילים ולשיפור האפליקציה, אף פעם לא לפרסום או ליצירת פרופילים, ולעולם לא נמכרים או משותפים.</p>
 <p>השליחה פעילה כברירת מחדל. אפשר לכבות אותה בהגדרות ("שיתוף נתוני שימוש אנונימיים"). הכיבוי עוצר את השליחה מיד ומוחק מהטלפון את המזהה האקראי ואת אירועי השימוש שעוד לא נשלחו.</p>
 <h2>שיתוף שאתם יוזמים</h2>
@@ -57,6 +58,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>�
 <h2>English summary</h2>
 <ul>
 <li><strong>We collect only anonymous usage statistics.</strong> The app has no accounts, ads or tracking.</li>
+<li><strong>Google Play install source:</strong> if the app was installed from Google Play, the first daily ping also sends, once, a short tag saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the install referrer is sent.</li>
 <li><strong>Storage:</strong> salary figures, personal profiles (for credit points) and saved scenarios are kept only in the app's private storage. Uninstalling the app deletes them.</li>
 <li><strong>Internet, used for four things only:</strong></li>
 <li>downloading the public tax-rules file (at most once a day, or when you tap "check for data update");</li>

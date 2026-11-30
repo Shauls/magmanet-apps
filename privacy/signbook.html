@@ -38,6 +38,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <p>Invite, reminder and "send the book" messages contain the book's title, its invite code and a link to the app's page on the Magmanet apps site. PDFs and images of a book are made on your phone. All of these only go where you send them.</p>
 <h2>Anonymous usage statistics</h2>
 <p>Sign Book sends anonymous usage statistics over HTTPS to Magmanet's own server, hosted in the EU (Contabo), not to Google or any other third party: the app name and version, your Android version, your phone's manufacturer and model, your language, how the app was installed, a random install ID, and anonymous usage events (which screens and features are used, for example that a book was created or a page added). No book titles, pages or nicknames are sent with the statistics.</p>
+<p>If the app was installed from Google Play, the first daily ping also sends, once, the source tag of the Google Play install referrer: a short word saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the referrer is sent, and it is used only to count which links bring installs.</p>
 <p>On the server the ID is hashed and no IP address is stored. Raw data is deleted after 400 days. This is on by default; turn it off in Settings ("Share anonymous usage statistics"), which also deletes the random ID from your phone.</p>
 <h2>Permissions</h2>
 <ul>

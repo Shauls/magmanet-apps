@@ -54,6 +54,7 @@ you gave the phone), your language, how the app was installed (from Google Play,
 install ID, and anonymous usage events (which screens and features are used and for how long). The random ID is made by
 the app when it is installed; it is not a device identifier. No personal content is sent: <strong>never audio</strong>, no
 measurements of your voice, no notes, no scores and no codes.</p>
+<p>If the app was installed from Google Play, the first daily ping also sends, once, the source tag of the Google Play install referrer: a short word saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the referrer is sent, and it is used only to count which links bring installs.</p>
 <p>On the server the ID is hashed and no IP address is stored. Raw data is deleted after 400 days. It is used only to
 count active users and improve the app, never for advertising or profiling, and it is never sold or shared.</p>
 <p>This is on by default. You can turn it off in Settings ("Share anonymous usage statistics"). Turning it off stops

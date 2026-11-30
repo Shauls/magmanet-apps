@@ -20,6 +20,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 </ul>
 <h2>Anonymous usage statistics</h2>
 <p>Tax Refund Check sends anonymous usage statistics over HTTPS (a short daily ping, plus batched usage events) to Magmanet's own server in the EU (Contabo). They include the app name and version, Android version, phone manufacturer and model, language, how the app was installed, a random install ID, and which screens and features are used (for example "year checked" or "link opened"). They never include your answers, amounts, family details or anything you type. The ID is hashed on the server, no IP address is stored, and raw data is deleted after 400 days. The data is never used for ads and never sold or shared.</p>
+<p>If the app was installed from Google Play, the first daily ping also sends, once, the source tag of the Google Play install referrer: a short word saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the referrer is sent, and it is used only to count which links bring installs.</p>
 <p>It's on by default. You can turn it off in Settings ("Share anonymous usage statistics"); doing so stops sending and deletes the random ID and any unsent events.</p>
 <h2>Permissions</h2>
 <ul>
