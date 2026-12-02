@@ -1,0 +1,35 @@
+{
+    "name": "Daily Word",
+    "short_name": "Daily Word",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#4e9a4a",
+    "theme_color": "#4e9a4a",
+    "description": "Daily Word (מילה ביום): a daily five-letter word game in Hebrew and English, with spoiler-free sharing.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
