@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — Outdoor Quest (מסע ניווט)</title><style>:root{--bg:#fff;--fg:#1d1d1f;--mut:#555;--link:#2457c5;--line:#e5e5e5}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eee;--mut:#aaa;--link:#8ab4f8;--line:#333}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
+code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
+footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy — Outdoor Quest (מסע ניווט)</h1>
+<p><em>Last updated: 2026-12-05</em></p>
+<p>Outdoor Quest (מסע ניווט, Quête en plein air) is made by Magmanet. This policy explains what the app does with your information. The short version: <strong>a quest (its stations, the players' nicknames and their progress) is stored on the Magmanet server so that the people you invite can play, and only they can see it. Your location while playing and your photos never leave your phone.</strong> Answers are stored scrambled. You only need a nickname; the app also sends anonymous usage statistics, which you can turn off.</p>
+<h2>What we collect</h2>
+<ul>
+<li><strong>Your quests</strong>, because playing together is what the app does: the quest's name and symbol, the unlock distance, whether "We're here" is allowed, and when it started and ended.</li>
+<li><strong>Stations</strong>, written by the quest's builder: the spot (latitude and longitude, rounded to about 10 cm), the task text (a riddle, a question with its options, or a photo task), the hint and the "where to look" text. The spot is where the builder stood when they tapped "My location now", or coordinates they pasted.</li>
+<li><strong>Answers, scrambled</strong>: the right answers are never stored as text. The app keeps only a salted SHA-256 hash of each accepted answer (or of the right option's number), so the players' phones can check an answer without anyone reading it.</li>
+<li><strong>Nicknames</strong> (2–16 characters, chosen by you; no real name needed), shown to the members of the quest.</li>
+<li><strong>Progress</strong>: for each station a player finished, when, whether they used the hint, how many wrong tries, and whether they skipped it. This builds the leaderboard. <strong>The answers players type are not sent.</strong></li>
+<li><strong>Reports</strong> of offensive items (which item, by which anonymous account, used only to hide it).</li>
+<li><strong>Anonymous usage statistics</strong> (see below), which you can turn off.</li>
+</ul>
+<p><strong>Not collected:</strong> players' locations (the distance and the arrow are worked out on the phone), photos (a photo taken for a photo task is copied into the app's private folder on that phone and never uploaded), the answers players type, email addresses, phone numbers, contacts. There is no advertising and no tracking. We never sell or share your data.</p>
+<h2>Who can see a quest</h2>
+<p>Only its <strong>members</strong> (the builder and the players). Players join only with the quest's invite code or link, which the builder chooses to send. Members see the quest's name, the stations (including their spots and texts, but not the answers), the member list and the leaderboard. The app shows a station's task only when the player reaches it; that is done on the screen (the station data is on the members' phones). Nobody else can read a quest: there is no public content, no search and no profiles. The builder can delete the quest for everyone.</p>
+<h2>Where your data is stored</h2>
+<ul>
+<li><strong>On your phone:</strong> a copy of your quests (so they show offline), progress waiting to be sent, your photos, your nickname and settings, in the app's private storage. They are removed when you uninstall the app.</li>
+<li><strong>On the Magmanet server:</strong> your quests and your nickname in them, run by Magmanet on a server hosted in the European Union (by Contabo). It is not sent to Google or any other third party and is not used for advertising or profiling. Data is encrypted in transit (HTTPS).</li>
+</ul>
+<p>The account is <strong>anonymous</strong>: the server creates a random user id and access tokens, stored on your phone. The app also stores a random number made at install time (not a device identifier), which it sends when the account is created so the server can limit abuse.</p>
+<h2>Location</h2>
+<p>The app asks for location <strong>"while using the app" only</strong> and never in the background. It reads your location:</p>
+<ul>
+<li>when a builder taps "My location now" to save a station's spot (that spot is uploaded as part of the station);</li>
+<li>while a player has the hot-and-cold screen open, to show the distance and direction to the next station and to open it when they arrive. <strong>This location is never sent anywhere.</strong></li>
+</ul>
+<p>The compass (magnetometer) is read on the phone only, to turn the arrow. You can refuse the location permission and still build a quest from pasted coordinates, or play stations the builder opened with "We're here".</p>
+<h2>How long, and how to delete</h2>
+<ul>
+<li><strong>Delete a station</strong> (builder, before the quest starts): it is deleted from the server.</li>
+<li><strong>Leave a quest</strong> (quest menu → Leave the quest): you are removed from it. Your progress entry stays on the board for the others.</li>
+<li><strong>Delete a quest</strong> (builder): the quest, its stations and everyone's progress are deleted from the server for everyone.</li>
+<li><strong>Delete everything</strong> (Settings): you leave every quest, quests you built are deleted, your anonymous account is deleted from the server (DELETE /v1/rooms/me), and your nickname and photos are removed from the phone.</li>
+<li>Quests nobody has touched for 400 days are deleted automatically.</li>
+<li>Uninstalling the app deletes the photos and the local copy, but not your quests on the server, so use "Delete everything" first, or contact us (below) with the quest's name and your nickname and we will remove them.</li>
+</ul>
+<h2>Internet use</h2>
+<p>The app connects to the Magmanet server to sync quests: while a quest is open it asks for changes every few seconds. Once a day it also checks for a newer version by asking the Magmanet server (EU, Contabo) — the request contains only the app name, its version number and how it was installed (site/Google Play); the server counts checks per app and version in aggregate, stores no identifiers and no IP address; if the server is unavailable the app downloads the public version file from GitHub Pages instead (GitHub may see your IP address). If a newer version exists, the app shows a notice and you choose whether to open the download link. You can turn this off in Settings ("Check for updates automatically").</p>
+<p>The invite message you share contains the quest's name, its invite code and a link to the app's page on the Magmanet apps site.</p>
+<h2>Anonymous usage statistics</h2>
+<p>Outdoor Quest sends anonymous usage statistics over HTTPS (a short ping once a day; usage events a few times a day at most, batched) to Magmanet's own server, hosted in the EU (Contabo), not to Google or any other third party. It sends the app name and version, your Android version, your phone's manufacturer and model (such as Samsung SM-S911B; never the name you gave the phone), your language, how the app was installed (from Google Play, the website or elsewhere), a random install ID, and anonymous usage events (which screens and features are used and for how long). The random ID is made by the app when it is installed; it is not a device identifier. No personal content is sent with the statistics: no quests, stations, locations, photos or nicknames.</p>
+<p>If the app was installed from Google Play, the first daily ping also sends, once, the source tag of the Google Play install referrer: a short word saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the referrer is sent, and it is used only to count which links bring installs.</p>
+<p>On the server the ID is hashed and no IP address is stored. Raw data is deleted after 400 days. It is used only to count active users and improve the app, never for advertising or profiling, and it is never sold or shared.</p>
+<p>This is on by default. You can turn it off in Settings ("Share anonymous usage statistics"). Turning it off stops sending immediately and deletes the random ID and any unsent usage events from your phone.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Internet</strong>: syncing quests with the Magmanet server, the daily update check and the anonymous usage statistics.</li>
+<li><strong>Location (precise and approximate, while using the app)</strong>: saving a station's spot and showing the distance to the next station, as described above. No background location.</li>
+<li><strong>Camera</strong> (only when you tap "Take the photo" at a photo station): the system camera opens and the photo is copied into the app's private folder. On iPhone the app asks for camera access at that moment.</li>
+<li><strong>Motion sensors</strong> (no permission needed): the compass arrow.</li>
+</ul>
+<p>The app has no access to your contacts or microphone and sends no notifications. The clipboard is read only when you tap "Paste" on the join screen.</p>
+<h2>Children</h2>
+<p>Outdoor Quest is a general-audience app; quests are built and hosted by adults. Children may play a quest an adult built, with an adult accompanying them outside.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we'll update the date above and publish the new version at the same address.</p>
+<h2>Contact</h2>
+<p>Questions, or a request to delete your data? Open an issue at https://github.com/Shauls/magmanet-apps/issues</p><footer>Magmanet · <a href="./">All privacy policies</a> · <a href="https://github.com/Shauls/magmanet-apps">Apps</a></footer></body></html>
