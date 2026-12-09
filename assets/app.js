@@ -246,14 +246,14 @@
   /* ---------- home: hero carousel ---------- */
   var hero = $('[data-carousel]');
   if (hero) {
-    var track = $('.hero-track', hero), slides = $$('.slide', hero), dots = $$('.dot', hero), idx = 0, visible = true, paused = false;
+    var heroTrack = $('.hero-track', hero), slides = $$('.slide', hero), dots = $$('.dot', hero), idx = 0, visible = true, paused = false;
     function go(i, smooth) {
       if (!slides.length) return;
       idx = (i + slides.length) % slides.length;
       var s = slides[idx];
-      var tr = track.getBoundingClientRect(), sr = s.getBoundingClientRect();
+      var tr = heroTrack.getBoundingClientRect(), sr = s.getBoundingClientRect();
       var delta = isEn() ? sr.left - tr.left : sr.right - tr.right;
-      track.scrollBy({ left: delta, behavior: smooth === false ? 'auto' : 'smooth' });
+      heroTrack.scrollBy({ left: delta, behavior: smooth === false ? 'auto' : 'smooth' });
     }
     if ('IntersectionObserver' in window) {
       var seen = {};
@@ -261,7 +261,7 @@
         es.forEach(function (e) { seen[slides.indexOf(e.target)] = e.isIntersecting && e.intersectionRatio >= 0.6; });
         for (var k = 0; k < slides.length; k++) if (seen[k]) { idx = k; break; }
         dots.forEach(function (d, j) { d.classList.toggle('on', j === idx); d.setAttribute('aria-current', j === idx); });
-      }, { root: track, threshold: [0, 0.6, 1] });
+      }, { root: heroTrack, threshold: [0, 0.6, 1] });
       slides.forEach(function (s) { io.observe(s); });
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(hero);
     }
@@ -272,11 +272,11 @@
     hero.addEventListener('mouseleave', function () { paused = false; });
     hero.addEventListener('focusin', function () { paused = true; });
     hero.addEventListener('focusout', function () { paused = false; });
-    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    heroTrack.addEventListener('touchstart', function () { paused = true; }, { passive: true });
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce && slides.length > 1) setInterval(function () {
       if (visible && !paused && !document.hidden) {
-        var atEnd = Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 4;
+        var atEnd = Math.abs(heroTrack.scrollLeft) + heroTrack.clientWidth >= heroTrack.scrollWidth - 4;
         go(atEnd ? 0 : idx + 1);
       }
     }, 6000);
