@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://apps.magmanet.app/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
-<url><loc>https://apps.magmanet.app/collections/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+<url><loc>https://apps.magmanet.app/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
+<url><loc>https://apps.magmanet.app/collections/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/family-party-games/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/olim/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/kids-learning/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/learn-hebrew/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/play-nearby-offline/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/group-lists-planning/</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-<url><loc>https://apps.magmanet.app/collections/home-money/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+<url><loc>https://apps.magmanet.app/collections/home-money/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/health-logs/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/tools/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
 <url><loc>https://apps.magmanet.app/collections/3d-games/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
@@ -99,7 +99,7 @@
 <url><loc>https://apps.magmanet.app/apps/freezedance/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://apps.magmanet.app/apps/chainstory/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://apps.magmanet.app/apps/treasurehunt/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://apps.magmanet.app/apps/basket/</loc><lastmod>2026-10-30</lastmod></url>
+<url><loc>https://apps.magmanet.app/apps/basket/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://apps.magmanet.app/apps/pokernight/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://apps.magmanet.app/apps/backgammon/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://apps.magmanet.app/apps/forbiddenwords/</loc><lastmod>2026-12-01</lastmod></url>
