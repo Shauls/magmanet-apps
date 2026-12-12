@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — Daylapse (תמונה ביום)</title><style>:root{--bg:#fff;--fg:#1d1d1f;--mut:#555;--link:#2457c5;--line:#e5e5e5}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eee;--mut:#aaa;--link:#8ab4f8;--line:#333}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
+code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
+footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy — Daylapse (תמונה ביום)</h1>
+<p><em>Last updated: 2026-12-10</em></p>
+<p>Daylapse is made by Magmanet. It helps you take one photo a day and turn the days into a timelapse video. <strong>Your photos, faces and videos stay on your phone.</strong> There is no account, no advertising, and we never receive your photos or videos.</p>
+<h2>On your phone</h2>
+<ul>
+<li><strong>Photos you take</strong> in the app and <strong>photos you import</strong> (through the system photo picker) are saved as copies in the app's private folder, with a small preview copy. Deleting a photo or a project deletes those copies; your gallery is never changed.</li>
+<li><strong>The date a photo was taken</strong> is read from the photo file (its EXIF "date taken", or a date in its file name) so it goes to the right day. Nothing else from the file's metadata is kept.</li>
+<li><strong>Faces:</strong> in face and baby projects, the app finds the position of the eyes in each photo with Google ML Kit's face detection, which runs entirely on the phone with a model built into the app. Only the two eye positions are kept, to line photos up. No face images, face templates or biometric data are stored or sent anywhere.</li>
+<li><strong>Projects</strong> (name, kind, frame, reminder time, how each photo is placed, video settings) are kept in the app's private storage.</li>
+<li><strong>The video and the before/after card</strong> are made on the phone with the phone's own video encoder. Nothing is uploaded.</li>
+<li><strong>Share</strong> opens your phone's share sheet with the video, the card or a project backup, only when you tap it. You choose where it goes, under that app's own policy. <strong>Save to gallery</strong> saves the video to your photos, only when you tap it.</li>
+<li><strong>Project backup</strong> writes one file with the project and its photos, only when you ask, and hands it to the share sheet. Anyone who has that file can see the photos in it.</li>
+<li><strong>Reminders</strong> are scheduled on the phone by the phone's notification system.</li>
+<li><strong>App lock</strong> (optional) uses your phone's own fingerprint, face or screen lock. The app never sees your fingerprint, face or PIN; the phone only tells it whether unlocking worked.</li>
+<li><strong>Phone backup:</strong> photos are never included in cloud backups. When you move to a new phone with a cable or the phone-to-phone transfer (Android 12 and newer), the app's projects can come along.</li>
+</ul>
+<h2>Google ML Kit</h2>
+<p>Face detection uses Google ML Kit's on-device model. ML Kit itself may send Google diagnostic information about how the face-detection feature performs (for example device model, Android version, app version, how long detection took, error codes, and a per-installation identifier that does not identify you). <strong>It never sends your photos or anything about the faces in them.</strong> See https://developers.google.com/ml-kit/android-data-disclosure.</p>
+<h2>Update check and anonymous usage statistics</h2>
+<p>Once a day the app checks for a newer version by asking the Magmanet server (EU, Contabo) — the request contains only the app name, its version number and how it was installed (site/Google Play); the server counts checks per app and version in aggregate, stores no identifiers and no IP address; if the server is unavailable the app downloads the public version file from GitHub Pages instead (GitHub may see your IP address). If a newer version exists, the app shows a notice and you choose whether to open the download link. You can turn this off in Settings ("Check for updates automatically").</p>
+<p>The app sends anonymous usage statistics over HTTPS (a short ping once a day; usage events a few times a day at most, batched) to Magmanet's own server, hosted in the EU (Contabo), not to Google or any other third party. It sends the app name and version, your Android version, your phone manufacturer and model (never the name you gave the phone), your language, how the app was installed, a random install ID, and anonymous usage events: which screens and features are used (for example "took a photo", "made a video") and for how long. <strong>It never includes your photos, faces, project names, dates or anything else you made or typed.</strong> The random ID is made by the app when it is installed; it is not a device identifier.</p>
+<p>If the app was installed from Google Play, the first daily ping also sends, once, the source tag of the Google Play install referrer: a short word saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the referrer is sent, and it is used only to count which links bring installs.</p>
+<p>On the server the ID is hashed and no IP address is stored. Raw data is deleted after 400 days. It is used only to count active users and improve the app, never for advertising or profiling, and it is never sold or shared.</p>
+<p>This is on by default. You can turn it off in Settings ("Share anonymous usage statistics"). Turning it off stops sending immediately and deletes the random ID and any unsent usage events from your phone.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Camera:</strong> to take today's photo in the app. No microphone: the app never records sound.</li>
+<li><strong>Notifications</strong> (Android 13 and newer, iOS): the daily reminder, if you turn it on.</li>
+<li><strong>Fingerprint / face:</strong> only if you turn on the app lock.</li>
+<li><strong>Internet:</strong> the update check and statistics above (and ML Kit's diagnostics).</li>
+<li>On Android 9 and older, <strong>storage write</strong> access, used only to save a finished video to the gallery when you ask.</li>
+<li>No location, contacts or microphone permission, and no permission to read your whole gallery: you pick each photo yourself.</li>
+</ul>
+<h2>Music</h2>
+<p>The app's music is original and composed by the app; you may use it in your videos.</p>
+<h2>Children</h2>
+<p>The app is a general-audience tool and does not knowingly collect information from children. Parents who take photos of their own baby keep those photos on their own phone.</p>
+<h2>Contact</h2>
+<p>Questions? Open an issue at https://github.com/Shauls/magmanet-apps/issues</p><footer>Magmanet · <a href="./">All privacy policies</a> · <a href="https://github.com/Shauls/magmanet-apps">Apps</a></footer></body></html>
