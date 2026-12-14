@@ -38,6 +38,10 @@ button { font: inherit; color: inherit; }
 h1, h2, h3 { line-height: 1.2; margin: 0; }
 /* hidden always wins over a component's own display (the search and category filter hide cards) */
 [hidden] { display: none !important; }
+/* iPhone / iPad (class set in <head>): no APK buttons, a note where there is no App Store link. */
+.ios-note { display: none; }
+.ios [data-out="apk"] { display: none !important; }
+.ios .ios-note { display: block; margin: 0; font-weight: 600; }
 svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .qr svg { fill: initial; stroke: none; width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }

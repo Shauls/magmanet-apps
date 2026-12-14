@@ -355,7 +355,7 @@
   // the site works the same when the beacon fails. See docs/attribution.md.
   var mgMeta = function (n) { var m = $('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
   var statsApi = mgMeta('mg-api'), statsPage = mgMeta('mg-page');
-  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|email|uptodown|apkpure|play|appstore|github|home|collection|guide|referral|other)$/;
+  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|email|uptodown|apkpure|play|appstore|microsoft|github|home|collection|guide|referral|other)$/;
   // Common spellings of tagged links -> the canonical source. Same table as the server's
   // site_stats.SOURCE_ALIASES (test_build.py checks they match), applied here so the beacon
   // and the Play install referrer both carry the canonical name.
@@ -364,7 +364,9 @@
     wa: 'whatsapp', fb: 'facebook', ig: 'instagram', x: 'twitter', tg: 'telegram',
     googleplay: 'play', playstore: 'play', apple: 'appstore', ios: 'appstore',
     mail: 'email', newsletter: 'email', app: 'share', inapp: 'share',
-    none: 'direct'
+    none: 'direct',
+    msstore: 'microsoft', windows: 'microsoft', microsoftstore: 'microsoft',
+    pdf: 'share', booth: 'share', ticket: 'share', deck: 'share'
   };
   // Android apps that open our links send android-app://<package> as the referrer.
   var APP_REFERRERS = {
@@ -400,11 +402,12 @@
       [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)(t\.co|twitter\.com|x\.com)$/, 'twitter'],
       [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'], [/(^|\.)reddit\.com$/, 'reddit'],
       [/(^|\.)uptodown\.(com|net)$/, 'uptodown'], [/(^|\.)apkpure\.(com|net)$/, 'apkpure'],
-      [/^(apps|itunes)\.apple\.com$/, 'appstore'], [/(^|\.)github\.com$/, 'github']
+      [/^(apps|itunes)\.apple\.com$/, 'appstore'], [/^(apps\.)?microsoft\.com$/, 'microsoft'], [/(^|\.)github\.com$/, 'github']
     ];
     for (var i = 0; i < rules.length; i++) if (rules[i][0].test(h)) return rules[i][1];
     return 'referral';
   }
+  var statsTag = '';   // the link's own tag when we don't know it ("src=somegroup" -> source "other")
   function statsSource() {
     var q = null, s = '';
     try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
@@ -418,6 +421,7 @@
         history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
       } catch (e) {}
       if (Object.prototype.hasOwnProperty.call(SRC_ALIAS, s)) s = SRC_ALIAS[s];
+      if (!KNOWN_SRC.test(s)) statsTag = s;
       return KNOWN_SRC.test(s) ? s : 'other';
     }
     if (/^#(j|c)=/.test(location.hash)) return 'invite';
@@ -428,13 +432,18 @@
   var statsSrc = statsSource(), keptSrc = sess('mg-src');
   if (!statsSrc || (statsSrc === 'direct' && keptSrc)) statsSrc = keptSrc || 'direct';
   sess('mg-src', statsSrc);
+  // The tag lives as long as its source: kept for the visit, replaced with it.
+  if (statsTag) sess('mg-tag', statsTag);
+  else if (statsSrc === 'other') statsTag = sess('mg-tag') || '';
   var ua = navigator.userAgent || '';
   var statsDevice = /Android/i.test(ua) ? 'android'
     : (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios' : 'desktop';
   function track(ev, page) {
     if (statsOff) return;
     try {
-      var body = JSON.stringify({ p: page || statsPage, e: ev, s: statsSrc, d: statsDevice, l: isEn() ? 'en' : 'he' });
+      var msg = { p: page || statsPage, e: ev, s: statsSrc, d: statsDevice, l: isEn() ? 'en' : 'he' };
+      if (statsSrc === 'other' && statsTag) msg.t = statsTag;
+      var body = JSON.stringify(msg);
       var url = statsApi + '/v1/site/event';
       if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
       if (window.fetch) fetch(url, { method: 'POST', body: body, mode: 'no-cors', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
