@@ -60,6 +60,7 @@ html.en .t-he { display: none !important; }
 .top-actions { display: flex; gap: 8px; align-items: center; }
 .pill-btn, .icon-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; height: 38px; cursor: pointer; transition: background .2s, transform .1s; }
 .pill-btn { padding: 0 14px; font-weight: 600; font-size: .92rem; }
+a.pill-btn { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
 .icon-btn { width: 38px; display: grid; place-items: center; font-size: 1.15rem; }
 .pill-btn:hover, .icon-btn:hover { background: var(--surface-2); }
 .pill-btn:active, .icon-btn:active { transform: scale(.96); }

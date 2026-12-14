@@ -1,6 +1,7 @@
 /* Magmanet Apps store — vanilla JS: language, theme, search/filter, carousels, lightbox. */
 (function () {
   'use strict';
+  if (window.mgMoved) return;   // build.py LANG_SCRIPT is opening this page in the other language
   var doc = document.documentElement;
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -8,6 +9,8 @@
   function isEn() { return doc.classList.contains('en'); }
 
   /* ---------- language ---------- */
+  // Pages exist once per language (/apps/x/ Hebrew, /en/apps/x/ English) and #langBtn is a link
+  // to the other one. Only 404 and duel/ hold both languages and switch in place (applyLang).
   function applyLang(lang) {
     var en = lang === 'en';
     doc.classList.toggle('en', en);
@@ -33,7 +36,17 @@
     store('mg-lang', lang);
   }
   var langBtn = $('#langBtn');
-  if (langBtn) langBtn.addEventListener('click', function () {
+  var twoLang = !langBtn || langBtn.tagName === 'BUTTON';
+  if (!twoLang) {
+    var choose = function () { store('mg-lang', langBtn.getAttribute('data-lang')); };
+    langBtn.addEventListener('pointerdown', choose);   // also middle-click and long press
+    langBtn.addEventListener('click', function (e) {
+      choose();
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();                              // keep ?cat= and #invite codes
+      location.href = langBtn.getAttribute('href') + location.search + location.hash;
+    });
+  } else if (langBtn) langBtn.addEventListener('click', function () {
     var next = isEn() ? 'he' : 'en';
     applyLang(next);
     try {
@@ -42,7 +55,7 @@
       history.replaceState(null, '', u.toString());
     } catch (e) {}
   });
-  applyLang(isEn() ? 'en' : 'he');
+  if (twoLang) applyLang(isEn() ? 'en' : 'he');
 
   /* ---------- theme ---------- */
   var themeBtn = $('#themeBtn');
@@ -77,11 +90,25 @@
         .replace(/[ךםןףץ]/g, function (ch) { return PLAIN.charAt(FINALS.indexOf(ch)); })
         .trim();
     };
-    // data-q is "name | tagline | the rest" (build.py app_card)
+    // Until assets/search.json arrives (both languages and the features: {dir: "name | tagline |
+    // the rest"}, build.py search_text) the search matches the text on the cards.
+    var index = function (c, text) {
+      var parts = norm(text).split('|');
+      c._q = parts.join(' '); c._n = parts[0] || ''; c._t = parts[1] || '';
+    };
     cards.forEach(function (c, i) {
-      var parts = norm(c.getAttribute('data-q')).split('|');
-      c._q = parts.join(' '); c._n = parts[0] || ''; c._t = parts[1] || ''; c._i = i;
+      c._i = i;
+      index(c, $('h3', c).textContent + ' | ' + $('.tagline', c).textContent);
     });
+    var searchAsked = false;
+    var loadSearch = function () {
+      if (searchAsked || !window.fetch) return;
+      searchAsked = true;
+      fetch(grid.getAttribute('data-search')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (m) {
+        cards.forEach(function (c) { var t = m[c.getAttribute('data-app')]; if (t) index(c, t); });
+        if (q.value) run(false);
+      }).catch(function () { searchAsked = false; });
+    };
     function chipFor(c) { return chips.filter(function (ch) { return ch.getAttribute('data-cat') === c; })[0] || null; }
     function validCat(c) { return c && chipFor(c) ? c : ''; }
     function urlCat() { try { return validCat(new URLSearchParams(location.search).get('cat') || ''); } catch (e) { return ''; } }
@@ -195,8 +222,8 @@
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('', url); });
       else prompt('', url);
     });
-    q.addEventListener('input', function () { run(); });
-    q.addEventListener('focus', function () { if (window.innerWidth < 720) toResults(); });
+    q.addEventListener('input', function () { loadSearch(); run(); });
+    q.addEventListener('focus', function () { loadSearch(); if (window.innerWidth < 720) toResults(); });
     q.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); q.blur(); if (document.body.classList.contains('filtering')) toResults(); }
       else if (e.key === 'Escape') { q.value = ''; run(); }
@@ -226,14 +253,6 @@
       });
     });
     window.addEventListener('popstate', function () {
-      // keep ?lang matching the language the page shows now, whatever entry Back restored
-      try {
-        var u = new URL(location.href);
-        if ((u.searchParams.get('lang') === 'en') !== isEn()) {
-          if (isEn()) u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
-          history.replaceState(history.state, '', u.href);
-        }
-      } catch (e) {}
       var c = urlCat();
       if (c === cat) return;          // e.g. a #fragment jump: nothing to change
       cat = c;
@@ -363,7 +382,9 @@
   function srcFromReferrer() {
     var h = '', proto = '';
     try {
-      var r = document.referrer ? new URL(document.referrer) : null;
+      var ref = document.referrer, kept = sess('mg-ref');   // set when the language forwarding replaced the page
+      if (kept !== null) { ref = kept; sessionStorage.removeItem('mg-ref'); }
+      var r = ref ? new URL(ref) : null;
       if (r) { proto = r.protocol; h = r.hostname.toLowerCase().replace(/^www\./, ''); }
     } catch (e) { h = ''; }
     if (!h) return 'direct';
