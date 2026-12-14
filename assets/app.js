@@ -355,7 +355,7 @@
   // the site works the same when the beacon fails. See docs/attribution.md.
   var mgMeta = function (n) { var m = $('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
   var statsApi = mgMeta('mg-api'), statsPage = mgMeta('mg-page');
-  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|email|uptodown|apkpure|play|appstore|microsoft|github|home|collection|guide|referral|other)$/;
+  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|chatgpt|email|uptodown|apkpure|play|appstore|microsoft|github|home|collection|guide|referral|other)$/;
   // Common spellings of tagged links -> the canonical source. Same table as the server's
   // site_stats.SOURCE_ALIASES (test_build.py checks they match), applied here so the beacon
   // and the Play install referrer both carry the canonical name.
@@ -366,6 +366,7 @@
     mail: 'email', newsletter: 'email', app: 'share', inapp: 'share',
     none: 'direct',
     msstore: 'microsoft', windows: 'microsoft', microsoftstore: 'microsoft',
+    chatgptcom: 'chatgpt', openai: 'chatgpt',
     pdf: 'share', booth: 'share', ticket: 'share', deck: 'share'
   };
   // Android apps that open our links send android-app://<package> as the referrer.
@@ -374,7 +375,8 @@
     'com.microsoft.office.outlook': 'email', 'com.whatsapp': 'whatsapp', 'com.whatsapp.w4b': 'whatsapp',
     'org.telegram.messenger': 'telegram', 'com.facebook.katana': 'facebook', 'com.facebook.orca': 'facebook',
     'com.facebook.lite': 'facebook', 'com.instagram.android': 'instagram', 'com.zhiliaoapp.musically': 'tiktok',
-    'com.twitter.android': 'twitter', 'com.google.android.youtube': 'youtube', 'com.reddit.frontpage': 'reddit'
+    'com.twitter.android': 'twitter', 'com.google.android.youtube': 'youtube', 'com.reddit.frontpage': 'reddit',
+    'com.openai.chatgpt': 'chatgpt'
   };
   // Do Not Track / Global Privacy Control: no beacon and no source on Play links.
   var noTrack = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
@@ -401,6 +403,7 @@
       [/(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'],
       [/(^|\.)tiktok\.com$/, 'tiktok'], [/(^|\.)(t\.co|twitter\.com|x\.com)$/, 'twitter'],
       [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'], [/(^|\.)reddit\.com$/, 'reddit'],
+      [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, 'chatgpt'],
       [/(^|\.)uptodown\.(com|net)$/, 'uptodown'], [/(^|\.)apkpure\.(com|net)$/, 'apkpure'],
       [/^(apps|itunes)\.apple\.com$/, 'appstore'], [/^(apps\.)?microsoft\.com$/, 'microsoft'], [/(^|\.)github\.com$/, 'github']
     ];
