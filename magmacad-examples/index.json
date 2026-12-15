@@ -1,0 +1,1732 @@
+{
+  "examples" : [
+    {
+      "category" : "Workshop",
+      "file" : "mounting-plate.mcad",
+      "id" : "mounting-plate",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Sketch",
+        "Extrude",
+        "Pattern",
+        "Mirror",
+        "Parameters"
+      ],
+      "summary" : "A plate with a boss and a bore. Holes are cut once, then patterned and mirrored; width, depth and hole size are parameters.",
+      "title" : "Mounting Plate",
+      "version" : 1
+    },
+    {
+      "category" : "Workshop",
+      "file" : "pipe-flange.mcad",
+      "id" : "pipe-flange",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Revolve",
+        "Circular pattern",
+        "Parameters"
+      ],
+      "summary" : "A flange revolved from one profile, with a ring of bolt holes. Change `bolts` to 4 or 8 and the pattern follows.",
+      "title" : "Pipe Flange",
+      "version" : 1
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "phone-stand.mcad",
+      "id" : "phone-stand",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch fillets",
+        "Rounded edges"
+      ],
+      "summary" : "One side profile with filleted inside corners, extruded with rounded edges. A good first print.",
+      "title" : "Phone Stand",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "cnc-tray.mcad",
+      "id" : "cnc-tray",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Rounded box",
+        "Cut",
+        "G-code"
+      ],
+      "summary" : "A rounded tray milled from a single block: a good first job for G-code export.",
+      "title" : "Valet Tray",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "folding-step-stool.mcad",
+      "id" : "folding-step-stool",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Sweep",
+        "Parts list"
+      ],
+      "summary" : "A library step stool cut from flat oak boards: two side frames, a seat and two folding steps, hung on bought steel rods. Sweep the hinge to fold the steps inside the stool and check that nothing collides.",
+      "title" : "Folding Step Stool",
+      "version" : 3
+    },
+    {
+      "category" : "Home",
+      "file" : "hinged-box.mcad",
+      "id" : "hinged-box",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "A small oak box of five 6 mm boards with a lid on two bought brass hinges, limited to 110°. Drag the angle or sweep it to open the lid.",
+      "title" : "Hinged Box",
+      "version" : 3
+    },
+    {
+      "category" : "Mechanisms",
+      "file" : "gear-train.mcad",
+      "id" : "gear-train",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Involute gears",
+        "Gear coupling",
+        "Sweep"
+      ],
+      "summary" : "Two involute gears cut from 6 mm steel, 12 and 24 teeth, turning on bought steel shafts pressed into an aluminium plate, each held on by a shaft collar, coupled 1:2. Turn the small one and the large one follows the other way at half speed, teeth meshing all the way round.",
+      "title" : "Gear Train",
+      "version" : 3
+    },
+    {
+      "category" : "Mechanisms",
+      "file" : "rack-and-pinion.mcad",
+      "id" : "rack-and-pinion",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Involute gears",
+        "Slider",
+        "Rack coupling",
+        "Sweep"
+      ],
+      "summary" : "A steel involute pinion on a bought shaft drives a matching steel rack along a guide of aluminium bars screwed to the base, their lips over the rack's edges so it can only slide. Drive `turn` and the rack moves 20 mm per radian.",
+      "title" : "Rack and Pinion",
+      "version" : 3
+    },
+    {
+      "category" : "Mechanisms",
+      "file" : "compound-gearbox.mcad",
+      "id" : "compound-gearbox",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Involute gears",
+        "Compound gear train",
+        "Coupling chain",
+        "Sweep"
+      ],
+      "summary" : "Four involute gears on three steel shafts in an aluminium base plate: a crank turns a 12-tooth pinion, a 36\/12 compound gear and a 36-tooth output with a pointer, 9:1 overall. The pinion, output gear, pointer and plates are cut flat; the compound gear is printed in nylon as one piece; every gear stands on a printed spacer. Sweep the input shaft: four turns of the crank move the pointer 160°.",
+      "title" : "Compound Gearbox",
+      "version" : 3
+    },
+    {
+      "category" : "Mechanisms",
+      "file" : "planetary-gears.mcad",
+      "id" : "planetary-gears",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Ring gear",
+        "Circular pattern",
+        "Gear couplings",
+        "Sweep"
+      ],
+      "summary" : "A sun, three planets on a carrier plate and a fixed ring gear with internal teeth, all cut from flat plate, on bought steel pins and shaft. The sun and planets stand on the base; the carrier rides on a printed collar on the sun's shaft, with spacers on the pins keeping the planets down. Turn the sun by its knob and the planets roll round inside the ring while the carrier turns at a quarter of the speed.",
+      "title" : "Planetary Gear Set",
+      "version" : 3
+    },
+    {
+      "category" : "Mechanisms",
+      "file" : "single-cylinder-engine.mcad",
+      "id" : "single-cylinder-engine",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Closed-loop linkage",
+        "Slider",
+        "Circular pattern",
+        "Revolve",
+        "Sweep"
+      ],
+      "summary" : "A model engine you can build: a frame of aluminium plates, a crank of two flat steel webs on bought steel shafts and crankpin, a flywheel driven by a bought steel key, a flat connecting rod and a printed piston with ring grooves in a bought tube. Four joints form a closed loop: sweep the main bearing and the piston slides up and down.",
+      "title" : "Single-Cylinder Engine",
+      "version" : 3
+    },
+    {
+      "category" : "Home",
+      "file" : "wall-hook.mcad",
+      "id" : "wall-hook",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch fillets",
+        "Rounded edges",
+        "Screw holes"
+      ],
+      "summary" : "A coat hook with a deep lip, from one side profile with filleted inside corners. Two screw holes hold it to the wall.",
+      "title" : "Wall Hook",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "key-rack.mcad",
+      "id" : "key-rack",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Linear pattern",
+        "Parameters",
+        "Screw holes"
+      ],
+      "summary" : "A wall plate with five pegs, each with a ball end so keys don't slide off. The pegs are one peg patterned; change `pegs` to fit your keys.",
+      "title" : "Key Rack",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "plant-pot.mcad",
+      "id" : "plant-pot",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Torus",
+        "Circular pattern"
+      ],
+      "summary" : "A tapered pot revolved from its wall profile, with a rolled rim, drain holes and three wide feet that lift it so water can run out. The underside's edge is chamfered at 45°, so it prints standing on its feet without support.",
+      "title" : "Plant Pot",
+      "version" : 2
+    },
+    {
+      "category" : "Home",
+      "file" : "drawer-knob.mcad",
+      "id" : "drawer-knob",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Circular pattern",
+        "Cut"
+      ],
+      "summary" : "A turned knob with a knurled grip and a pilot hole for an M4 screw from inside the drawer.",
+      "title" : "Drawer Knob",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "door-stop.mcad",
+      "id" : "door-stop",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Linear pattern",
+        "Rounded edges"
+      ],
+      "summary" : "A wedge with grip grooves underneath and a finger hole to pick it up.",
+      "title" : "Door Stop",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "toothbrush-holder.mcad",
+      "id" : "toothbrush-holder",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Revolve",
+        "Circular pattern",
+        "Cut"
+      ],
+      "summary" : "An open cup with a drain hole in the floor, and a lid that sits on its rim with holes for four toothbrushes and a tube of paste. A ring under the lid drops inside the cup to keep it in place; lift it off to clean. Both pieces print without support.",
+      "title" : "Toothbrush Holder",
+      "version" : 2
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "measuring-cup.mcad",
+      "id" : "measuring-cup",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Parameters",
+        "Formulas",
+        "Rounded box"
+      ],
+      "summary" : "A cup that holds exactly `ml` millilitres to the brim: its depth is worked out from the volume. Set `ml` to 50, 125 or 250 and the cup and handle follow.",
+      "title" : "Measuring Cup",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "bag-clip.mcad",
+      "id" : "bag-clip",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Slider",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "Fold the top of a bag over the rod, then slide the slotted sleeve along it: the bag is pinched shut. Sweep the slide to watch it go on.",
+      "title" : "Bag Clip",
+      "version" : 3
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "coaster.mcad",
+      "id" : "coaster",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Torus",
+        "Cut"
+      ],
+      "summary" : "A coaster with a raised lip to catch drips and three grooves cut by a torus.",
+      "title" : "Coaster",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "egg-cup.mcad",
+      "id" : "egg-cup",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Sphere",
+        "Cut"
+      ],
+      "summary" : "A turned egg cup on a foot: the profile is revolved, then a sphere scoops out the cup.",
+      "title" : "Egg Cup",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "paper-towel-holder.mcad",
+      "id" : "paper-towel-holder",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Revolve",
+        "Cylinder",
+        "Sphere"
+      ],
+      "summary" : "A wide round base with a chamfered edge, a post that fits a standard roll core and a ball on top. Printed in three pieces that fit a 256 mm printer: the base and two halves of the post, which plug together on pegs and are glued.",
+      "title" : "Paper Towel Holder",
+      "version" : 3
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "pen-holder.mcad",
+      "id" : "pen-holder",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch",
+        "Extrude",
+        "Cut",
+        "Rounded edges"
+      ],
+      "summary" : "A hexagonal pen cup: one hexagon extruded with rounded edges, and a smaller one cut down from the top.",
+      "title" : "Pen Holder",
+      "version" : 1
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "cable-organizer.mcad",
+      "id" : "cable-organizer",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Linear pattern",
+        "Cut"
+      ],
+      "summary" : "A desk block with five slots that hold charging cables where you can reach them. Press a cable in through the top.",
+      "title" : "Cable Organizer",
+      "version" : 1
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "card-holder.mcad",
+      "id" : "card-holder",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Sketch fillets",
+        "Rounded edges"
+      ],
+      "summary" : "A leaning back and a front lip hold a stack of standard 85 × 55 mm cards on display.",
+      "title" : "Business Card Holder",
+      "version" : 1
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "headphone-hanger.mcad",
+      "id" : "headphone-hanger",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Sketch fillets",
+        "Screw holes"
+      ],
+      "summary" : "Screws under the desk top and holds headphones by the headband, out of the way. An access hole through the hook's floor below each screw lets a screwdriver reach it.",
+      "title" : "Headphone Hanger",
+      "version" : 2
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "desk-tray.mcad",
+      "id" : "desk-tray",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Linear pattern",
+        "Cut"
+      ],
+      "summary" : "A tray with two compartments for pens and clips, one pocket patterned twice, and a wider one that takes a stack of standard 76 × 76 mm sticky notes.",
+      "title" : "Desk Organizer Tray",
+      "version" : 2
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "bookend.mcad",
+      "id" : "bookend",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Sketch fillets",
+        "Mirror"
+      ],
+      "summary" : "An L-shaped bookend with a gusset; the books standing on the base hold it in place.",
+      "title" : "Bookend",
+      "version" : 1
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "toy-car.mcad",
+      "id" : "toy-car",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Slider",
+        "Rack coupling",
+        "Gear coupling",
+        "Sweep"
+      ],
+      "summary" : "A car on a road. Drive `distance` or sweep the road slide: the car rolls along and its wheels turn exactly as far as it travels. Each axle is a 4 mm steel rod pushed through the printed body, with a printed wheel pressed onto each end.",
+      "title" : "Toy Car",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "fidget-spinner.mcad",
+      "id" : "fidget-spinner",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Circular pattern",
+        "Hinge",
+        "Play"
+      ],
+      "summary" : "A printed body with three weighted lobes round a 22 mm hole for a standard 608 skateboard bearing (bought), and two printed finger caps pressed into the bearing from either side. Each cap touches only the bearing's inner race, on a small boss, and stands clear of the spinning outer race and body. Hold the caps and flick a lobe; play its motion to spin it.",
+      "title" : "Fidget Spinner",
+      "version" : 3
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "stacking-brick.mcad",
+      "id" : "stacking-brick",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Parameters",
+        "Cut",
+        "Pattern of a pattern"
+      ],
+      "summary" : "A building brick on the common 8 mm stud grid, so it stacks with the bricks children already have. Set `studs_long` and `studs_wide` for any size, and `height` to 3.2 for a flat plate.",
+      "title" : "Stacking Brick",
+      "version" : 3
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "spinning-top.mcad",
+      "id" : "spinning-top",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Sketch fillets"
+      ],
+      "summary" : "A top revolved from one profile, with a stem to twist and a point to spin on.",
+      "title" : "Spinning Top",
+      "version" : 1
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "yo-yo.mcad",
+      "id" : "yo-yo",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve"
+      ],
+      "summary" : "A yo-yo in one piece, with a narrow gap for the string.",
+      "title" : "Yo-Yo",
+      "version" : 1
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "catapult.mcad",
+      "id" : "catapult",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Copies of a part",
+        "Sweep"
+      ],
+      "summary" : "A desk catapult cut from oak boards: the arm swings up on a steel pin between two uprights, from its rest to 75°. Glue the uprights, the rest and the cup on, push the pin through, and flick the arm to throw. Sweep it to see the throw.",
+      "title" : "Catapult",
+      "version" : 2
+    },
+    {
+      "category" : "Workshop",
+      "file" : "bench-vise.mcad",
+      "id" : "bench-vise",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Cylindrical joint",
+        "Screw coupling",
+        "Slider",
+        "Sweep"
+      ],
+      "summary" : "A small aluminium vise cut from plate: a base with the fixed jaw and an end block screwed on through lengths of aluminium angle, a moving jaw, and an M8 threaded rod turning in a nut pressed into the end block, with a screw-on T-handle. A nut locked on the rod's tip turns in a pocket in the moving jaw, held in by a small plate, so the screw pushes the jaw closed and pulls it open. Turn the handle and the jaw moves 1.25 mm per turn, up to 30 mm open. Sweep the screw to watch the jaw open while the handle spins.",
+      "title" : "Mini Bench Vise",
+      "version" : 5
+    },
+    {
+      "category" : "Workshop",
+      "file" : "butt-hinge.mcad",
+      "id" : "butt-hinge",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Copies of a part",
+        "Sweep"
+      ],
+      "summary" : "A two-leaf hinge with interleaved knuckles on a pin, and screw holes in each leaf. The leaves are cut from 3 mm stainless sheet, and lengths of 8 mm stainless tube are welded along their edges as knuckles: two on one leaf, one on the other. Slide a 4 mm steel pin through. Opens from flat to 140°.",
+      "title" : "Butt Hinge",
+      "version" : 3
+    },
+    {
+      "category" : "Workshop",
+      "file" : "hex-key-holder.mcad",
+      "id" : "hex-key-holder",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch",
+        "Cut",
+        "Rounded box"
+      ],
+      "summary" : "A block with a hexagonal hole for each key from 1.5 to 10 mm, so every key goes back in its place.",
+      "title" : "Hex Key Holder",
+      "version" : 1
+    },
+    {
+      "category" : "Workshop",
+      "file" : "shelf-bracket.mcad",
+      "id" : "shelf-bracket",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Sketch fillets",
+        "Through-all cut"
+      ],
+      "summary" : "A braced shelf bracket with a window that saves material. Each screw, into the wall and up into the shelf, sits in a counterbore that runs straight out through the brace as an access hole, so a screwdriver reaches every one from outside.",
+      "title" : "Shelf Bracket",
+      "version" : 2
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "birdhouse.mcad",
+      "id" : "birdhouse",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Side profile",
+        "Cut",
+        "Circular pattern",
+        "Copies of a part"
+      ],
+      "summary" : "A nest box with a 30 mm entrance (right for small songbirds), a perch, a pitched roof and drain holes in the floor. Cut seven boards from 12 mm oak: the floor, two sides, the front and back with the gable, and two roof boards. Screw them together and glue an 8 mm dowel into the front for the perch. The gaps under the roof let air through.",
+      "title" : "Birdhouse",
+      "version" : 2
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "plant-label.mcad",
+      "id" : "plant-label",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch",
+        "Sketch fillets",
+        "Cut"
+      ],
+      "summary" : "A garden stake with a recessed panel to write the plant's name on.",
+      "title" : "Plant Label",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "citrus-juicer.mcad",
+      "id" : "citrus-juicer",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Cone",
+        "Circular pattern"
+      ],
+      "summary" : "A ribbed cone in a dish that catches the juice. Press half a lemon or orange down and twist.",
+      "title" : "Citrus Juicer",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "cookie-cutter.mcad",
+      "id" : "cookie-cutter",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch",
+        "Extrude"
+      ],
+      "summary" : "A star cutter with a thin cutting wall and a wide rim to press on. The wall is sketched as the star and a second star drawn 1.2 mm inside it, extruded together.",
+      "title" : "Cookie Cutter",
+      "version" : 2
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "herb-stripper.mcad",
+      "id" : "herb-stripper",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch fillets",
+        "Extrude",
+        "Cut"
+      ],
+      "summary" : "Pull a stem of thyme, rosemary or kale through the hole that fits it and the leaves come off. Nine holes from 2 to 9 mm.",
+      "title" : "Herb Stripper",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "spoon-rest.mcad",
+      "id" : "spoon-rest",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Sphere cut",
+        "Cut"
+      ],
+      "summary" : "A rest for a cooking spoon beside the stove: a sphere scoops out the bowl and a channel holds the handle.",
+      "title" : "Spoon Rest",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "garlic-press.mcad",
+      "id" : "garlic-press",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Pattern of a pattern",
+        "Sweep"
+      ],
+      "summary" : "A plunger on a hinged lever squeezes garlic through a grid of holes in the chamber. Cut from stainless steel: the handle, two hinge cheeks and the lever from plate, with the chamber cup and the plunger brazed on. A steel pin holds the lever. Sweep the hinge to open and close it.",
+      "title" : "Garlic Press",
+      "version" : 2
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "lazy-susan.mcad",
+      "id" : "lazy-susan",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Torus groove",
+        "Circular pattern",
+        "Gear coupling",
+        "Play"
+      ],
+      "summary" : "A turntable on a ring of balls running in grooves. Two 12 mm oak discs each have a race cut in them; twelve 12 mm steel balls sit between, and a steel pin in the middle keeps the top centred. Turn the top and the balls roll round at half its speed, as in a real bearing.",
+      "title" : "Lazy Susan",
+      "version" : 3
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "gear-toy.mcad",
+      "id" : "gear-toy",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Involute gears",
+        "Coupling chain",
+        "Play"
+      ],
+      "summary" : "Five printed gears on beech dowel pegs glued into a 12 mm oak board, in a zigzag. Each gear rides on a small shoulder, so it turns clear of the board. Turn the handle on the first and each gear turns the next, alternating direction, the small ones faster.",
+      "title" : "Gear Toy",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "toy-windmill.mcad",
+      "id" : "toy-windmill",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Cone",
+        "Circular pattern",
+        "Play"
+      ],
+      "summary" : "A tapered tower with four sails on a hub. Play its motion to set it turning.",
+      "title" : "Toy Windmill",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "ferris-wheel.mcad",
+      "id" : "ferris-wheel",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Gear couplings",
+        "Copies of a part",
+        "Circular pattern",
+        "Play"
+      ],
+      "summary" : "Six cabins on a wheel between two A-frames. As the wheel turns, each cabin turns back by the same amount, so it always hangs level. The stand is steel plate (a base and two A-frames welded on) with a bought steel axle. The wheel is printed flat in three pieces, two identical rims glued to a hub tube, and each printed cabin hangs on a bought steel pin through both rims, held in by a push-on clip.",
+      "title" : "Ferris Wheel",
+      "version" : 4
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "tic-tac-toe.mcad",
+      "id" : "tic-tac-toe",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Pattern of a pattern",
+        "Copies of a part"
+      ],
+      "summary" : "A board with nine recesses, and X and O pieces that sit in them. One part, placed as many times as needed.",
+      "title" : "Tic-Tac-Toe",
+      "version" : 1
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "laptop-stand.mcad",
+      "id" : "laptop-stand",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Side profile",
+        "Through-all cut",
+        "Sketch fillets"
+      ],
+      "summary" : "Two side frames cut from 10 mm aluminium plate tilt a laptop 15° towards you, with a lip to stop it sliding. Three flat cross bars are screwed between them. Both frames are the same piece, with a window cut through.",
+      "title" : "Laptop Stand",
+      "version" : 2
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "desk-drawer.mcad",
+      "id" : "desk-drawer",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Slider",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "A small oak drawer unit for a desk or a shelf. The case is five 10 mm boards. The drawer has a 12 mm front, 8 mm sides and back, a plywood bottom and a brass knob. Sweep the slide to pull it open.",
+      "title" : "Desk Drawer Unit",
+      "version" : 2
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "tape-dispenser.mcad",
+      "id" : "tape-dispenser",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Mirror",
+        "Linear pattern",
+        "Hinge",
+        "Play"
+      ],
+      "summary" : "A printed dispenser for a bought roll of sticky tape: the roll is pushed onto a separate printed spool, whose ends drop into open slots in the two cheeks, so a new roll goes on in a moment. A row of cutting teeth at the front tears the tape. Play it to turn the roll.",
+      "title" : "Tape Dispenser",
+      "version" : 2
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "mail-organizer.mcad",
+      "id" : "mail-organizer",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Linear pattern",
+        "Cut"
+      ],
+      "summary" : "Four 45 mm slots for envelopes and letters, with a scooped front so you can see what's in them. Each slot is 112 mm deep inside, so DL envelopes (110 × 220 mm) and A4 or Letter sheets folded in three stand in it on end.",
+      "title" : "Mail Organizer",
+      "version" : 2
+    },
+    {
+      "category" : "Office & Desk",
+      "file" : "desk-lamp.mcad",
+      "id" : "desk-lamp",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Four hinges",
+        "Limits",
+        "Cone",
+        "Sweep"
+      ],
+      "summary" : "An articulated lamp made from flat aluminium plates on steel pins. It swivels on a post in its steel base and bends at the shoulder, elbow and head. The shade is 3D printed and holds a bought bulb and socket. Drive or sweep each joint to aim the light.",
+      "title" : "Desk Lamp",
+      "version" : 2
+    },
+    {
+      "category" : "Workshop",
+      "file" : "c-clamp.mcad",
+      "id" : "c-clamp",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Cylindrical joint",
+        "Screw coupling",
+        "Sketch fillets",
+        "Sweep"
+      ],
+      "summary" : "A C-frame cut from 12 mm steel plate, with a nut welded to its top arm and a bought clamp screw with a T-handle and pad. It moves 3 mm per turn and opens up to 75 mm. Sweep the screw to watch it wind.",
+      "title" : "C-Clamp",
+      "version" : 3
+    },
+    {
+      "category" : "Workshop",
+      "file" : "open-end-wrench.mcad",
+      "id" : "open-end-wrench",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Sketch",
+        "Cut",
+        "Rounded box"
+      ],
+      "summary" : "A double open-end wrench, 13 mm at one end and 10 mm at the other, the jaws angled 15° so it can be turned over in tight spaces.",
+      "title" : "Open-End Wrench",
+      "version" : 1
+    },
+    {
+      "category" : "Workshop",
+      "file" : "bit-holder.mcad",
+      "id" : "bit-holder",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Sketch",
+        "Cut",
+        "Pattern of a pattern"
+      ],
+      "summary" : "A block that holds 24 standard ¼-inch hex bits upright: one hexagonal hole, patterned in rows and columns.",
+      "title" : "Screwdriver Bit Holder",
+      "version" : 1
+    },
+    {
+      "category" : "Workshop",
+      "file" : "tool-tote.mcad",
+      "id" : "tool-tote",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Side profile",
+        "Sketch fillets",
+        "Cut"
+      ],
+      "summary" : "An open wooden tray for carrying tools. It has a plywood bottom, pine sides, peaked ends and a centre wall with a hand hole to carry it by.",
+      "title" : "Tool Tote",
+      "version" : 2
+    },
+    {
+      "category" : "Workshop",
+      "file" : "pegboard-hook.mcad",
+      "id" : "pegboard-hook",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Round bars",
+        "Sphere"
+      ],
+      "summary" : "A hook for standard pegboard (¼-inch holes, 1 inch apart): the top peg hooks behind the board, the bottom one stops it tipping.",
+      "title" : "Pegboard Hook",
+      "version" : 1
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "gate-latch.mcad",
+      "id" : "gate-latch",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Side profile",
+        "Sweep"
+      ],
+      "summary" : "A gravity latch cut from steel plate. A bar pivots on a shoulder rivet through the plate on the gate, whose head keeps it on, and rests in a catch on the post. Lift it by the knob to open it, or sweep the pivot to watch it move.",
+      "title" : "Gate Latch",
+      "version" : 3
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "sundial.mcad",
+      "id" : "sundial",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Side profile",
+        "Sketch",
+        "Cut",
+        "Screw holes"
+      ],
+      "summary" : "A garden sundial cut from brass plate, with hour lines from 6 am to 6 pm worked out for latitude 45°, engraved with a 2 mm cutter. The gnomon, cut from 4 mm plate, is soldered in a groove in the dial. Point it north, and its sloping edge points at the pole star.",
+      "title" : "Sundial",
+      "version" : 3
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "seed-dibber.mcad",
+      "id" : "seed-dibber",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Cut"
+      ],
+      "summary" : "Push it into the soil to make a planting hole: rings mark 25, 50 and 75 mm deep, and the handle has a hole to hang it up.",
+      "title" : "Seed Dibber",
+      "version" : 2
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "tent-peg.mcad",
+      "id" : "tent-peg",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Sketch fillets",
+        "Rounded edges"
+      ],
+      "summary" : "A 200 mm tent peg with a cross-shaped stake for grip in the ground and a hook on its head for the guy line.",
+      "title" : "Tent Peg",
+      "version" : 1
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "hose-hanger.mcad",
+      "id" : "hose-hanger",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Sketch fillets",
+        "Rounded edges",
+        "Cut"
+      ],
+      "summary" : "A wall bracket for a coiled garden hose: a wide arm that rises to a lip, so the coils stay on, and two screw holes.",
+      "title" : "Hose Hanger",
+      "version" : 1
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "rain-gauge.mcad",
+      "id" : "rain-gauge",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Revolve",
+        "Cone"
+      ],
+      "summary" : "A 3D-printed rain gauge. A funnel catches the rain into a narrow tube, so each 5 mm of rain fills it about 24 mm, and the rings are 5 mm of rain apart. A spike, printed separately and glued underneath, holds it in the ground.",
+      "title" : "Rain Gauge",
+      "version" : 2
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "raised-bed-corner.mcad",
+      "id" : "raised-bed-corner",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Side profile",
+        "Cut"
+      ],
+      "summary" : "A 40 mm oak corner post for a raised garden bed, with a pointed foot to drive into the ground. Strips on two sides make channels that hold 25 mm boards at right angles, with screw holes through into the boards.",
+      "title" : "Raised Bed Corner",
+      "version" : 3
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "bird-feeder.mcad",
+      "id" : "bird-feeder",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Slider",
+        "Limits",
+        "Revolve",
+        "Sweep"
+      ],
+      "summary" : "A tube feeder with four feeding holes, perches below them and a tray to catch the seed. It hangs by cords from two lugs at the top of the tube, through holes in the roof, so the roof can slide up the cords to fill it: sweep the roof.",
+      "title" : "Bird Feeder",
+      "version" : 3
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "hose-reel.mcad",
+      "id" : "hose-reel",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Hinge",
+        "Play"
+      ],
+      "summary" : "A hose drum between two aluminium uprights, wound by a crank. The drum's printed core, its plywood flanges and the aluminium crank all sit on a bought 20 mm square steel axle, so turning the crank turns the drum; printed nylon bushes on the axle turn in the uprights, and a bolt in each end of the axle holds it together. Play it to wind the hose on.",
+      "title" : "Hose Reel",
+      "version" : 3
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "sprinkler.mcad",
+      "id" : "sprinkler",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Hinge",
+        "Revolve",
+        "Cut",
+        "Play"
+      ],
+      "summary" : "A spike-mounted sprinkler: water runs in through the hose barb, up the stand pipe and out of it into the arms' hub, which turns on the pipe between two O-rings and is kept on by a clip. Two side jets at the ends of the arms spin them round. Play it.",
+      "title" : "Garden Sprinkler",
+      "version" : 3
+    },
+    {
+      "category" : "Garden & Outdoors",
+      "file" : "clothes-peg.mcad",
+      "id" : "clothes-peg",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Side profile",
+        "Sweep"
+      ],
+      "summary" : "A wooden peg: two oak halves rock on the coil of a bought steel spring, which sits in a notch across the inside of each. The spring's legs wrap round the outside of the halves and squeeze the jaws shut; squeeze the handles and the jaws open up to 22°. A round notch grips the line.",
+      "title" : "Clothes Peg",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "dice.mcad",
+      "id" : "dice",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Sphere",
+        "Cut"
+      ],
+      "summary" : "A 16 mm game die with rounded edges. Its opposite faces add up to seven, as on any die.",
+      "title" : "Dice",
+      "version" : 1
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "chess-rook.mcad",
+      "id" : "chess-rook",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Cut",
+        "Circular pattern"
+      ],
+      "summary" : "A castle for a printed chess set, 70 mm tall in PLA: revolved from one profile, with a hollow top and six notches cut round it by a circular pattern. It prints standing up, without supports.",
+      "title" : "Chess Rook",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "marble-ramp.mcad",
+      "id" : "marble-ramp",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Cut",
+        "Rounded edges"
+      ],
+      "summary" : "One piece of a marble run: a 150 mm ramp that drops 15 mm, with a channel wide enough for a 16 mm marble. Print several and stand each one 15 mm higher than the next, so the channels meet end to end.",
+      "title" : "Marble Run Ramp",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "toy-sailboat.mcad",
+      "id" : "toy-sailboat",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Sketch fillets",
+        "Rounded edges"
+      ],
+      "summary" : "A bath-time sailboat: a rounded hull with a cockpit, a keel to keep it upright, a mast and a triangular sail.",
+      "title" : "Toy Sailboat",
+      "version" : 1
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "ring-stacker.mcad",
+      "id" : "ring-stacker",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Revolve",
+        "Sketch fillets",
+        "Slider",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "Four printed rings, largest at the bottom, on a 16 mm dowel peg glued into a 10 mm oak base. Lift the top ring off: sweep it.",
+      "title" : "Ring Stacker",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "seesaw.mcad",
+      "id" : "seesaw",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Copies of a part",
+        "Sweep"
+      ],
+      "summary" : "A toy seesaw in oak: a 12 mm plank with a seat, a back and a T handle at each end, glued to a pivot block that turns on a steel pin between two uprights screwed to the base. Sweep it to rock from side to side.",
+      "title" : "Seesaw",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "toy-swing.mcad",
+      "id" : "toy-swing",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Copies of a part",
+        "Sweep"
+      ],
+      "summary" : "A toy swing set in oak: two posts on feet hold a 16 mm dowel top bar, and a 12 mm seat hangs from it on two rope loops knotted under the seat. Sweep it to swing 45° each way.",
+      "title" : "Toy Swing",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "game-spinner.mcad",
+      "id" : "game-spinner",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Circular pattern",
+        "Hinge",
+        "Play"
+      ],
+      "summary" : "A board game spinner: a printed arrow turns on a brass pin pushed into a 6 mm oak board engraved into eight. The pin's cap keeps the arrow on. Play it to spin the arrow.",
+      "title" : "Game Spinner",
+      "version" : 2
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "toy-wagon.mcad",
+      "id" : "toy-wagon",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Copies of a part",
+        "Gear coupling",
+        "Play"
+      ],
+      "summary" : "A pull-along wagon: a plywood floor with oak sides and ends, four hangers underneath carrying two steel axles, an oak wheel glued on each axle end, and a screw eye for the string. The axles are one part placed twice, geared to turn together; play it to roll them.",
+      "title" : "Toy Wagon",
+      "version" : 6
+    },
+    {
+      "category" : "Kids & Toys",
+      "file" : "shape-sorter.mcad",
+      "id" : "shape-sorter",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Cut",
+        "Sweep"
+      ],
+      "summary" : "A 6 mm plywood box with a round, a square, a triangular and a hexagonal hole routed in its lid, and a printed block for each that passes through its own hole and no other. The router leaves round inside corners in the holes, so the blocks' corners are rounded more, with clearance all round. The lid has an oak knob and opens on two brass hinges. Sweep the lid to open it.",
+      "title" : "Shape Sorter",
+      "version" : 5
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "spice-rack.mcad",
+      "id" : "spice-rack",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Side profile",
+        "Rounded edges"
+      ],
+      "summary" : "A printed rack, 250 mm wide, with three tiers for spice jars, each higher and further back than the one in front, with a lip at the front of each tier and a rail at each end so the jars don't slide off. The steps are 4 mm walls, open underneath; printed standing on one end, every wall rises straight up, so it needs no supports.",
+      "title" : "Spice Rack",
+      "version" : 3
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "sink-strainer.mcad",
+      "id" : "sink-strainer",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Circular pattern",
+        "Cut"
+      ],
+      "summary" : "A printed strainer that sits in the plughole: a thin revolved dish with a ring of drain holes and one in the middle.",
+      "title" : "Sink Strainer",
+      "version" : 2
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "pasta-measure.mcad",
+      "id" : "pasta-measure",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Cut"
+      ],
+      "summary" : "Spaghetti for one, two, three or four: each hole's area grows with the number of people, and the hole at the end hangs it up.",
+      "title" : "Pasta Measure",
+      "version" : 1
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "trivet.mcad",
+      "id" : "trivet",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Cylinder",
+        "Cut",
+        "Circular pattern"
+      ],
+      "summary" : "A round stand for hot pots, with twelve slots for air and three feet underneath, each made once and repeated round the centre.",
+      "title" : "Trivet",
+      "version" : 2
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "jar-opener.mcad",
+      "id" : "jar-opener",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Side profile",
+        "Circular pattern",
+        "Rounded box"
+      ],
+      "summary" : "A cone-shaped cup with twelve ribs running up the inside, so a lid from about 50 to 87 mm across wedges against the ribs and grips; a tab gives you leverage to turn it.",
+      "title" : "Jar Opener",
+      "version" : 2
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "pepper-mill.mcad",
+      "id" : "pepper-mill",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Revolve",
+        "Cone",
+        "Hinge",
+        "Play"
+      ],
+      "summary" : "A square oak mill: a base and three bored blocks glued into a body with a chamber for peppercorns, and a round cap. A bought square shaft runs through a square hole in the cap, so turning the cap turns the cone burr on the shaft's end, which crushes the corns against a conical seat in the base; a retainer pressed in above the burr keeps it from lifting out, and the pepper falls out below. Play it to grind.",
+      "title" : "Pepper Mill",
+      "version" : 5
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "kitchen-timer.mcad",
+      "id" : "kitchen-timer",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Circular pattern",
+        "Sweep"
+      ],
+      "summary" : "A wind-up timer: a bought 60-minute clockwork timer movement is screwed up under the top of a printed hollow base, and the dial is pushed onto its D-shaped spindle. Turn the dial up to one full turn against the twelve marks round the base. Sweep it to set it.",
+      "title" : "Kitchen Timer",
+      "version" : 2
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "salad-spinner.mcad",
+      "id" : "salad-spinner",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Revolve",
+        "Circular pattern",
+        "Hinge",
+        "Play"
+      ],
+      "summary" : "A slotted basket that sits on a boss in the bottom of a bowl, centred by a pin. Play it to spin the water out of the leaves.",
+      "title" : "Salad Spinner",
+      "version" : 3
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "butter-dish.mcad",
+      "id" : "butter-dish",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Rounded box",
+        "Slider",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "A printed tray and cover. The cover prints upside down on its flat top with no supports; its knob is printed on its own and glued into a hole in the top. Sweep the cover to lift it off.",
+      "title" : "Butter Dish",
+      "version" : 3
+    },
+    {
+      "category" : "Kitchen",
+      "file" : "kitchen-tongs.mcad",
+      "id" : "kitchen-tongs",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Side profile",
+        "Sweep"
+      ],
+      "summary" : "Two arms cut from 4 mm stainless plate, side by side and pinned together at the back, each with a tip plate riveted beside its tip by two headed 3 mm rivets so the tips meet. Squeeze them and the tips close: sweep the pivot.",
+      "title" : "Kitchen Tongs",
+      "version" : 6
+    },
+    {
+      "category" : "Home",
+      "file" : "soap-dish.mcad",
+      "id" : "soap-dish",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Cut",
+        "Linear pattern"
+      ],
+      "summary" : "A rounded dish with seven drain slots across its floor, made once and repeated in a row.",
+      "title" : "Soap Dish",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "candle-holder.mcad",
+      "id" : "candle-holder",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Revolve",
+        "Sketch fillets"
+      ],
+      "summary" : "A round oak block cut from a 38 mm board, with a softly rounded top edge and a pocket that a standard 38 mm tealight drops into.",
+      "title" : "Tealight Holder",
+      "version" : 2
+    },
+    {
+      "category" : "Home",
+      "file" : "cable-clip.mcad",
+      "id" : "cable-clip",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Cut",
+        "Screw holes"
+      ],
+      "summary" : "Screws to a wall or the back of a desk. A cable 7 to 9 mm thick pushes in through the 6 mm gap at the top, springing the ring open, and stays.",
+      "title" : "Cable Clip",
+      "version" : 2
+    },
+    {
+      "category" : "Home",
+      "file" : "vase.mcad",
+      "id" : "vase",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Revolve",
+        "Sketch fillets"
+      ],
+      "summary" : "A bud vase with walls 3 mm thick: one revolved profile, outside and in, with filleted curves.",
+      "title" : "Vase",
+      "version" : 1
+    },
+    {
+      "category" : "Home",
+      "file" : "switch-plate.mcad",
+      "id" : "switch-plate",
+      "kind" : "part",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Rounded box",
+        "Cut",
+        "Screw holes"
+      ],
+      "summary" : "A cover plate for a single US rocker (Decora-style) switch: the standard 70 × 114 mm plate with a 33.3 × 66.7 mm opening and screw holes 96.8 mm apart, hollow behind.",
+      "title" : "Switch Plate",
+      "version" : 2
+    },
+    {
+      "category" : "Home",
+      "file" : "photo-frame.mcad",
+      "id" : "photo-frame",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Rounded box",
+        "Cut"
+      ],
+      "summary" : "A standing frame for a 10 × 15 cm photo, made from flat pieces: an oak front with a 9 × 13 cm window and an oak back, glued either side of a U-shaped plywood spacer. The photo slides down into the slot from the top, and the frame stands in a groove in an oak base.",
+      "title" : "Photo Frame",
+      "version" : 3
+    },
+    {
+      "category" : "Home",
+      "file" : "cabinet-door.mcad",
+      "id" : "cabinet-door",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "A small cabinet built from 18 mm oak boards (two sides, a top, a bottom and a shelf) with a plywood back, and a door on two bought butt hinges at its front edge. Sweep it to open the door up to 110°.",
+      "title" : "Cabinet with Door",
+      "version" : 3
+    },
+    {
+      "category" : "Home",
+      "file" : "waste-bin.mcad",
+      "id" : "waste-bin",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "3D printing",
+        "Assembly",
+        "Revolve",
+        "Hinge",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "A printed tapered bin, 250 mm tall, with a lid hinged at the back on a steel pin through a knuckle on the bin and two ears on the lid. Sweep the lid to open it.",
+      "title" : "Waste Bin",
+      "version" : 2
+    },
+    {
+      "category" : "Home",
+      "file" : "ceiling-fan.mcad",
+      "id" : "ceiling-fan",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Cone",
+        "Hinge",
+        "Play"
+      ],
+      "summary" : "Four blades cut from 6 mm plywood, screwed under a bought fan motor with a light below. The down rod from the ceiling mount passes through the top of the motor into a collar inside it, which the motor hangs on and turns about. Play it to set it turning.",
+      "title" : "Ceiling Fan",
+      "version" : 3
+    },
+    {
+      "category" : "Home",
+      "file" : "drying-rack.mcad",
+      "id" : "drying-rack",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "3D printing",
+        "Assembly",
+        "Hinge",
+        "Slider",
+        "Closed-loop linkage",
+        "Limits",
+        "Sweep"
+      ],
+      "summary" : "Two frames of oak rails and dowel rungs on steel pins, hinged at the top, one inside the other. The outer frame pivots on the floor runners and the inner one's foot pin slides in slots in them, so sweeping the hinge folds the rack from open to nearly flat while the top rises.",
+      "title" : "Drying Rack",
+      "version" : 5
+    },
+    {
+      "category" : "Home",
+      "file" : "rocking-lounge-chair.mcad",
+      "id" : "rocking-lounge-chair",
+      "kind" : "assembly",
+      "minAppVersion" : "1.2",
+      "shows" : [
+        "CNC",
+        "Assembly",
+        "Hinge",
+        "Slider",
+        "Limits",
+        "Copies of a part",
+        "Linear pattern",
+        "Sketch fillets",
+        "Sweep"
+      ],
+      "summary" : "A walnut rocking lounge chair: thick rocker sides with flared arms, a reclined slatted back with its cushion tied on, a deep seat cushion and a slatted footrest that pulls out 200 mm from under the seat like a drawer: it runs on runners between side guides under hold-down strips, and stop blocks end its travel both ways while two thirds of it is still on the runners. Play the rock, or sweep the footrest out.",
+      "title" : "Rocking Lounge Chair",
+      "version" : 3
+    }
+  ],
+  "formatVersion" : 1
+}
