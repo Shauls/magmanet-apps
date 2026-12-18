@@ -34,6 +34,7 @@
       a.setAttribute('href', base + hash);
     });
     store('mg-lang', lang);
+    try { document.dispatchEvent(new Event('mg-lang')); } catch (e) {}
   }
   var langBtn = $('#langBtn');
   var twoLang = !langBtn || langBtn.tagName === 'BUTTON';
@@ -56,6 +57,93 @@
     } catch (e) {}
   });
   if (twoLang) applyLang(isEn() ? 'en' : 'he');
+
+  /* ---------- account button (header corner) ---------- */
+  // Signed out: "Sign in". Signed in: avatar + name from the hint account/ leaves
+  // (assets/account.js), so visitors who never signed in send no account request.
+  // With a hint, the session is re-checked at most once an hour.
+  // Signed in, the button opens a small menu (my account, sign out).
+  var acct = $('#acctBtn'), menu = $('#acctMenu');
+  function closeMenu() {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    $('#acctErr').hidden = true;
+    if (acct.classList.contains('on')) acct.setAttribute('aria-expanded', 'false');
+  }
+  function forgetAcct() {
+    store('mg-acct-t', '0');
+    try { localStorage.removeItem('mg-acct'); } catch (e) {}
+    drawAcct();
+  }
+  function drawAcct() {
+    if (!acct) return;
+    var h = null;
+    try { h = JSON.parse(store('mg-acct') || 'null'); } catch (e) {}
+    var av = acct.querySelector('.acct-av'), txt = acct.querySelector('.acct-txt');
+    if (!acct._signin) acct._signin = { av: av.innerHTML, txt: txt.innerHTML };
+    acct.classList.toggle('on', !!h);
+    // Signed in: no "keep your scores" nudge under "Play now".
+    $$('.play-acct').forEach(function (x) { x.hidden = !!h; });
+    closeMenu();
+    if (h) { acct.setAttribute('aria-haspopup', 'true'); acct.setAttribute('aria-expanded', 'false'); }
+    else { acct.removeAttribute('aria-haspopup'); acct.removeAttribute('aria-expanded'); }
+    if (!h) {
+      av.innerHTML = acct._signin.av; av.style.background = '';
+      txt.innerHTML = acct._signin.txt;
+      acct.removeAttribute('title');
+      return;
+    }
+    var m = /^([^\s:]{1,16}):(#[0-9A-Fa-f]{6})$/.exec(h.a || ''), name = h.n || (h.h ? '@' + h.h : '');
+    av.textContent = m ? m[1] : (name ? Array.from(name.replace(/^@/, ''))[0].toUpperCase() : '🙂');
+    av.style.background = m ? m[2] : '';
+    if ($('#acctWho')) { $('#acctWho').textContent = name; $('#acctWho').parentNode.hidden = !name; }
+    if (name) { txt.textContent = name; acct.title = name; }
+    else { txt.innerHTML = '<span class="t-he">החשבון שלי</span><span class="t-en" lang="en">My account</span>'; }
+  }
+  if (acct) {
+    drawAcct();
+    document.addEventListener('mg-account', drawAcct);
+    window.addEventListener('storage', function (e) { if (e.key === 'mg-acct') drawAcct(); });  // signed in or out in another tab
+    var acctApi = acct.getAttribute('data-api'), acctT = +(store('mg-acct-t') || 0);
+    if (store('mg-acct') && acctApi && window.fetch && !$('#acctPage') && Date.now() - acctT > 3600e3) {
+      fetch(acctApi + '/v1/account/web/me', { credentials: 'include' }).then(function (r) {
+        if (r.status === 401) { forgetAcct(); return; }
+        if (!r.ok) return;
+        return r.json().then(function (a) {
+          store('mg-acct', JSON.stringify({ n: a.displayName || '', h: a.handle || '', a: a.avatar || '' }));
+          store('mg-acct-t', String(Date.now()));
+          drawAcct();
+        });
+      }).catch(function () {});
+    }
+    if (menu) {
+      acct.addEventListener('click', function (e) {
+        if (!acct.classList.contains('on') || e.ctrlKey || e.metaKey || e.shiftKey) return;  // signed out: a plain link
+        e.preventDefault();
+        if (!menu.hidden) { closeMenu(); return; }
+        menu.hidden = false;
+        acct.setAttribute('aria-expanded', 'true');
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && !acct.contains(e.target)) closeMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { closeMenu(); acct.focus(); }
+      });
+      var out = $('#acctOut');
+      out.addEventListener('click', function () {
+        out.disabled = true;
+        $('#acctErr').hidden = true;
+        fetch(acctApi + '/v1/account/web/signout', { method: 'POST', credentials: 'include' }).then(function (r) {
+          out.disabled = false;
+          if (r.ok || r.status === 401) {
+            forgetAcct();
+            location.href = ($('.brand') && $('.brand').getAttribute('href')) || '/';  // the guest store home
+          } else $('#acctErr').hidden = false;
+        }, function () { out.disabled = false; $('#acctErr').hidden = false; });
+      });
+    }
+  }
 
   /* ---------- theme ---------- */
   var themeBtn = $('#themeBtn');
@@ -350,7 +438,8 @@
   // Where visits and downloads come from: one tiny beacon per page view and per
   // outbound click (APK, Google Play, App Store) to the Magmanet API, with the page,
   // the traffic source (?src= / utm_source, else the referrer's category), the device
-  // class and the site language. No cookies, no ids, nothing personal; the server keeps
+  // class and the site language (and once a day: new or returning). No cookies, no ids,
+  // nothing personal; the server keeps
   // only daily counters. Skipped for Do Not Track / Global Privacy Control and bots, and
   // the site works the same when the beacon fails. See docs/attribution.md.
   var mgMeta = function (n) { var m = $('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
@@ -452,6 +541,16 @@
       if (window.fetch) fetch(url, { method: 'POST', body: body, mode: 'no-cors', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
     } catch (e) {}
   }
+  // New or returning visitor, once a day per browser: only the day of the last visit
+  // is kept (localStorage "mg-visit"), never an id. Same Do Not Track / bot rules.
+  (function () {
+    if (statsOff) return;
+    var today = new Date().toISOString().slice(0, 10), last = store('mg-visit');
+    if (last === today) return;
+    store('mg-visit', today);
+    if (store('mg-visit') !== today) return;   // storage blocked: can't tell, don't count
+    track(last ? 'vret' : 'vnew');
+  })();
   // Google Play passes this to the app (Play Install Referrer), so Play installs can be
   // counted by source too.
   // With Do Not Track / Global Privacy Control: the plain store link.
