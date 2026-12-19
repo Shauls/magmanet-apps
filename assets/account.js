@@ -390,6 +390,12 @@
       linkFromHash();
       if (!emailLink() && pendingLink()) loadAccount();
     });
+    /* Signed in and opened account/ plainly (a bookmark, the address bar): to the desktop.
+       account/?manage=1 (the header's "My account", MagmaOS settings) and any #hash
+       (#delete, #link=, #t=) stay on this page. */
+    if (!location.hash && !/(?:^|[?&])manage=1(?:&|$)/.test(location.search.slice(1)) && !pendingLink()) {
+      try { sessionStorage.setItem('mg-next', 'magmaos'); } catch (e) {}
+    }
     if (!emailLink()) loadAccount();
   }
   function emailLink() {
