@@ -556,7 +556,7 @@ const WALLS = {
 const ACCENTS = ['#5b4bdb', '#e0447a', '#0f8f80', '#e2761b', '#2f6fdb'];
 const DEFAULT_PREFS = { v: 1, theme: 'system', lang: 'he', wallpaper: 'aurora', accent: '#5b4bdb', motion: true, recentOn: true,
   pinned: ['dailyword', 'colorsort', 'sudoku', 'tzimukit', 'matchup', 'grouplists', 'chesscoach', 'pianopath', 'splitit', 'worldclock', 'perfavore', 'mathpractice'],
-  dock: ['dailyword', 'colorsort', 'grouplists', 'chesscoach', 'sudoku'], favorites: ['hilldrive', 'mahjong'], want: ['pianopath', 'sourdough'],
+  dock: ['dailyword', 'colorsort', 'grouplists', 'chesscoach', 'sudoku'], favorites: ['hilldrive', 'mahjong'], want: ['pianopath', 'sourdough'], webwant: [],
   recent: ['colorsort', 'dailyword', 'chesscoach'] };
 
 /* ======================================================================== state */
@@ -574,13 +574,19 @@ function load() {
 /* Settings follow the account: cached in localStorage for the first paint, read once from
    GET /v1/account/prefs and written back (debounced, and when the tab hides) with PUT {prefs, rev}.
    A newer write from another browser (409) is taken as the base and this browser's copy sent again. */
-const SYNC = ['v', 'theme', 'lang', 'wallpaper', 'accent', 'motion', 'recentOn', 'pinned', 'dock', 'favorites', 'want', 'recent'];
+const SYNC = ['v', 'theme', 'lang', 'wallpaper', 'accent', 'motion', 'recentOn', 'pinned', 'dock', 'favorites', 'want', 'webwant', 'recent'];
 let rev = 0, dirty = false, saveT, putT;
 /* Kids and no-account apps never go to the account (the server's contract, routers/account.py _check_prefs):
    they stay pinned on this device's desk only. */
-const LISTS = ['pinned', 'dock', 'favorites', 'want', 'recent'];
+const LISTS = ['pinned', 'dock', 'favorites', 'want', 'webwant', 'recent'];
 const deviceOnly = d => !!(BY[d] && BY[d].noacct);
-function synced() { const o = {}; for (const k of SYNC) if (P[k] !== undefined) o[k] = LISTS.includes(k) && Array.isArray(P[k]) ? P[k].filter(d => !deviceOnly(d)) : P[k]; return o; }
+function synced() { const o = {}; for (const k of SYNC) if (P[k] !== undefined) o[k] = LISTS.includes(k) && Array.isArray(P[k]) ? P[k].filter(d => !deviceOnly(d)) : P[k];
+  if (o.webwant) o.webwant = o.webwant.filter(d => BY[d] && !BY[d].web);   /* built since: no longer asked for */
+  return o; }
+/* Browser-version requests (P.webwant, counted for the owner by /v1/admin/web-requests): the app card's
+   button, or pinning an app that only runs on phones. Kids and no-account apps are never asked for. */
+const webAskable = a => !!(a && !a.web && !a.kids && !a.noacct);
+function askWeb(d) { if (!Array.isArray(P.webwant)) P.webwant = []; if (webAskable(BY[d]) && !P.webwant.includes(d)) P.webwant = P.webwant.concat(d); }
 function save() {
   clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }, 300);
   if (!ACC) return;
@@ -970,7 +976,7 @@ function pageUrl(a) { return `${location.origin}${new URL(ROOT + 'apps/' + a.dir
 
 /* ---------------------------------------------------------------- app card (no web build) */
 function cardView(a) {
-  const pinned = P.pinned.includes(a.dir), fav = P.favorites.includes(a.dir), url = pageUrl(a);
+  const pinned = P.pinned.includes(a.dir), fav = P.favorites.includes(a.dir), asked = (P.webwant || []).includes(a.dir), url = pageUrl(a);
   return `<div class="pad">
     <div class="app-hero">${tile(a)}<div><h2 class="h1">${esc(nm(a))}</h2><p class="muted" style="margin:4px 0 8px">${esc(tt([a.th, a.te]))}</p>
       <div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag">${esc(tt(CATS[a.cat] || [a.cat, a.cat]))}</span>${a.web ? `<span class="tag ok">▶ ${t('גם בדפדפן', 'Also in the browser')}</span>` : `<span class="tag">📱 ${t('בטלפון', 'On your phone')}</span>`}${a.kids ? `<span class="tag kid">${t('לילדים', 'For kids')}</span>` : ''}</div></div></div>
@@ -982,7 +988,9 @@ function cardView(a) {
     <div class="btns" style="margin-top:8px"><a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">${t('לדף האפליקציה', 'App page')}</a><button class="btn ghost sm" data-copy="${esc(url)}">${I.share}${t('העתקת קישור', 'Copy link')}</button></div>
     <div class="btns" style="margin-top:18px">
       <button class="btn ghost sm" data-pin="${a.dir}" aria-pressed="${pinned}">${I.pin}${pinned ? t('בשולחן העבודה ✓', 'On desktop ✓') : t('הצמדה לשולחן העבודה', 'Pin to desktop')}</button>
-      ${a.noacct ? '' : `<button class="btn ghost sm" data-fav="${a.dir}" aria-pressed="${fav}">${I.heart}${fav ? t('במועדפים ✓', 'Favorite ✓') : t('למועדפים', 'Favorite')}</button>`}</div></div>`;
+      ${a.noacct ? '' : `<button class="btn ghost sm" data-fav="${a.dir}" aria-pressed="${fav}">${I.heart}${fav ? t('במועדפים ✓', 'Favorite ✓') : t('למועדפים', 'Favorite')}</button>`}
+      ${webAskable(a) ? `<button class="btn ghost sm" data-webwant="${a.dir}" aria-pressed="${asked}">▶ ${asked ? t('ביקשתי גרסת דפדפן ✓', 'Browser version asked ✓') : t('רוצה לשחק בדפדפן', 'Want it in the browser')}</button>` : ''}</div>
+    ${webAskable(a) ? `<p class="muted" style="font-size:.85rem;margin:8px 0 0">${ACC ? t('אנחנו סופרים בקשות ובונים קודם את המבוקשות ביותר.', 'We count requests and build the most wanted first.') : t('בקשות נספרות כשמחוברים לחשבון Magmanet.', 'Requests count when you\'re signed in to a Magmanet account.')}</p>` : ''}</div>`;
 }
 
 /* ---------------------------------------------------------------- system apps */
@@ -1163,6 +1171,7 @@ function finishWizard(tour, skipped) {
     if (firstRun) { P.pinned = ['dailyword', 'tzimukit', 'colorsort', 'chesscoach', 'grouplists'].filter(d => BY[d]).concat('os-contacts', 'os-calendar', 'os-friends'); P.dock = P.pinned.filter(d => BY[d]).slice(0, 4); }
   } else {
     P.pinned = z.picks.concat(ESS_ORDER.filter(k => z.ess.includes(k)).map(k => 'os-' + k));
+    z.picks.forEach(askWeb);
     /* the dock gets the first browser-playable picks; never apps that stay out of the account */
     P.dock = z.picks.filter(d => !BY[d].noacct).sort((a, b) => BY[b].web - BY[a].web).slice(0, 5);
     if (z.avatar && (z.avatar !== USER.avEmoji || z.color !== USER.color)) patchAccount({ avatar: z.avatar + ':' + z.color });
@@ -1406,7 +1415,9 @@ document.addEventListener('click', e => {
   if (d.tab !== undefined) { const el = b.closest('.win'); const w = wins.find(w => w.id === +el.dataset.id); w.tab = +d.tab; render(); return; }
   if (d.set) { P[d.set] = d.val; save(); broadcast(); render(); return; }
   if (d.pref) { P[d.pref] = !on(d.pref); save(); render(); return; }
-  if (d.pin) { P.pinned = P.pinned.includes(d.pin) ? P.pinned.filter(x => x !== d.pin) : P.pinned.concat(d.pin); save(); render(); toast(P.pinned.includes(d.pin) ? t('הוצמד לשולחן העבודה', 'Pinned to the desktop') : t('הוסר משולחן העבודה', 'Removed from the desktop')); return; }
+  if (d.pin) { P.pinned = P.pinned.includes(d.pin) ? P.pinned.filter(x => x !== d.pin) : P.pinned.concat(d.pin); if (P.pinned.includes(d.pin)) askWeb(d.pin); save(); render(); toast(P.pinned.includes(d.pin) ? t('הוצמד לשולחן העבודה', 'Pinned to the desktop') : t('הוסר משולחן העבודה', 'Removed from the desktop')); return; }
+  if (d.webwant) { const on = (P.webwant || []).includes(d.webwant); if (on) P.webwant = P.webwant.filter(x => x !== d.webwant); else askWeb(d.webwant); save(); render();
+    toast(on ? t('הבקשה בוטלה', 'Request withdrawn') : t('נרשם: האפליקציות המבוקשות ביותר נבנות לדפדפן ראשונות', 'Noted: the most requested apps get a browser version first')); return; }
   if (d.fav) { P.favorites = P.favorites.includes(d.fav) ? P.favorites.filter(x => x !== d.fav) : P.favorites.concat(d.fav); save(); render(); return; }
   if (d.win) { const id = +b.closest('.win').dataset.id; const w = wins.find(w => w.id === id);
     if (d.win === 'close') closeWin(id); else if (d.win === 'min') minWin(id); else if (d.win === 'max') maxWin(id);
@@ -1590,7 +1601,7 @@ async function start() {
   setUser(r.body); loadData();
   const [apps] = await Promise.all([MgAccount.call('GET', '/v1/account/apps'), pull()]);
   if (apps.ok) LINKED = (apps.body.items || []).filter(i => BY[i.appId] && !BY[i.appId].noacct).map(i => ({ dir: i.appId, seen: i.lastSeenAt }));
-  if (firstRun) Object.assign(P, { pinned: [], dock: [], favorites: [], want: [], recent: [] });   /* a new account: no demo apps; the walkthrough fills the desk */
+  if (firstRun) Object.assign(P, { pinned: [], dock: [], favorites: [], want: [], webwant: [], recent: [] });   /* a new account: no demo apps; the walkthrough fills the desk */
   if (firstRun || qs.has('welcome')) startWizard();
   render();
   const go = !ui.wz && location.hash.match(/^#\/(?:app\/)?([a-z0-9-]+)$/);
