@@ -508,3 +508,10 @@ html[dir="ltr"] .msg-back { transform: scaleX(-1); }
 .play-acct:hover { color: var(--brand); }
 .embed .topbar, .embed .footer { display: none; }
 .embed body, html.embed body { padding-top: 0; }
+
+/* "Your own free desktop" (MagmaOS) offer: home card, build.py desk_promo */
+.desk-promo { margin-top: 18px; }
+.desk-card { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 20px 24px; border-radius: 22px; background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 16%, var(--bg)), color-mix(in srgb, var(--accent) 4%, var(--bg))); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+.desk-txt { flex: 1 1 320px; }
+.desk-txt h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.desk-txt p { margin: 0; color: var(--muted); }

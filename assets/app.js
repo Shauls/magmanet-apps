@@ -43,6 +43,13 @@
   }
   document.addEventListener('pointerdown', playLang, true);
   document.addEventListener('click', playLang, true);
+  // The free-desktop offer (build.py desk_promo / web_play_link): signed-in visitors (the
+  // account hint) go straight to their desktop instead of the sign-in page.
+  if (store('mg-acct')) $$('[data-desk]').forEach(function (a) {
+    a.setAttribute('href', a.getAttribute('data-desk'));
+    $$('[data-desk-out]', a).forEach(function (x) { x.hidden = true; });
+    $$('[data-desk-in]', a).forEach(function (x) { x.hidden = false; });
+  });
   var langBtn = $('#langBtn');
   var twoLang = !langBtn || langBtn.tagName === 'BUTTON';
   if (!twoLang) {
