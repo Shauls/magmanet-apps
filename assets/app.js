@@ -36,6 +36,13 @@
     store('mg-lang', lang);
     try { document.dispatchEvent(new Event('mg-lang')); } catch (e) {}
   }
+  // Web apps on the VPS (play.magmanet.app, a[data-play]) can't read this site's language: pass it.
+  function playLang(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-play]');
+    if (a) a.setAttribute('href', a.getAttribute('href').split('?')[0] + '?lang=' + (isEn() ? 'en' : 'he'));
+  }
+  document.addEventListener('pointerdown', playLang, true);
+  document.addEventListener('click', playLang, true);
   var langBtn = $('#langBtn');
   var twoLang = !langBtn || langBtn.tagName === 'BUTTON';
   if (!twoLang) {
