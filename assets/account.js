@@ -280,7 +280,7 @@
       var note = $('acctEmailNote'), email = $('acctEmail').value.trim();
       if (!email) return;
       $('acctEmailGo').disabled = true;
-      api('POST', '/v1/account/email/start', { email: email })
+      api('POST', '/v1/account/email/start', pendingLink() ? { email: email, link: pendingLink() } : { email: email })
         .then(function (r) {
           $('acctEmailGo').disabled = false;
           if (!r.ok) { fail(note, r); return; }
