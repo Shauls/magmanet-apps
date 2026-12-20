@@ -66,7 +66,12 @@
     var ua = navigator.userAgent || '';
     return /Android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios' : 'desktop';
   }
-  function source() { try { return sessionStorage.getItem('mg-src') || ''; } catch (e) { return ''; } }
+  // A sign-in started from the MagmaOS desktop (its buttons link account/#next=magmaos) counts as source
+  // "magmaos" in the sign-up stats; otherwise the visit's traffic source.
+  function source() {
+    if (/(^|[#&])next=magmaos(&|$)/.test(location.hash || '')) return 'magmaos';
+    try { return sessionStorage.getItem('mg-src') || ''; } catch (e) { return ''; }
+  }
   /* The header button's hint (app.js draws it, and re-checks it at most hourly). */
   function hint(acc) {
     if (acc) { set(K.hint, { n: acc.displayName || '', h: acc.handle || '', a: acc.avatar || '' }); set(K.hintT, Date.now()); }
