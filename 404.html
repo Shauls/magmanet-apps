@@ -29,7 +29,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v=e2be8dabf1">
 <script>(function(){var d=document.documentElement,l='he',t='';try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='he'){l=q;localStorage.setItem('mg-lang',q)}else{l=localStorage.getItem('mg-lang')||'he'}t=localStorage.getItem('mg-theme')||''}catch(e){}if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('en')}if(t)d.setAttribute('data-theme',t)})();</script><script>(function(){var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')})();</script>
-
+<meta name="mg-api" content="https://account.magmanet.app">
+<meta name="mg-google" content="">
+<meta name="mg-apple" content="">
 </head>
 <body class="">
 <a class="skip" href="#main"><span class="t-he">דילוג לתוכן</span><span class="t-en" lang="en">Skip to content</span></a>
@@ -42,7 +44,7 @@
     <div class="top-actions">
       <button class="pill-btn" id="langBtn" type="button" aria-label="Switch to English" data-aria-label-he="Switch to English" data-aria-label-en="החלפה לעברית"><span class="t-he">English</span><span class="t-en" lang="en">עברית</span></button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="מצב כהה / בהיר" data-aria-label-he="מצב כהה / בהיר" data-aria-label-en="Dark / light mode"><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>
-      
+      <div class="acct-wrap"><a class="acct-btn" id="acctBtn" href="/account/" data-api="https://account.magmanet.app"><span class="acct-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.9-6 7.5-6s6.7 2 7.5 6"/></svg></span><span class="acct-txt"><span class="t-he">כניסה</span><span class="t-en" lang="en">Sign in</span></span></a><div class="acct-menu" id="acctMenu" hidden><p class="acct-who"><bdi id="acctWho"></bdi></p><a href="/magmaos/"><span class="t-he">השולחן שלי</span><span class="t-en" lang="en">My desktop</span></a><a href="/messages/"><span class="t-he">הודעות</span><span class="t-en" lang="en">Messages</span></a><a href="/account/?manage=1"><span class="t-he">החשבון שלי</span><span class="t-en" lang="en">My account</span></a><button type="button" id="acctOut"><span class="t-he">יציאה</span><span class="t-en" lang="en">Sign out</span></button><p class="acct-err" id="acctErr" role="alert" hidden><span class="t-he">היציאה לא הצליחה. בדקו את החיבור ונסו שוב.</span><span class="t-en" lang="en">Could not sign out. Check your connection and try again.</span></p></div></div>
     </div>
   </div>
 </header>
@@ -50,6 +52,29 @@
 <section class="wrap nf" id="nfBox"><div class="nf-emoji" aria-hidden="true">🧭</div>
 <h1><span class="t-he">העמוד לא נמצא</span><span class="t-en" lang="en">Page not found</span></h1><p class="lead"><span class="t-he">אולי האפליקציה עברה דירה. כל האפליקציות מחכות בעמוד הבית.</span><span class="t-en" lang="en">This page may have moved. All apps are waiting on the home page.</span></p>
 <a class="btn btn-lg" href="/"><span class="t-he">לכל האפליקציות</span><span class="t-en" lang="en">Browse all apps</span></a></section>
+<section class="wrap acct prof" id="profPage" data-root="/" hidden>
+<p class="acct-note" id="profNote" role="status"><span class="t-he">טוען פרופיל…</span><span class="t-en" lang="en">Loading the profile…</span></p>
+<div class="acct-card prof-card" id="profCard" hidden>
+  <div class="acct-head">
+    <div class="acct-avatar" id="profAvatar" aria-hidden="true"></div>
+    <div class="acct-head-txt"><h1 id="profName"></h1><div class="acct-handle" id="profHandle" dir="ltr"></div></div>
+    <button class="pill-btn" id="profShare" type="button"><span class="t-he">שיתוף</span><span class="t-en" lang="en">Share</span></button>
+  </div>
+  <a class="btn btn-light prof-msg" id="profMsg" href="/messages/" hidden><span class="t-he">שליחת הודעה</span><span class="t-en" lang="en">Send a message</span></a>
+  <p class="prof-bio" id="profBio"></p>
+  <p class="acct-muted" id="profSince"></p>
+  <div id="profGamesBox" hidden>
+    <h2><span class="t-he">אפליקציות ומשחקים</span><span class="t-en" lang="en">Apps and games</span></h2>
+    <div class="prof-games" id="profGames"></div>
+  </div>
+</div>
+<div class="acct-card acct-cta" id="profCta">
+  <p><span class="t-he">רוצים פרופיל משלכם? חשבון מגמנט אחד לכל האפליקציות: כינוי, שיאים וחברים.</span><span class="t-en" lang="en">Want your own profile? One Magmanet account for every app: a handle, your best scores and friends.</span></p>
+  <a class="btn" href="/account/"><span class="t-he">ליצירת חשבון</span><span class="t-en" lang="en">Create an account</span></a>
+  <a class="btn btn-light" href="/"><span class="t-he">לכל האפליקציות</span><span class="t-en" lang="en">See all the apps</span></a>
+</div>
+</section>
+<script>(function(){if(/^\/@[A-Za-z0-9_.]{1,20}\/?$/.test(location.pathname)){document.getElementById('nfBox').hidden=true;var p=document.getElementById('profPage');p.hidden=false;p.setAttribute('data-pretty','1')}})();</script>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
@@ -68,5 +93,6 @@
   <div class="wrap copy">© 2026 Magmanet</div>
 </footer>
 <script src="/assets/app.js?v=e2be8dabf1" defer></script>
+<script src="/assets/account.js?v=e2be8dabf1" defer></script>
 </body>
 </html>

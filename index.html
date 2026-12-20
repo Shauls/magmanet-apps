@@ -42,6 +42,7 @@ if(w===c){try{history.replaceState(history.state,'',u.href)}catch(e){}return}
 u.pathname=w==='en'?'/en'+u.pathname:u.pathname.replace(/^\/en(?=\/)/,'');
 try{sessionStorage.setItem('mg-ref',document.referrer)}catch(e){}
 window.mgMoved=1;location.replace(u.href)})();</script><script>(function(){var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')})();</script>
+<script>try{var q=/[?&]store=1(&|$)/.test(location.search);if(q)sessionStorage.setItem('mg-store','1');if(!q&&localStorage.getItem('mg-acct')&&!sessionStorage.getItem('mg-store'))location.replace('magmaos/')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Magmanet","url":"https://apps.magmanet.app/","@id":"https://apps.magmanet.app/#org","logo":"https://apps.magmanet.app/assets/favicon.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://apps.magmanet.app/#website","name":"חנות האפליקציות של Magmanet","alternateName":"Magmanet App Store","url":"https://apps.magmanet.app/","description":"חנות אפליקציות לאנדרואיד: מאות אפליקציות חינמיות, בלי פרסומות, בעברית ובאנגלית – למידה, ילדים, מוזיקה, משחקים, כסף, כושר ועוד.","inLanguage":"he","publisher":{"@id":"https://apps.magmanet.app/#org"}}</script>
 </head>
 <body class="home">
@@ -55,7 +56,7 @@ window.mgMoved=1;location.replace(u.href)})();</script><script>(function(){var u
     <div class="top-actions">
       <a class="pill-btn" id="langBtn" data-lang="en" lang="en" hreflang="en" href="/en/" aria-label="Switch to English">English</a>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="מצב כהה / בהיר"><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span></button>
-      
+      <div class="acct-wrap"><a class="acct-btn" id="acctBtn" href="account/" data-api="https://account.magmanet.app"><span class="acct-av" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.9-6 7.5-6s6.7 2 7.5 6"/></svg></span><span class="acct-txt"><span class="t-he">כניסה</span></span></a><div class="acct-menu" id="acctMenu" hidden><p class="acct-who"><bdi id="acctWho"></bdi></p><a href="magmaos/"><span class="t-he">השולחן שלי</span></a><a href="messages/"><span class="t-he">הודעות</span></a><a href="account/?manage=1"><span class="t-he">החשבון שלי</span></a><button type="button" id="acctOut"><span class="t-he">יציאה</span></button><p class="acct-err" id="acctErr" role="alert" hidden><span class="t-he">היציאה לא הצליחה. בדקו את החיבור ונסו שוב.</span></p></div></div>
     </div>
   </div>
 </header>
