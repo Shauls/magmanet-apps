@@ -696,10 +696,11 @@
     }
     function route() {
       var h = location.hash || '';
-      var c = h.match(/^#c=([A-Za-z0-9]{1,32})$/), to = h.match(/^#to=@?([A-Za-z0-9_.]{1,20})$/);
+      /* #to=<handle>&draft=<text> (MagmaOS Assistant): the text waits in the box; only the person's Send sends it */
+      var c = h.match(/^#c=([A-Za-z0-9]{1,32})$/), to = h.match(/^#to=@?([A-Za-z0-9_.]{1,20})(?:&draft=([^&]{0,24000}))?$/);
       say($('msgNote'), '');
       if (c) openThread(c[1]);
-      else if (to) startTo(to[1]);
+      else if (to) { startTo(to[1]); if (to[2]) { try { $('msgText').value = decodeURIComponent(to[2]).slice(0, 2000); } catch (e) {} } }
       else { cur = null; curTo = null; show(false); }
     }
     $('msgNewForm').onsubmit = function (e) {
