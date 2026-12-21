@@ -429,6 +429,8 @@ body.lb-open { overflow: hidden; }
 .acct-providers { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .acct-providers[hidden] { display: none; }
 .acct-apple { background: #000; color: #fff; width: 300px; max-width: 100%; box-shadow: none; }
+.acct-facebook { background: #1877f2; color: #fff; width: 300px; max-width: 100%; box-shadow: none; }
+.acct-facebook b { font-family: Arial, sans-serif; font-weight: 800; font-size: 1.15em; margin-inline-end: 4px; }
 .acct-or { color: var(--muted); font-size: .88rem; display: flex; align-items: center; gap: 10px; width: 100%; }
 .acct-or::before, .acct-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .acct-perks { margin: 6px 0 0; padding-inline-start: 0; list-style: none; display: grid; gap: 6px; }

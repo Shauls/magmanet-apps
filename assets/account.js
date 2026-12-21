@@ -1,5 +1,5 @@
 /* Magmanet account pages (account/, u/ and /@handle via 404.html): sign in with Google,
-   Apple or an email link, the account page and public profiles. Loaded only on those
+   Apple, Facebook or an email link, the account page and public profiles. Loaded only on those
    pages; the rest of the site reads nothing but the local "mg-acct-hint" (app.js).
 
    How it signs in: the account host's /v1/account/web/* (server app/routers/account_web.py)
@@ -13,7 +13,7 @@
   function $(id) { return document.getElementById(id); }
   function meta(n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute('content') || '' : ''; }
   var API = meta('mg-api');
-  var CFG = { google: meta('mg-google'), apple: meta('mg-apple') };
+  var CFG = { google: meta('mg-google'), apple: meta('mg-apple'), facebook: meta('mg-facebook') };
   var K = { hint: 'mg-acct', hintT: 'mg-acct-t', link: 'mg-acct-link' };
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -256,12 +256,14 @@
     ids.textContent = '';
     (acc.identities || []).forEach(function (i) {
       var li = el('li');
-      li.appendChild(el('b', null, { google: 'Google', apple: 'Apple', email: isEn() ? 'Email' : 'אימייל' }[i.provider] || i.provider));
+      li.appendChild(el('b', null, { google: 'Google', apple: 'Apple', facebook: 'Facebook', email: isEn() ? 'Email' : 'אימייל' }[i.provider] || i.provider));
       if (i.email) li.appendChild(el('span', 'acct-muted', ' ' + i.email));
       ids.appendChild(li);
     });
     var hasGoogle = (acc.identities || []).some(function (i) { return i.provider === 'google'; });
     $('acctAddGoogle').hidden = !CFG.google || hasGoogle;
+    var hasFacebook = (acc.identities || []).some(function (i) { return i.provider === 'facebook'; });
+    $('acctAddFacebook').hidden = !CFG.facebook || hasFacebook;
     if (fresh && !acc.handle) $('acctHandle').focus();
   }
 
@@ -383,11 +385,63 @@
     }, function () {});
   }
 
+  /* Facebook Login without Facebook's script: a plain redirect to Facebook's sign-in page,
+     which sends the person back to this page with #access_token=...&state=... (the server
+     checks the token with Facebook). Nothing from Facebook loads until someone taps the button.
+     The state (random, kept for this tab) says the answer is ours and whether it adds Facebook
+     to the signed-in account. Facebook's App settings must list this page as a redirect URI. */
+  var FB_DIALOG = 'https://www.facebook.com/v23.0/dialog/oauth';
+  function facebookGo(add) {
+    var bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    var state = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    try { sessionStorage.setItem('mg-fb-state', JSON.stringify({ s: state, add: !!add, by: (($('acctBirth') || {}).value || '') })); } catch (e) { return; }
+    location.href = FB_DIALOG + '?' + new URLSearchParams({
+      client_id: CFG.facebook, redirect_uri: location.origin + location.pathname,
+      response_type: 'token', scope: 'public_profile,email', state: state,
+      locale: isEn() ? 'en_US' : 'he_IL',
+    }).toString();
+  }
+  function setupFacebook() {
+    if (!CFG.facebook) return;
+    var b = $('acctFacebook');
+    b.hidden = false;
+    b.onclick = function () { facebookGo(false); };
+    $('acctAddFacebook').onclick = function () { facebookGo(true); };
+  }
+  function facebookReturn() {
+    // The token comes in the #hash; a cancel or an error may come in the ?query instead.
+    var q = new URLSearchParams((location.hash || '').replace(/^#/, '')), saved = null;
+    if (!q.get('access_token') && !q.get('error')) q = new URLSearchParams(location.search);
+    if (!q.get('state') || (!q.get('access_token') && !q.get('error'))) return false;
+    try { saved = JSON.parse(sessionStorage.getItem('mg-fb-state')); sessionStorage.removeItem('mg-fb-state'); } catch (e) {}
+    var keep = new URLSearchParams(location.search);
+    ['state', 'error', 'error_reason', 'error_code', 'error_description', 'error_message'].forEach(function (k) { keep.delete(k); });
+    try { history.replaceState(null, '', location.pathname + (keep.toString() ? '?' + keep.toString() : '')); } catch (e) {}
+    var token = q.get('access_token');
+    if (!saved || saved.s !== q.get('state') || !token) {
+      loadAccount();
+      if (q.get('error') !== 'access_denied') say($('acctNote'), 'הכניסה עם Facebook לא הושלמה. נסו שוב.', 'Facebook sign-in didn\'t finish. Try again.', 'bad');
+      return true;
+    }
+    if (saved.add) {
+      api('POST', '/v1/account/identities/facebook', { idToken: token }).then(function (r) {
+        loadAccount();
+        if (r.ok) say($('acctProfileNote'), 'Facebook נוסף לחשבון', 'Facebook added to your account', 'ok'); else fail($('acctProfileNote'), r);
+      });
+      return true;
+    }
+    if (saved.by && $('acctBirth')) $('acctBirth').value = saved.by;
+    signin('facebook', { idToken: token }).then(function (ok) { if (!ok && !pending) loadAccount(); });
+    return true;
+  }
+
   function initAccount() {
     wireAccount();
     setupGoogle();
     setupApple();
-    $('acctProviders').hidden = !CFG.google && !CFG.apple;
+    setupFacebook();
+    $('acctProviders').hidden = !CFG.google && !CFG.apple && !CFG.facebook;
     // The email link: account/#t=<token> (ACCOUNT_EMAIL_LINK_URL on the server). Also when
     // the link opens in this same tab (only the #hash changes, the page doesn't reload).
     linkFromHash();
@@ -401,7 +455,7 @@
     if (!location.hash && !/(?:^|[?&])manage=1(?:&|$)/.test(location.search.slice(1)) && !pendingLink()) {
       try { sessionStorage.setItem('mg-next', 'magmaos'); } catch (e) {}
     }
-    if (!emailLink()) loadAccount();
+    if (!emailLink() && !facebookReturn()) loadAccount();
   }
   function emailLink() {
     var m = (location.hash || '').match(/[#&]t=([A-Za-z0-9_-]{20,200})/);
