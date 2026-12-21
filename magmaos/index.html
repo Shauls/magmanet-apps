@@ -83,6 +83,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .tray-btn { position: relative; height: 30px; min-width: 30px; padding-inline: 7px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; display: inline-grid; place-items: center; font-size: .9rem; font-weight: 700; }
 .tray-btn svg { font-size: 1.05rem; }
 .clock { font-variant-numeric: tabular-nums; padding-inline: 6px; font-weight: 600; font-size: .88rem; white-space: nowrap; }
+.tile .badge { top: -5px; inset-inline-end: -5px; font-style: normal; border: 2px solid var(--surface); min-width: 20px; height: 20px; }
 .badge { position: absolute; top: 1px; inset-inline-end: 0; min-width: 16px; height: 16px; border-radius: 99px; background: var(--brand-2); color: #fff; font-size: 10px; font-weight: 800; display: grid; place-items: center; padding-inline: 3px; }
 .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; background: var(--av, #7C4DFF); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
 .avatar.lg { width: 84px; height: 84px; font-size: 44px; }
@@ -157,6 +158,26 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .wb.x:hover { background: #e5484d; color: #fff; }
 .wbody { flex: 1; min-height: 0; overflow: auto; position: relative; }
 .wbody iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+/* launch: the app's icon and a moving bar from the click until the app has drawn (bridge "loaded") */
+.wload { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--surface); cursor: progress; transition: opacity .3s ease; }
+.wload .tile { --s: 88px; box-shadow: 0 10px 30px rgba(0,0,0,.16); animation: launchPop .45s cubic-bezier(.2,.9,.25,1.12) both; }
+.wload b { font-size: 1.05rem; font-weight: 650; letter-spacing: -.01em; }
+.wload .bar { width: 148px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text) 10%, transparent); overflow: hidden; }
+.wload .bar i { display: block; height: 100%; width: 40%; border-radius: 2px; background: var(--text); animation: launchSlide 1.1s cubic-bezier(.45,0,.55,1) infinite; }
+.wload.out { opacity: 0; pointer-events: none; }
+.win.loading .wbody { cursor: progress; }
+@keyframes launchPop { from { opacity: 0; transform: scale(.82); } }
+@keyframes launchSlide { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+[dir="rtl"] .wload .bar i { animation-name: launchSlideRtl; }
+@keyframes launchSlideRtl { from { transform: translateX(110%); } to { transform: translateX(-260%); } }
+/* every press answers at once */
+.tile { transition: transform .12s cubic-bezier(.2,.8,.2,1), filter .12s; }
+.dbtn:active .tile, .lapp:active .tile, .wl button:active .tile, .dicon:active .tile { transform: scale(.88); filter: brightness(.86); }
+.wl button:active, .menu-item:active, .chip:active, .wb:active { transform: scale(.97); }
+.dbtn.launching .tile { animation: dockBounce .62s cubic-bezier(.3,0,.4,1) infinite; }
+@keyframes dockBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px); } 70% { transform: translateY(-4px); } }
+.win.zoom { animation: winZoom .34s cubic-bezier(.2,.9,.25,1.02); }
+@keyframes winZoom { from { opacity: .4; transform: scale(.12); } }
 .wstat { flex: none; height: 24px; display: flex; align-items: center; gap: 8px; padding-inline: 10px; font-size: .72rem; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; overflow: hidden; }
 .dotlive { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
 .dotlive.off { background: #b0b3c0; }
@@ -491,6 +512,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
    The app index (catalog.json, never kids-flag guesses: build.py reads runCoreApp(kidsApp: true)),
    the person (GET /v1/account) and the apps connected to the account (GET /v1/account/apps). */
 const D = JSON.parse(document.getElementById('mgos-data').textContent);
+const PLAY_ORIGIN = (() => { try { return new URL(D.playRoot, location.href).origin; } catch (e) { return location.origin; } })();
 const ROOT = D.root;
 const APPS = D.apps.map(([dir, he, en, cat, th, te, f]) => ({ dir, he, en, cat, th, te, web: !!(f & 1), noacct: !!(f & 2), kids: !!(f & 4), h: hue(dir) }));
 /* noacct: runCoreApp(kidsApp: true) (kids apps, and a few private health apps): never linked, recorded or suggested.
@@ -613,7 +635,35 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 let firstRun = false;   /* GET /v1/account/prefs answered rev 0: this account has never set up a desktop */
 const onbKey = () => 'mgos-onb-' + (ACC ? ACC.id : 'x');   /* this browser finished (or skipped) the walkthrough for this account */
 function onboardedHere() { try { return !!localStorage.getItem(onbKey()); } catch (e) { return false; } }
-let notifs = [];   /* GET /v1/account/notifications: not built yet */
+/* New messages: GET /v1/messages every 20 s while the tab shows (and when it comes back), so a message
+   reaches the desk without the Messages window open: a count on Messages and the bell, and a toast. */
+let notifs = [];   /* {thread, who, text, request, n, at}: conversations with something unread, requests first */
+let msgN = 0, msgSeen = null, msgT = null;
+async function checkMsgs() {
+  if (!ACC || !window.MgAccount || document.hidden) return;
+  const r = await MgAccount.call('GET', '/v1/messages');
+  if (!r.ok) { if (r.status === 403) clearInterval(msgT); return; }   /* under 18 (too_young): no messages */
+  const items = (r.body.items || []).filter(i => i.status === 'request' || (i.unread && i.status !== 'requested'));
+  const next = items.map(i => ({ thread: i.id, request: i.status === 'request', n: i.unread || 1, at: i.lastAt,
+    who: i.with && !i.with.deleted ? (i.with.displayName || '@' + i.with.handle) : t('חשבון שנמחק', 'Deleted account'),
+    text: i.last && !i.last.removed ? i.last.text : '' }));
+  const n = next.reduce((s, i) => s + i.n, 0), key = next.map(i => i.thread + ':' + i.at).join();
+  const fresh = msgSeen !== null && next.find(i => !msgSeen.includes(i.thread + ':' + i.at));
+  const msgWin = wins.find(w => w.key === 'sys:messages' && !w.min && w.id === focused);
+  if (fresh && !msgWin) toast('✉️ ' + (fresh.request ? t('בקשת הודעה מ־', 'Message request from ') : t('הודעה חדשה מ־', 'New message from ')) + fresh.who);
+  const changed = n !== msgN || key !== notifs.map(i => i.thread + ':' + i.at).join();
+  notifs = next; msgN = n; msgSeen = next.map(i => i.thread + ':' + i.at);
+  if (changed) render();
+}
+function watchMsgs() {
+  checkMsgs(); clearInterval(msgT); msgT = setInterval(checkMsgs, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkMsgs(); });
+}
+function openThread(id) {   /* Messages at #c=<conversation> */
+  openApp('sys:messages'); const w = wins.find(x => x.key === 'sys:messages'); if (!w) return;
+  w.url = pageSrc(w.app, '#c=' + encodeURIComponent(id)); const f = frames.get(w.id); if (f) f.src = w.url;
+  setTimeout(checkMsgs, 1500);   /* opening it marks it read */
+}
 let mode = 'desktop';          // desktop | tablet | phone
 let wins = [];                  // open windows
 let zTop = 20, wid = 0, focused = null;
@@ -626,7 +676,7 @@ const t = (he, e) => en() ? e : he;
 const tt = pair => Array.isArray(pair) ? (en() ? pair[1] : pair[0]) : pair;
 const nm = a => en() ? a.en : a.he;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const tile = (a, extra = '') => a.sys ? `<span class="tile sys${SYS[a.sys] && SYS[a.sys].ess ? ' ess-' + a.sys : ''}" aria-hidden="true">${a.emoji}</span>` :
+const tile = (a, extra = '') => a.sys ? `<span class="tile sys${SYS[a.sys] && SYS[a.sys].ess ? ' ess-' + a.sys : ''}" aria-hidden="true">${a.emoji}${a.sys === 'messages' && msgN ? `<i class="badge">${msgN > 99 ? '99+' : msgN}</i>` : ''}</span>` :
   `<span class="tile" style="--h:${a.h}" aria-hidden="true"><img src="${ROOT}img/icons/${a.dir}-192.png" alt="" loading="lazy" decoding="async">${a.web ? '<i class="web">▶</i>' : ''}${a.kids ? `<i class="kid">${t('ילדים', 'Kids')}</i>` : ''}${extra}</span>`;
 const on = pref => pref === 'showStats' ? P.showStats !== false : !!P[pref];
 const sysApp = k => Object.assign({ sys: k }, SYS[k], { he: SYS[k].he, en: SYS[k].en }, k === 'profile' && USER.avEmoji ? { emoji: USER.avEmoji } : {});
@@ -668,7 +718,7 @@ function applyGlobal() {
   html.style.setProperty('--accent', P.accent);
   html.classList.toggle('reduce', !P.motion);
   html.classList.toggle('wp-light', ['plain', 'mint'].includes(P.wallpaper));   /* pale tops: dark greeting text in light mode */
-  document.title = 'MagmaOS';
+  document.title = (msgN ? '(' + msgN + ') ' : '') + 'MagmaOS';
   $('#skip').textContent = t('דלג לרציף', 'Skip to dock');
 }
 function isDark() { return P.theme === 'dark' || (P.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); }
@@ -699,7 +749,7 @@ function renderNow() {
   os.className = mode;
   html.className = html.className.replace(/\b(desktop|tablet|phone)\b/g, '').trim() + ' ' + mode;
   html.classList.toggle('app-open', wins.some(w => !w.min));
-  const unread = notifs.filter(n => n.unread).length;
+  const unread = msgN;
   let out = `<div class="wall" aria-hidden="true"></div>`;
   if (mode === 'phone') out += phoneHome(unread);
   else out += `
@@ -751,7 +801,7 @@ function dock() {
   const pinned = P.dock.map(d => BY[d]).filter(Boolean);
   const extra = [...new Set(running)].filter(k => !P.dock.includes(k) && k !== 'sys:myapps').map(k => k.startsWith('sys:') ? sysApp(k.slice(4)) : BY[k]).filter(Boolean);
   const btn = a => { const k = a.sys ? 'sys:' + a.sys : a.dir; const w = wins.filter(w => w.key === k);
-    const cls = w.length ? (w.every(x => x.min) ? 'run min' : 'run') : '';
+    const cls = (w.length ? (w.every(x => x.min) ? 'run min' : 'run') : '') + (w.some(x => x.loading) ? ' launching' : '');
     return `<button class="dbtn ${cls}" data-open="${k}" aria-label="${esc(nm(a))}${w.length ? ' · ' + t('פתוח', 'open') : ''}">${tile(a)}<span class="tip" aria-hidden="true">${esc(nm(a))}</span></button>`; };
   return `<button class="dbtn" data-act="launcher" aria-label="${t('כל האפליקציות', 'All apps')}"><span class="tile launch-tile" aria-hidden="true">${I.grid}</span><span class="tip" aria-hidden="true">${t('כל האפליקציות', 'All apps')}</span></button>`
     + pinned.map(btn).join('') + (extra.length ? '<span class="dsep" aria-hidden="true"></span>' + extra.map(btn).join('') : '')
@@ -832,7 +882,10 @@ function launcher() {
 function notifPop() {
   return `<div class="scrim" data-act="close-layer" style="background:transparent"></div><div class="pop glass" role="dialog" aria-label="${t('התראות', 'Notifications')}">
     <header><span>${t('התראות', 'Notifications')}</span><span class="row">${mode === 'phone' ? '' : ''}${mode === 'phone' ? `<button class="wb" data-act="close-layer" aria-label="${t('סגירה', 'Close')}">${I.x}</button>` : ''}</span></header>
-    <div class="scroll"><div class="empty"><div class="em">🔔</div><p class="muted">${t('אין התראות חדשות. עדכוני אפליקציות ופעילות של חברים יופיעו כאן.', 'Nothing new. App updates and friends\' activity will show up here.')}</p></div></div></div>`;
+    <div class="scroll">${notifs.length ? notifs.map(i => `<button class="notif unread menu-item" data-msgc="${esc(i.thread)}" style="width:100%;text-align:start">
+      <span class="tile sys ess-messages" aria-hidden="true">✉️</span><span style="flex:1;min-width:0"><b>${esc(i.who)}</b>${i.request ? ` <span class="muted" style="font-size:.8rem">${t('בקשת הודעה', 'Message request')}</span>` : i.n > 1 ? ` <span class="muted" style="font-size:.8rem">· ${i.n}</span>` : ''}
+      <div class="muted" style="font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.text)}</div></span></button>`).join('')
+      : `<div class="empty"><div class="em">🔔</div><p class="muted">${t('אין התראות חדשות. הודעות חדשות ופעילות של חברים יופיעו כאן.', 'Nothing new. New messages and friends\' activity will show up here.')}</p></div>`}</div></div>`;
 }
 function mePop() {
   const items = [['sys:profile', I.user, t('הפרופיל שלי', 'My profile')], ['sys:myapps', I.heart, t('האפליקציות שלי', 'My apps')], ['sys:messages', '✉️', t('הודעות', 'Messages')], ['sys:settings', I.gear, t('הגדרות', 'Settings')]];
@@ -869,9 +922,10 @@ function openApp(k, from) {
   const W = innerWidth, H = innerHeight, n = wins.length;
   const size = kind === 'web' ? { w: a.dir === 'matchup' ? 420 : 460, h: 640 } : kind === 'card' ? { w: 520, h: 560 } : a.sys === 'settings' || a.sys === 'contacts' ? { w: 720, h: 560 } : a.sys === 'stickies' ? { w: 340, h: 360 } : a.sys === 'calendar' ? { w: 560, h: 620 } : { w: 600, h: 580 };
   const ww = Math.min(size.w, W - 40), hh = Math.min(size.h, H - 150);
-  w = { id: ++wid, key: k, app: a, kind, w: ww, h: hh, x: Math.round((W - ww) / 2 + (n % 5 - 2) * 34), y: Math.max(52, Math.round((H - 88 - hh) / 2) + (n % 5 - 2) * 26), z: ++zTop, tab: 0 };
+  const fr = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+  w = { id: ++wid, key: k, app: a, kind, w: ww, h: hh, from: fr ? { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 } : null, x: Math.round((W - ww) / 2 + (n % 5 - 2) * 34), y: Math.max(52, Math.round((H - 88 - hh) / 2) + (n % 5 - 2) * 26), z: ++zTop, tab: 0 };
   wins.push(w);
-  if (kind === 'web') { enforceCap(w); w.live = true; }
+  if (kind === 'web') { enforceCap(w); w.live = true; w.loading = true; }
   if (kind === 'page') { w.live = true; w.url = pageSrc(a); }
   focused = w.id;
   if (mode === 'phone') { if (location.hash !== '#/' + route(k)) history.pushState({ k }, '', '#/' + route(k)); }
@@ -883,14 +937,15 @@ function enforceCap(keep) {
   while (live.length >= LIVE_CAP()) { const o = live.shift(); suspend(o); }
 }
 function suspend(w) { w.live = false; w.susp = true; toast(t(`${nm(w.app)} הושהתה כדי לחסוך זיכרון`, `${nm(w.app)} was suspended to save memory`)); }
-function resume(w) { enforceCap(w); w.live = true; w.susp = false; }
+function resume(w) { enforceCap(w); w.live = true; w.susp = false; w.loading = true; }
 function focusWin(id) { const w = wins.find(w => w.id === id); if (!w) return; w.z = ++zTop; focused = id;
   document.querySelectorAll('.win').forEach(el => el.classList.toggle('focus', +el.dataset.id === id));
   const el = document.querySelector(`.win[data-id="${id}"]`); if (el) el.style.zIndex = w.z;
   const tl = $('#wtitle'); if (tl) tl.innerHTML = focusedTitle(); }
 function closeWin(id) {
   const el = document.querySelector(`.win[data-id="${id}"]`);
-  const done = () => { wins = wins.filter(w => w.id !== id); const top = wins.filter(w => !w.min).sort((a, b) => b.z - a.z)[0]; focused = top ? top.id : null;
+  const done = () => { if (wins.some(w => w.id === id && w.key === 'sys:messages')) setTimeout(checkMsgs, 300);   /* what was read there leaves the count */
+    wins = wins.filter(w => w.id !== id); const top = wins.filter(w => !w.min).sort((a, b) => b.z - a.z)[0]; focused = top ? top.id : null;
     if (mode === 'phone' && location.hash.length > 2) history.replaceState(null, '', '#/'); render(); };
   if (el && P.motion) { el.classList.add('closing'); setTimeout(done, 150); } else done();
 }
@@ -916,10 +971,12 @@ function mountWins() {
       el.dataset.id = w.id; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'wt' + w.id);
       el.innerHTML = `<div class="tbar" data-drag="${w.id}"></div><div class="wbody"></div><div class="wstat" hidden></div><span class="resz" data-resize="${w.id}" aria-hidden="true"></span>`;
       root.appendChild(el); winEls.set(w.id, el);
+      if (w.from && mode === 'desktop' && P.motion) { el.style.transformOrigin = `${w.from.x - w.x}px ${w.from.y - w.y}px`; el.dataset.zoom = '1'; }
     }
     el.hidden = !!w.min;             /* hidden, not detached: a detached iframe reloads */
     if (w.min) continue;
-    el.className = 'win' + (w.id === focused ? ' focus' : '') + (w.max || mode !== 'desktop' ? ' max' : '');
+    el.className = 'win' + (w.id === focused ? ' focus' : '') + (w.max || mode !== 'desktop' ? ' max' : '') + (w.loading ? ' loading' : '') + (el.dataset.zoom ? ' zoom' : '');
+    if (el.dataset.zoom) setTimeout(() => { delete el.dataset.zoom; el.classList.remove('zoom'); }, 360);
     if (mode === 'desktop' && !w.max) {
       w.x = Math.min(Math.max(w.x, -w.w + 120), W - 80); w.y = Math.min(Math.max(w.y, 44), H - 130);
       Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px' });
@@ -948,6 +1005,13 @@ function mountWins() {
         if (!f) { f = document.createElement('iframe'); f.title = nm(w.app); f.allow = 'fullscreen; clipboard-write'; f.src = playUrl(w.app); frames.set(w.id, f); }
         if (f.parentNode !== body) { body.textContent = ''; body.appendChild(f); }
         f.title = nm(w.app);
+        let ov = body.querySelector('.wload');
+        if (w.loading && !ov) {
+          ov = document.createElement('div'); ov.className = 'wload'; ov.setAttribute('role', 'progressbar'); ov.setAttribute('aria-label', t(`פותחים את ${nm(w.app)}`, `Opening ${nm(w.app)}`));
+          ov.innerHTML = `${tile(w.app)}<b>${esc(nm(w.app))}</b><span class="bar"><i></i></span>`; body.appendChild(ov);
+          /* builds without the "loaded" message: give up waiting a while after the page has loaded */
+          f.addEventListener('load', () => setTimeout(() => launched(w.id), 9000), { once: true });
+        } else if (!w.loading && ov) ov.remove();
       } else {
         frames.delete(w.id);
         body.innerHTML = `<button class="susp" data-resume="${w.id}" style="border:0;cursor:pointer;width:100%"><div>${tile(w.app)}<b>${t('האפליקציה הושהתה', 'App suspended')}</b><p class="muted" style="margin:4px 0 0">${t(`עד ${LIVE_CAP()} אפליקציות רצות בבת אחת. לחיצה ממשיכה מאיפה שעצרת.`, `Up to ${LIVE_CAP()} apps run at once. Click to pick up where you left off.`)}</p></div></button>`;
@@ -965,7 +1029,7 @@ function mountWins() {
   }
   for (const id of [...frames.keys()]) if (!wins.some(w => w.id === id && (w.live || w.kind === 'page'))) frames.delete(id);
 }
-function post(w, msg) { const f = frames.get(w.id); if (f && f.contentWindow) try { f.contentWindow.postMessage(Object.assign({ mg: 1 }, msg), location.origin); } catch (e) {} }
+function post(w, msg) { const f = frames.get(w.id); if (f && f.contentWindow) try { f.contentWindow.postMessage(Object.assign({ mg: 1 }, msg), w.kind === 'web' ? PLAY_ORIGIN : location.origin); } catch (e) {} }
 function pageSrc(a, hash) { return `${ROOT}${SYS[a.sys].page}?embed=1&lang=${P.lang}&theme=${isDark() ? 'dark' : 'light'}${hash || ''}`; }
 function messageTo(handle) {   /* Messages opens a new conversation at #to=<handle> */
   openApp('sys:messages'); const w = wins.find(x => x.key === 'sys:messages'); if (!w) return;
@@ -1410,6 +1474,7 @@ document.addEventListener('click', e => {
   if (d.eadd !== undefined && W) { const ti = $('#et' + W.id), tm = $('#eh' + W.id); if (!ti.value.trim()) { ti.focus(); return; }
     DATA.events.push({ id: Date.now(), date: W.cd || ymd(new Date()), time: tm.value, title: ti.value.trim() }); ti.value = ''; tm.value = ''; saveData(); render(); return; }
   if (d.open) { openApp(d.open, b); return; }
+  if (d.msgc) { closeLayers(); openThread(d.msgc); return; }
   if (d.cat !== undefined) { ui.lcat = d.cat || null; refreshLauncher(); return; }
   if (d.resume) { const w = wins.find(w => w.id === +d.resume); if (w) { resume(w); focusWin(w.id); render(); } return; }
   if (d.copy) { copy(d.copy); return; }
@@ -1517,13 +1582,23 @@ document.addEventListener('keydown', e => {
 });
 /* app -> shell bridge (production: check e.origin === location.origin and e.source) */
 addEventListener('message', e => {
-  const d = e.data; if (e.origin !== location.origin || !d || d.mg !== 1) return;
+  const d = e.data; if ((e.origin !== location.origin && e.origin !== PLAY_ORIGIN) || !d || d.mg !== 1) return;
   for (const [id, f] of frames) if (f.contentWindow === e.source) {
     const w = wins.find(w => w.id === id); const s = $('#br' + id);
+    if ((d.type === 'loaded' || d.type === 'loadfail') && w) launched(id);
     if (d.type === 'ready' && w) { post(w, { type: 'theme', dark: isDark(), accent: P.accent }); post(w, { type: 'lang', lang: P.lang }); }
     if (d.type === 'badge' && w && !w.app.noacct) toast('🎉 ' + nm(w.app) + t(' – כל הכבוד!', ' – well done!'));
   }
 });
+/* the app in a window has drawn its first frame (or failed and shows its own Try again) */
+function launched(id) {
+  const w = wins.find(x => x.id === id); if (!w || !w.loading) return;
+  w.loading = false;
+  const el = winEls.get(id), ov = el && el.querySelector('.wload');
+  if (el) el.classList.remove('loading');
+  if (ov) { ov.classList.add('out'); setTimeout(() => ov.remove(), 320); }
+  document.querySelectorAll(`.dbtn[data-open="${CSS.escape(w.key)}"]`).forEach(b => b.classList.remove('launching'));
+}
 function broadcast() { applyGlobal(); for (const w of wins) if (w.kind === 'page') { const f = frames.get(w.id); w.url = pageSrc(w.app); if (f) f.src = w.url; } for (const w of wins) { post(w, { type: 'theme', dark: isDark(), accent: P.accent }); post(w, { type: 'lang', lang: P.lang }); } }
 
 /* drag, snap, resize */
@@ -1605,6 +1680,7 @@ async function start() {
   if (firstRun) Object.assign(P, { pinned: [], dock: [], favorites: [], want: [], webwant: [], recent: [] });   /* a new account: no demo apps; the walkthrough fills the desk */
   if (firstRun || qs.has('welcome')) startWizard();
   render();
+  watchMsgs();
   const go = !ui.wz && location.hash.match(/^#\/(?:app\/)?([a-z0-9-]+)$/);
   if (go) { history.replaceState(null, '', location.pathname + location.search + '#/'); openApp(BY[go[1]] ? go[1] : SYS[go[1]] ? 'sys:' + go[1] : null); }   /* back from a deep link lands on home, not off the site */
   else if (!ui.wz && !qs.has('noboot') && !sessionStorage.getItem('mgos-booted')) { sessionStorage.setItem('mgos-booted', '1'); boot(); }
