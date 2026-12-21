@@ -1628,7 +1628,7 @@ function aiSubmit(text) {
   chat.draft = '';
   chat.view.push({ kind: 'u', text: q });
   const now = new Date();
-  const ctx = `<context>Local time: ${now.toLocaleString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })} (${Intl.DateTimeFormat().resolvedOptions().timeZone || 'local'}), ISO date ${ymd(now)}. Interface language (use only if the message has no clear language): ${en() ? 'English' : 'Hebrew'}. Screen: ${mode}.</context>`;
+  const ctx = `<context>Local time: ${now.toLocaleString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })} (${Intl.DateTimeFormat().resolvedOptions().timeZone || 'local'}), ISO date ${ymd(now)}. Interface language: ${en() ? 'English' : 'Hebrew'} (the reply follows the message's language, not this). Screen: ${mode}.</context>`;
   const blocks = [{ type: 'text', text: q }, { type: 'text', text: ctx }];
   const last = chat.msgs[chat.msgs.length - 1];
   if (last && last.role === 'user') last.content = last.content.concat(blocks);   /* the turn before failed: one user turn, not two */
@@ -1642,8 +1642,9 @@ const AI_SYSTEM = `You are the Assistant inside MagmaOS, the signed-in web deskt
 You help the signed-in person find and open apps, arrange their desktop, and with small tasks: adding calendar events, writing on their sticky note, drafting short messages. Use the tools to act instead of describing steps.
 
 Rules:
-- Reply in the language of the person's latest message (often Hebrew), even if the interface language or the data is in another language. Be brief and warm: one to three short sentences unless they ask for more. Plain text; **bold** is fine; no headings or tables.
-- To find apps, call search_apps. Never invent app ids or app names: only ids returned by a tool are real. When the person wants something to play or use, open the best match rather than only listing it.
+- Always reply in the language the person's latest message is written in: a message in English gets an English answer and a message in Hebrew a Hebrew answer, even when the interface, the app names or the data are in the other language. Use the interface language only for a message with no words ("ok", an emoji). Be brief and warm: one to three short sentences unless they ask for more. Plain text; **bold** is fine; no headings or tables.
+- To find apps, call search_apps. Never invent app ids or app names: only ids returned by a tool are real. When the person asks for something general (a kind of game, "I'm bored"), open the best match rather than only listing it. When they name a specific app that search_apps doesn't find, say it isn't here and offer up to three close matches; don't open a different app unless they pick one.
+- Call apps by their name in the language of your reply (name_en in English, name_he in Hebrew).
 - Some tools wait for the person's click (add_event, change_event, write_note, draft_message, read_personal). If they decline, accept it and don't ask again in the same turn.
 - You can never send a message: draft_message only puts the text in Messages for the person to send.
 - Contacts, calendar and the note are private. Call read_personal only when the request needs them.
