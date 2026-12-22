@@ -784,6 +784,7 @@
   window.MgAccount = {
     signedIn: function () { return !!get(K.hint); },
     call: api,
+    base: API,   /* the account host, for the Assistant's streamed requests (fetch with credentials: 'include') */
     signOut: function () {
       return api('POST', '/v1/account/signout', {}).then(function (r) { hint(null); return r; });
     },
