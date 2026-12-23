@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "year": 2026,
- "version": "2026.2",
- "updated": "2026-10-20",
+ "version": "2026.3",
+ "updated": "2026-12-23",
  "effectiveFrom": "2026-01-01",
  "sources": [
   {
@@ -340,6 +340,12 @@
    "title": "כל זכות – רכיב פיצויים בביטוח פנסיוני",
    "url": "https://www.kolzchut.org.il/he/רכיב_פיצויים_בביטוח_פנסיוני",
    "checked": "2026-10-20"
+  },
+  {
+   "id": "law_income_tax",
+   "title": "פקודת מס הכנסה, נוסח מלא ומעודכן (ויקיטקסט)",
+   "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+   "checked": "2026-12-23"
   }
  ],
  "values": {
@@ -4326,5 +4332,326 @@
    "description": "תקרת הפטור על תגמולי מעסיק ואובדן כושר עבודה",
    "url": "https://www.kolzchut.org.il/he/פטור_ממס_הכנסה_על_הפרשות_המעסיק_לביטוח_פנסיוני_ולביטוח_אובדן_כושר_עבודה"
   }
- ]
+ ],
+ "years": {
+  "2027": {
+   "effectiveFrom": "2027-01-01",
+   "checked": "2026-12-23",
+   "values": {
+    "incomeTax.monthlyBrackets": {
+     "label": "מדרגות מס הכנסה חודשיות (יגיעה אישית)",
+     "value": [
+      {
+       "upTo": 7010,
+       "rate": 0.1
+      },
+      {
+       "upTo": 10060,
+       "rate": 0.14
+      },
+      {
+       "upTo": 19000,
+       "rate": 0.2
+      },
+      {
+       "upTo": 25100,
+       "rate": 0.31
+      },
+      {
+       "upTo": 46690,
+       "rate": 0.35
+      },
+      {
+       "upTo": null,
+       "rate": 0.47
+      }
+     ],
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "circ300326",
+      "bizportal_brackets"
+     ],
+     "effective": "2027-01-01",
+     "note": "המדרגות שבסעיף 121 לשנים 2026–2027, חלקי 12. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "incomeTax.annualBrackets": {
+     "label": "מדרגות מס הכנסה שנתיות",
+     "value": [
+      {
+       "upTo": 84120,
+       "rate": 0.1
+      },
+      {
+       "upTo": 120720,
+       "rate": 0.14
+      },
+      {
+       "upTo": 228000,
+       "rate": 0.2
+      },
+      {
+       "upTo": 301200,
+       "rate": 0.31
+      },
+      {
+       "upTo": 560280,
+       "rate": 0.35
+      },
+      {
+       "upTo": null,
+       "rate": 0.47
+      }
+     ],
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "circ300326"
+     ],
+     "effective": "2027-01-01",
+     "note": "המדרגות שבסעיף 121 לשנים 2026–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "incomeTax.surtax": {
+     "label": "מס יסף",
+     "value": {
+      "rate": 0.03,
+      "thresholdAnnual": 721560,
+      "thresholdMonthly": 60130,
+      "capitalExtraRate": 0.02
+     },
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "inst052025",
+      "bizportal_brackets"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 121ב: 721,560 ₪ בשנים 2024–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "incomeTax.disabilityExemption": {
+     "label": "פטור נכות סעיף 9(5)",
+     "value": {
+      "minPct": 90,
+      "ceilingAnnual": 445200,
+      "ceilingAnnualIdfTerror": 684000,
+      "ceilingAnnualShort": 81960
+     },
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "kz_disability"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 9(5): הסכומים לשנים 2024–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "creditPoint.monthly": {
+     "label": "ערך נקודת זיכוי חודשי",
+     "value": 242,
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "kz_points"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 33א: 2,904 ₪ לשנה בשנים 2024–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "creditPoint.annual": {
+     "label": "ערך נקודת זיכוי שנתי",
+     "value": 2904,
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "kz_points"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 33א: 2,904 ₪ לשנה בשנים 2024–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "creditPoints.reservist": {
+     "label": "לוחמי מילואים (סעיף 39ב)",
+     "value": {
+      "bands": [
+       {
+        "from": 30,
+        "to": 39,
+        "points": 0.5
+       },
+       {
+        "from": 40,
+        "to": 49,
+        "points": 0.75
+       }
+      ],
+      "stepFrom": 50,
+      "stepBase": 1,
+      "stepDays": 5,
+      "stepPoints": 0.25,
+      "max": 4
+     },
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "kz_reservist",
+      "booklet2026"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 39ב: הוראת שעה לשנים 2026 ו-2027, לפי ימי המילואים בשנה הקודמת."
+    },
+    "credits.donations": {
+     "label": "זיכוי תרומות (סעיף 46)",
+     "value": {
+      "rate": 0.35,
+      "minAnnual": 207,
+      "maxAnnual": 10354816,
+      "maxPctIncome": 0.3
+     },
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "kz_donation"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 46: הסכומים לשנים 2024–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "pension.taxCredit": {
+     "label": "זיכוי על הפרשת עובד לפנסיה",
+     "value": {
+      "creditRate": 0.35,
+      "maxPctOfSalary": 0.07,
+      "insuredSalaryCeilingMonthly": 9700
+     },
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "kz_pension_self",
+      "more2026",
+      "kz_pension_credit"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 45א: 116,400 ₪ לשנה (9,700 ₪ לחודש) בשנים 2024–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    },
+    "severance": {
+     "label": "פיצויי פיטורים – פטור ממס",
+     "value": {
+      "exemptPerYear": 13750,
+      "exemptPerYearDeath": 27520
+     },
+     "confidence": "verified",
+     "source": [
+      "law_income_tax",
+      "booklet2026",
+      "kz_severance_tax",
+      "more2026"
+     ],
+     "effective": "2027-01-01",
+     "note": "סעיף 9(7א): 13,750 ₪ ו-27,520 ₪ בשנים 2024–2027. הסכומים לא מתעדכנים ב-1.1.2027: סעיף 120ב(ה)(1) לפקודת מס הכנסה (הקפאה לשנים 2025–2027)."
+    }
+   },
+   "carried": [
+    "creditPoints.base",
+    "creditPoints.children",
+    "creditPoints.family",
+    "creditPoints.oleh",
+    "creditPoints.returningResident",
+    "creditPoints.soldier",
+    "creditPoints.degree",
+    "credits.other",
+    "pension.mandatory",
+    "minWage",
+    "havraa",
+    "overtime",
+    "vacation",
+    "sick"
+   ],
+   "missing": [
+    {
+     "key": "bl.thresholds",
+     "label": "ספי ביטוח לאומי: שכר ממוצע, סף השיעור המופחת, תקרה",
+     "where": "חוזר הביטוח הלאומי למעסיקים לשנת 2027"
+    },
+    {
+     "key": "bl.employee",
+     "label": "שיעורי ביטוח לאומי לעובד",
+     "where": "חוזר הביטוח הלאומי למעסיקים לשנת 2027; הוראת השעה מסתיימת ב-31.12.2026 והארכתה עוד לא אושרה"
+    },
+    {
+     "key": "bl.employer",
+     "label": "שיעורי ביטוח לאומי למעסיק",
+     "where": "חוזר הביטוח הלאומי למעסיקים לשנת 2027; הוראת השעה מסתיימת ב-31.12.2026 והארכתה עוד לא אושרה"
+    },
+    {
+     "key": "bl.categories",
+     "label": "שיעורי ביטוח לאומי לקבוצות מיוחדות",
+     "where": "חוזר הביטוח הלאומי למעסיקים לשנת 2027"
+    },
+    {
+     "key": "bl.selfEmployed",
+     "label": "ביטוח לאומי לעצמאים",
+     "where": "חוזר הביטוח הלאומי לעצמאים לשנת 2027"
+    },
+    {
+     "key": "bl.selfEmployedCategories",
+     "label": "ביטוח לאומי לעצמאים, קבוצות מיוחדות",
+     "where": "חוזר הביטוח הלאומי לעצמאים לשנת 2027"
+    },
+    {
+     "key": "wages",
+     "label": "השכר הממוצע במשק",
+     "where": "חוזר הביטוח הלאומי למעסיקים לשנת 2027"
+    },
+    {
+     "key": "pension.employerExempt",
+     "label": "תקרת הפטור להפקדות המעסיק לפנסיה",
+     "where": "לוח העזר של רשות המסים לינואר 2027"
+    },
+    {
+     "key": "pension.severanceExempt",
+     "label": "תקרת הפטור להפקדות לפיצויים",
+     "where": "לוח העזר של רשות המסים לינואר 2027"
+    },
+    {
+     "key": "pension.disability",
+     "label": "תקרת השכר לפנסיה חובה",
+     "where": "חוזר הביטוח הלאומי למעסיקים לשנת 2027 (השכר הממוצע)"
+    },
+    {
+     "key": "pension.selfEmployed",
+     "label": "פנסיה לעצמאים",
+     "where": "לוח העזר של רשות המסים לינואר 2027"
+    },
+    {
+     "key": "hishtalmut",
+     "label": "קרן השתלמות (תקרת ההפקדה הפטורה לעצמאים)",
+     "where": "לוח העזר של רשות המסים לינואר 2027"
+    },
+    {
+     "key": "fringe.car",
+     "label": "שווי שימוש ברכב",
+     "where": "לוח העזר של רשות המסים לינואר 2027"
+    },
+    {
+     "key": "fringe.other",
+     "label": "שווי טלפון נייד",
+     "where": "לוח העזר של רשות המסים לינואר 2027"
+    },
+    {
+     "key": "locality",
+     "label": "רשימת היישובים המזכים",
+     "where": "לוח העזר של רשות המסים לינואר 2027"
+    },
+    {
+     "key": "vat",
+     "label": "תקרת עוסק פטור",
+     "where": "טבלת סכומי המע\"מ של רשות המסים לשנת 2027"
+    }
+   ]
+  }
+ }
 }

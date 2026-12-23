@@ -4,7 +4,7 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
 a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
 code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
 footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>מדיניות פרטיות — מחשבון שכר</h1>
-<p><em>עודכן לאחרונה: 14/12/2026</em></p>
+<p><em>עודכן לאחרונה: 23/12/2026</em></p>
 <p>את האפליקציה "מחשבון שכר" (<code>com.magmanet.salary</code>) מפתחת Magmanet. המסמך הזה מסביר מה האפליקציה עושה במידע שלכם. בקיצור: <strong>המידע שלכם נשאר במכשיר שלכם.</strong> האפליקציה שולחת רק נתוני שימוש אנונימיים, ואפשר לכבות אותם.</p>
 <h2>איזה מידע אנחנו אוספים</h2>
 <p>אנחנו אוספים רק נתוני שימוש אנונימיים (ראו בהמשך), ואפשר לכבות אותם. באפליקציה אין:
@@ -17,6 +17,14 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>�
 <ul>
 <li>היא שולחת את נתוני השימוש האנונימיים שמתוארים בהמשך: שם האפליקציה והגרסה שלה, "Windows 10" או "Windows 11", השפה, האם האפליקציה הותקנה מ-Microsoft Store, מזהה התקנה אקראי ואירועי שימוש אנונימיים. דגם המחשב לא נשלח. אפשר לכבות את זה בהגדרות ("שיתוף נתוני שימוש אנונימיים").</li>
 <li>בדיקת הגרסה החדשה שמתוארת בהמשך קיימת רק בגרסת Android. העדכונים מגיעים מ-Microsoft Store.</li>
+</ul>
+<h2>גרסת iPhone</h2>
+<p>הסעיף הזה עוסק בגרסה מ-App Store.</p>
+<ul>
+<li>היא שולחת את נתוני השימוש האנונימיים שמתוארים בהמשך, עם גרסת iOS ודרך ההתקנה (App Store או TestFlight), ובלי דגם המכשיר. אפשר לכבות את זה בהגדרות ("שיתוף נתוני שימוש אנונימיים").</li>
+<li>אין בה בדיקת גרסה חדשה. העדכונים מגיעים מ-App Store.</li>
+<li>iOS לא מבקשת הרשאה לאינטרנט, והאפליקציה לא מבקשת אף הרשאה אחרת.</li>
+<li>אם גיבוי iCloud או גיבוי למחשב פעיל במכשיר, הנתונים שהזנתם יכולים להיכלל בגיבוי שלכם. הוא לא מגיע אלינו.</li>
 </ul>
 <h2>איפה המידע נשמר</h2>
 <p>כל מה שאתם מזינים נשמר רק באחסון הפרטי של האפליקציה במכשיר:
@@ -74,6 +82,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>�
   None of these sends anything about you or your device (no salary figures, no identifiers). GitHub Pages can see the device's IP address during a download, as with any web request.</li>
 <li><strong>Anonymous usage statistics:</strong> the app sends (a short ping once a day; usage events a few times a day at most, batched), over HTTPS to Magmanet's own server hosted in the EU (Contabo), not to Google or any third party: the app name and version, Android version, phone manufacturer and model (never the name you gave the phone), language, how the app was installed (Google Play, the website or elsewhere), a random install ID (made by the app at install time, not a device identifier), and anonymous usage events (which screens and features are used and for how long) and counts of errors by type (a short code for the kind of error, never a message or any content). No personal content (no salary figures or profile details). The ID is hashed on the server, no IP address is stored, and raw data is deleted after 400 days. Used only to count active users and improve the app, never for ads or profiling, never sold or shared. On by default; turn it off in Settings ("שיתוף נתוני שימוש אנונימיים"), which stops sending immediately and deletes the random ID and unsent usage events from the phone.</li>
 <li><strong>The Windows version</strong> (Microsoft Store) sends the same anonymous usage statistics, with "Windows 10" or "Windows 11" and no device model. It has no update check: updates come from the Microsoft Store.</li>
+<li><strong>The iPhone version</strong> (App Store) sends the same anonymous usage statistics with the iOS version and how it was installed (App Store or TestFlight), and no device model. It has no update check: updates come from the App Store. Your own iCloud or computer backup of the phone may include what you entered; it never reaches us.</li>
 <li><strong>Sharing you start:</strong> text or PDF breakdowns leave the device only when you share, print or copy them.</li>
 <li><strong>Permissions:</strong> <code>INTERNET</code>, plus the app-private <code>com.magmanet.salary.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> that AndroidX adds automatically. No runtime permissions are requested.</li>
 <li><strong>Not advice; not affiliated:</strong> results are estimates for information only. The app is not affiliated with any government body.</li>
