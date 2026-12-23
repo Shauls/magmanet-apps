@@ -486,6 +486,7 @@
   var statsOff = !statsApi || !statsPage || noTrack || navigator.webdriver === true ||
     /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|^whatsapp\//i.test(navigator.userAgent || '');
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  var refHost = '', refCamp = '';   // the referring site's host name (never its path) and the link's utm_campaign
   function srcFromReferrer() {
     var h = '', proto = '';
     try {
@@ -495,6 +496,7 @@
       if (r) { proto = r.protocol; h = r.hostname.toLowerCase().replace(/^www\./, ''); }
     } catch (e) { h = ''; }
     if (!h) return 'direct';
+    if (h !== location.hostname) refHost = h.slice(0, 64);
     if (proto === 'android-app:') return APP_REFERRERS[h] || 'referral';
     if (proto !== 'http:' && proto !== 'https:') return 'referral';
     if (h === location.hostname) return ''; // moving around the site: keep the visit's source
@@ -515,9 +517,10 @@
   }
   var statsTag = '';   // the link's own tag when we don't know it ("src=somegroup" -> source "other")
   function statsSource() {
-    var q = null, s = '';
+    var q = null, s = '', byRef = srcFromReferrer();
     try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
     if (q) s = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
+    if (q) refCamp = (q.get('utm_campaign') || '').slice(0, 40);
     if (s) {
       // Drop the tag from the address bar, so a link copied from here isn't counted
       // under the same source again.
@@ -531,13 +534,19 @@
       return KNOWN_SRC.test(s) ? s : 'other';
     }
     if (/^#(j|c)=/.test(location.hash)) return 'invite';
-    return srcFromReferrer();
+    return byRef;
   }
   // The visit's source: the landing page's, kept for the rest of the tab's session
   // (a direct or internal page load keeps it; a new external source replaces it).
   var statsSrc = statsSource(), keptSrc = sess('mg-src');
-  if (!statsSrc || (statsSrc === 'direct' && keptSrc)) statsSrc = keptSrc || 'direct';
-  sess('mg-src', statsSrc);
+  if (!statsSrc || (statsSrc === 'direct' && keptSrc)) {
+    statsSrc = keptSrc || 'direct';
+    refHost = sess('mg-host') || ''; refCamp = sess('mg-camp') || '';
+  }
+  sess('mg-src', statsSrc); sess('mg-host', refHost); sess('mg-camp', refCamp);
+  // The browser's time zone tells the country without anyone looking at the IP address.
+  var statsZone = '';
+  try { statsZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   // The tag lives as long as its source: kept for the visit, replaced with it.
   if (statsTag) sess('mg-tag', statsTag);
   else if (statsSrc === 'other') statsTag = sess('mg-tag') || '';
@@ -549,6 +558,9 @@
     try {
       var msg = { p: page || statsPage, e: ev, s: statsSrc, d: statsDevice, l: isEn() ? 'en' : 'he' };
       if (statsSrc === 'other' && statsTag) msg.t = statsTag;
+      if (refHost) msg.r = refHost;
+      if (refCamp) msg.c = refCamp;
+      if (statsZone) msg.z = statsZone;
       var body = JSON.stringify(msg);
       var url = statsApi + '/v1/site/event';
       if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
