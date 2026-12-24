@@ -426,10 +426,20 @@ body.lb-open { overflow: hidden; }
 .acct-note.bad { color: #d0364d; }
 .acct-note a { margin-inline-start: 6px; }
 .acct-muted { color: var(--muted); font-size: .9rem; margin: 0; }
+/* Signed out: one narrow column, every control the same width (Google draws its own button: account.js). */
+#acctGuest { width: 100%; max-width: 422px; margin-inline: auto; box-sizing: border-box; }
+/* Google's frame is light only: without this the browser paints a white box behind it in dark mode. */
+#acctGoogle { color-scheme: light; }
+#acctGuest h2 { text-align: center; margin-bottom: 4px; }
+#acctGuest .btn { align-self: stretch; width: 100%; box-sizing: border-box; }
+#acctGuest input { flex: 1 0 100%; text-align: center; }
+#acctGuest label { text-align: center; }
+#acctGuest > .acct-muted { text-align: center; text-wrap: balance; }
 .acct-providers { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .acct-providers[hidden] { display: none; }
-.acct-apple { background: #000; color: #fff; width: 300px; max-width: 100%; box-shadow: none; }
-.acct-facebook { background: #1877f2; color: #fff; width: 300px; max-width: 100%; box-shadow: none; }
+.acct-apple, .acct-facebook { color: #fff; height: 40px; padding-block: 0; font-size: .92rem; box-shadow: none; }
+.acct-apple { background: #000; }
+.acct-facebook { background: #1877f2; }
 .acct-facebook b { font-family: Arial, sans-serif; font-weight: 800; font-size: 1.15em; margin-inline-end: 4px; }
 .acct-or { color: var(--muted); font-size: .88rem; display: flex; align-items: center; gap: 10px; width: 100%; }
 .acct-or::before, .acct-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }

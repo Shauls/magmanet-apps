@@ -369,7 +369,9 @@
         },
       });
       $('acctAddGoogle').onclick = function () { addGoogle = true; google.accounts.id.prompt(); };
-      google.accounts.id.renderButton($('acctGoogle'), { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 300, locale: isEn() ? 'en' : 'he' });
+      // Google draws the button at a fixed width (400 at most): as wide as the card's other buttons.
+      var w = $('acctProviders').clientWidth || Math.min(380, document.documentElement.clientWidth - 66);
+      google.accounts.id.renderButton($('acctGoogle'), { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: Math.min(400, w), locale: isEn() ? 'en' : 'he' });
       $('acctGoogle').hidden = false;
     }, function () {});
   }
