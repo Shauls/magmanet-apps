@@ -202,11 +202,39 @@
       c._i = i;
       index(c, $('h3', c).textContent + ' | ' + $('.tagline', c).textContent);
     });
+    // The page carries only the top apps' cards; the rest (data-more) load for the first search,
+    // category or "show all".
+    var more = grid.getAttribute('data-more'), total = +grid.getAttribute('data-total') || cards.length;
+    var moreAsked = false, showAll = false, showRow = $('#showAllRow'), texts = null;
+    var loadMore = function () {
+      if (!more || moreAsked || !window.fetch) return;
+      moreAsked = true;
+      fetch(more).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+        var box = document.createElement('template');
+        box.innerHTML = html;
+        $$('.card', box.content).forEach(function (c) {
+          c._i = cards.length;
+          c._more = true;
+          index(c, (texts && texts[c.getAttribute('data-app')]) || $('h3', c).textContent + ' | ' + $('.tagline', c).textContent);
+          cards.push(c);
+          grid.appendChild(c);
+        });
+        more = '';
+        order = '';                       // the new cards are at the end: sort again
+        run(false);
+      }).catch(function () {
+        moreAsked = false;
+        showAll = false;
+        // the category's own page lists all its apps
+        if (cat && share) location.href = share.getAttribute('data-base') + cat + '/';
+      });
+    };
     var searchAsked = false;
     var loadSearch = function () {
       if (searchAsked || !window.fetch) return;
       searchAsked = true;
       fetch(grid.getAttribute('data-search')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (m) {
+        texts = m;
         cards.forEach(function (c) { var t = m[c.getAttribute('data-app')]; if (t) index(c, t); });
         if (q.value) run(false);
       }).catch(function () { searchAsked = false; });
@@ -259,16 +287,17 @@
       return u.href;
     }
     function run(scroll) {
-      var words = norm(q.value).split(/\s+/).filter(Boolean), matches = [];
+      var words = norm(q.value).split(/\s+/).filter(Boolean), matches = [], filtering = !!(cat || words.length);
+      if (filtering) loadMore();
       cards.forEach(function (c) {
         var ok = (!cat || c.getAttribute('data-cat') === cat) && words.every(function (w) { return c._q.indexOf(w) !== -1; });
-        c.hidden = !ok;
+        c.hidden = !ok || (c._more && !filtering && !showAll);
         if (ok) matches.push(c);
       });
       rank(words, matches);
-      count.textContent = matches.length;
-      if (empty) empty.hidden = matches.length > 0;
-      var filtering = !!(cat || words.length);
+      count.textContent = !more ? matches.length : filtering ? '…' : total;
+      if (empty) empty.hidden = matches.length > 0 || !!(more && moreAsked);
+      if (showRow) showRow.hidden = filtering || (showAll && !more);
       document.body.classList.toggle('filtering', filtering);
       chips.forEach(function (ch) { var on = ch.getAttribute('data-cat') === cat; ch.classList.toggle('on', on); ch.setAttribute('aria-pressed', on); });
       var chip = cat && chipFor(cat);
@@ -330,6 +359,7 @@
       if (e.key === 'Enter') { e.preventDefault(); q.blur(); if (document.body.classList.contains('filtering')) toResults(); }
       else if (e.key === 'Escape') { q.value = ''; run(); }
     });
+    if (showRow) $('#showAll').addEventListener('click', function () { showAll = true; if (more) loadMore(); else run(false); });
     chips.forEach(function (ch) { ch.addEventListener('click', function () { setCat(ch.getAttribute('data-cat')); }); });
     $$('[data-goto]').forEach(function (b) {
       b.addEventListener('click', function (e) {

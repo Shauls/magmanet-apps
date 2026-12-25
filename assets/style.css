@@ -173,6 +173,7 @@ a.pill-btn { display: inline-flex; align-items: center; color: inherit; text-dec
   .card:not(.compact) .dl .t-he, .card:not(.compact) .dl .t-en { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .card:not(.compact) .dl svg { font-size: 1.25rem; }
 }
+.show-all { text-align: center; margin: 24px 0 0; }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; font-size: 1.05rem; }
 /* sticky search + category bar; results view */
 .finder { position: sticky; top: 61px; z-index: 40; background: var(--bg); padding: 10px 0 2px; margin-top: 14px; }
