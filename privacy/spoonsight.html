@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — Spoonsight (כפית מול כפית)</title><style>:root{--bg:#fff;--fg:#1d1d1f;--mut:#555;--link:#2457c5;--line:#e5e5e5}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eee;--mut:#aaa;--link:#8ab4f8;--line:#333}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 64px}
+a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
+code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
+footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy — Spoonsight (כפית מול כפית)</h1>
+<p><em>Last updated: 2026-12-23</em></p>
+<p>Spoonsight is made by Magmanet. It puts food labels side by side: you copy the numbers from the packs, and it shows the sugar and salt in spoons. <strong>Everything you enter stays on your phone.</strong> There is no account, no advertising, and we never receive or sell your data.</p>
+<h2>On your phone</h2>
+<ul>
+<li>The labels you type (name, numbers, portion size), the amounts you choose, an unfinished label and the settings are kept in the app's private storage. Android backup is turned off for this app. Delete labels in the app, or uninstall to remove everything.</li>
+<li><strong>Photos.</strong> When you photograph a label or pick a photo, it is read on the phone and shown next to the numbers so that you can check them. The app deletes its copy when you finish, unless you turn on "Keep this photo with the label"; then a copy stays in the app's private folder until you delete the label or turn the switch off.</li>
+<li><strong>Share the comparison</strong> opens your phone's share sheet only when you tap it. You choose where it goes, under that app's own policy. A shared link carries the names and numbers of the labels inside itself, after the <code>#</code> of an <code>apps.magmanet.app</code> address. The part after the <code>#</code> is never sent to any server: the store page in the browser hands it to the app. Photos are never part of a link.</li>
+<li><strong>Paste a link I got</strong> reads the clipboard only when you tap it.</li>
+<li>Links in "Symbols and sources" open the official pages in your browser.</li>
+</ul>
+<h2>Reading photos: Google ML Kit</h2>
+<p>Numbers in a photo are read by Google ML Kit, a library inside the app. The photo and the text in it are not sent anywhere. The library itself does contact Google: according to Google, it sends information about the device and the app, an identifier for this installation, how long reading took, the settings used, the size of the input and output, and event and error codes, over an encrypted connection, for diagnostics and usage analysis. Google describes this at https://developers.google.com/ml-kit/android-data-disclosure. Magmanet does not receive it. If you only type labels, no photo is read.</p>
+<h2>Update check and anonymous usage statistics</h2>
+<p>Once a day the app checks for a newer version by asking the Magmanet server (EU, Contabo) — the request contains only the app name, its version number and how it was installed (site/Google Play); the server counts checks per app and version in aggregate, stores no identifiers and no IP address; if the server is unavailable the app downloads the public version file from GitHub Pages instead (GitHub may see your IP address). If a newer version exists, the app shows a notice and you choose whether to open the download link. You can turn this off in Settings ("Check for updates automatically").</p>
+<p>The app sends anonymous usage statistics over HTTPS (a short ping once a day; usage events a few times a day at most, batched) to Magmanet's own server, hosted in the EU (Contabo), not to Google or any other third party. It sends the app name and version, your Android version, your phone manufacturer and model (never the name you gave the phone), your language, how the app was installed, a random install ID, and anonymous usage events: which screens are used and for how long, and counts of errors by type (a short code for the kind of error, never a message or any content). <strong>It never includes label names, numbers, amounts, photos or anything else you typed.</strong> The random ID is made by the app when it is installed; it is not a device identifier.</p>
+<p>If the app was installed from Google Play, the first daily ping also sends, once, the source tag of the Google Play install referrer: a short word saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the referrer is sent, and it is used only to count which links bring installs.</p>
+<p>On the server the ID is hashed and no IP address is stored. Raw data is deleted after 400 days. It is used only to count active users and improve the app, never for advertising or profiling, and it is never sold or shared.</p>
+<p>This is on by default. You can turn it off in Settings ("Share anonymous usage statistics"). Turning it off stops sending immediately and deletes the random ID and any unsent usage events from your phone.</p>
+<h2>Permissions</h2>
+<p>Internet (above). Network state is added by the photo-reading library. The camera is opened through your phone's own camera app, and photos through the system photo picker, only when you ask for them; on an iPhone, iOS asks you to allow the camera first. No location, contacts or microphone.</p>
+<h2>Food and health</h2>
+<p>The app shows what is printed on the pack. It gives no health or diet advice and <strong>does not check allergens or ingredients</strong>. Always read the pack.</p>
+<h2>Children</h2>
+<p>The app is meant for ages 13 and up. It does not knowingly collect personal data from anyone.</p>
+<h2>Contact</h2>
+<p>Questions? Open an issue at https://github.com/Shauls/magmanet-apps/issues</p><footer>Magmanet · <a href="./">All privacy policies</a> · <a href="https://github.com/Shauls/magmanet-apps">Apps</a></footer></body></html>
