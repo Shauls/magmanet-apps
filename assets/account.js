@@ -83,6 +83,7 @@
   var ERR = {
     offline: ['אין חיבור לשרת. נסו שוב בעוד רגע.', 'Can’t reach the server. Try again in a moment.'],
     too_young: ['החשבון מיועד לגיל 13 ומעלה.', 'Accounts are for ages 13 and up.'],
+    wrong_password: ['האימייל או הסיסמה לא נכונים.', 'Wrong email or password.'],
     invalid_email: ['כתובת האימייל לא נראית תקינה.', 'That email address doesn’t look right.'],
     invalid_email_token: ['הקישור כבר נוצל או שפג תוקפו. שלחו קישור חדש.', 'This link was already used or has expired. Send a new one.'],
     provider_disabled: ['שיטת הכניסה הזו עוד לא פעילה.', 'This sign-in method isn’t on yet.'],
@@ -108,6 +109,10 @@
 
   /* ---------------------------------------------------------------- account page */
   var pending = null;   // a sign-in waiting for the birth year: {provider, payload}
+
+  function zone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return undefined; }
+  }
 
   function signin(provider, payload) {
     var note = $('acctNote');
@@ -277,15 +282,32 @@
     $('acctAgeGo').onclick = function () {
       if (pending) signin(pending.provider, pending.payload);
     };
+    var goText = '';   // the button's own text, while a test account's password is asked
     $('acctEmailForm').onsubmit = function (e) {
       e.preventDefault();
       var note = $('acctEmailNote'), email = $('acctEmail').value.trim();
       if (!email) return;
+      var pw = $('acctTestPw');
+      if (pw && pw.dataset.email !== email) { pw.remove(); pw = null; $('acctEmailGo').innerHTML = goText; }
+      if (pw) { if (pw.value) signin('password', { email: email, password: pw.value, zone: zone() }); return; }
       $('acctEmailGo').disabled = true;
       api('POST', '/v1/account/email/start', pendingLink() ? { email: email, link: pendingLink() } : { email: email })
         .then(function (r) {
           $('acctEmailGo').disabled = false;
           if (!r.ok) { fail(note, r); return; }
+          if (r.body.password) {   // the stores' test accounts (server/api/app/testers.py): no mailbox needed
+            pw = el('input');
+            pw.id = 'acctTestPw'; pw.type = 'password'; pw.dir = 'ltr'; pw.required = true;
+            pw.autocomplete = 'current-password'; pw.dataset.email = email;
+            pw.placeholder = isEn() ? 'Password' : 'סיסמה';
+            pw.setAttribute('aria-label', pw.placeholder);
+            $('acctEmail').insertAdjacentElement('afterend', pw);
+            goText = $('acctEmailGo').innerHTML;
+            $('acctEmailGo').textContent = isEn() ? 'Sign in' : 'כניסה';
+            say(note, 'חשבון בדיקה: מקלידים את הסיסמה ולוחצים כניסה.', 'Test account: type the password and press Sign in.');
+            pw.focus();
+            return;
+          }
           say(note, 'שלחנו קישור כניסה ל־' + email + '. הוא תקף ל־15 דקות ועובד פעם אחת.',
             'We sent a sign-in link to ' + email + '. It works once, for 15 minutes.', 'ok');
           if (r.body.devLink) {   // test servers only (ROLE=test): no mail is sent
