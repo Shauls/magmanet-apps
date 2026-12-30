@@ -4,12 +4,13 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
 a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
 code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
 footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy — Quiz Builder (חידונית)</h1>
-<p><em>Last updated: 2026-12-20</em></p>
+<p><em>Last updated: 2026-12-26</em></p>
 <p>Quiz Builder is made by Magmanet. This policy explains what the app does with your information. The short
 version: <strong>your quizzes and pictures stay on your device</strong>. The app sends anonymous usage statistics,
 which you can turn off.</p>
 <h2>What we collect</h2>
-<p>Only anonymous usage statistics (see below), which you can turn off. The app has no sign-up, no
+<p>Only anonymous usage statistics (see below), which you can turn off. On Android, the QR scanner also sends
+technical information to Google (see "The code scanner and Google ML Kit"). The app has no sign-up, no
 advertising and no tracking. We never sell or share your data.</p>
 <h2>Where your data is stored</h2>
 <p>The quizzes you write, the pictures you add to questions, your team names, your personal bests and your
@@ -25,6 +26,8 @@ you; the app never uploads it.</p>
 <li><strong>Camera:</strong> used only by the QR scanner, to read a shared quiz's QR code, and only while the scanner is
   open. Frames are read on the device and never recorded, saved or sent.</li>
 </ul>
+<h2>The code scanner and Google ML Kit (Android)</h2>
+<p>On Android, codes are read by Google's ML Kit library, which runs on the phone. The picture and what the code says are processed on the phone and are not sent to Google. When the scanner is used, ML Kit does send Google technical information for diagnostics and usage analytics: the phone's manufacturer, model and Android version, the app's name and version, an identifier of this installation that Google says isn't meant to identify you or your phone, how long the reading took, the size and format of the picture (not the picture), the type of event (such as the scanner starting) and error codes. Google says it encrypts this in transit and doesn't pass it to third parties. We don't receive it, and there is no switch for it in the app. On iPhone, codes are read by Apple's own Vision component, without ML Kit. Details: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Sharing a quiz</h2>
 <p>You decide when to share. "Share as a file" hands the quiz (with its pictures) to the app you pick in
 your phone's share sheet; "QR code" shows the quiz (without pictures) on your screen for someone to scan;
@@ -37,7 +40,7 @@ player's answers, and the scores. Pictures are shown only on the host's screen. 
 internet or to us, and nothing is kept on the players' phones after the game.</p>
 <h2>Internet use</h2>
 <p>Making and playing quizzes works entirely offline. The only internet requests are the update check and
-the anonymous usage statistics below. The Android "internet" permission is needed for those and for any
+the anonymous usage statistics below, and ML Kit's technical information above. The Android "internet" permission is needed for those and for any
 network connection, including the direct local-network connection between phones in host mode.</p>
 <p>Once a day the app checks for a newer version by asking the Magmanet server (EU, Contabo). The request
 contains only the app name, its version number and how it was installed (website/Google Play); the
