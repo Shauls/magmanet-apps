@@ -4,7 +4,7 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
 a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
 code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
 footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy — Find Friends (איפה כולם?)</h1>
-<p><em>Last updated: 2026-12-20</em></p>
+<p><em>Last updated: 2026-12-26</em></p>
 <p>Find Friends (איפה כולם?) is made by Magmanet. This policy explains what the app does with your information. The short version: <strong>your location is shared only while you turn sharing on, only with the members of the circles you joined, and it is end-to-end encrypted: our server stores it in a form it cannot read, keeps only the latest update and no history.</strong> You need no e-mail or phone number in the app; starting a group needs a free Magmanet account (see below), joining one from an invite needs no account. The app also sends anonymous usage statistics (never your location or anything about your circles), which you can turn off.</p>
 <h2>End-to-end encryption, precisely</h2>
 <ul>
@@ -68,6 +68,8 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <li><strong>Sign out or delete:</strong> Settings → Magmanet account → Sign out disconnects this app (your account stays). "Delete my account" on https://apps.magmanet.app/account/ deletes the account, handle and sign-in methods at once; or contact us (below).</li>
 </ul>
 <p>The app invites you to sign in at times when an account helps (for example after a new best result, or from the third day you use the app), at most once a week; "Not now" keeps everything as it is.</p>
+<h2>The code scanner and Google ML Kit (Android)</h2>
+<p>On Android, codes are read by Google's ML Kit library, which runs on the phone. The picture and what the code says are processed on the phone and are not sent to Google. When the scanner is used, ML Kit does send Google technical information for diagnostics and usage analytics: the phone's manufacturer, model and Android version, the app's name and version, an identifier of this installation that Google says isn't meant to identify you or your phone, how long the reading took, the size and format of the picture (not the picture), the type of event (such as the scanner starting) and error codes. Google says it encrypts this in transit and doesn't pass it to third parties. We don't receive it, and there is no switch for it in the app. On iPhone, codes are read by Apple's own Vision component, without ML Kit. Details: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Anonymous usage statistics</h2>
 <p>Find Friends sends anonymous usage statistics over HTTPS (a short ping once a day; usage events a few times a day at most, batched) to Magmanet's own server, hosted in the EU (Contabo). It sends the app name and version, your Android version, your phone's manufacturer and model, your language, how the app was installed, a random install ID, and anonymous usage events (which screens are used and for how long) and counts of errors by type (a short code for the kind of error, never a message or any content). It <strong>never</strong> includes locations, circle names, nicknames, keys or anything about your circles. On the server the ID is hashed and no IP address is stored. Raw data is deleted after 400 days. You can turn it off in Settings ("Share anonymous usage statistics"); this also deletes the random ID from your phone.</p>
 <p>If the app was installed from Google Play, the first daily ping also sends, once, the source tag of the Google Play install referrer: a short word saying which link led to the install (for example "site", "share" or "uptodown"). Nothing else from the referrer is sent, and it is used only to count which links bring installs.</p>
@@ -75,7 +77,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <ul>
 <li><strong>Location</strong> (precise and approximate; "all the time" only for Always sharing): to share your position with your circles while you share, and to show yourself on the map.</li>
 <li><strong>Foreground service (location)</strong> and <strong>Notifications</strong>: the ongoing "Sharing your location" notification while you share.</li>
-<li><strong>Internet</strong>: your circles, map tiles, the update check and the anonymous statistics.</li>
+<li><strong>Internet</strong>: your circles, map tiles, the update check, the anonymous statistics and ML Kit's technical information.</li>
 <li><strong>Camera</strong> (optional): only when you tap "Scan a QR code" to join a circle; images are not saved or sent.</li>
 </ul>
 <h2>Children</h2>

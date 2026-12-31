@@ -4,7 +4,7 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
 a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
 code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
 footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy — Guest Check-in (כניסה לאירוע)</h1>
-<p><em>Last updated: 2026-12-20</em></p>
+<p><em>Last updated: 2026-12-26</em></p>
 <p>Guest Check-in (כניסה לאירוע) is made by Magmanet. The short version: <strong>your guest list stays on your phone</strong>. It is never uploaded to us. It leaves the phone only when you share a ticket or a file, or when you let another door phone join your event. The app also sends anonymous usage statistics, which you can turn off.</p>
 <h2>What the app keeps, on your phone only</h2>
 <ul>
@@ -24,6 +24,8 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <p>You choose whose details to enter. Please add only what you need for the event, and delete the event when you no longer need it.</p>
 <h2>How long, and how to delete</h2>
 <p>Everything is kept until you delete it: remove a guest, or delete an event from its menu. Uninstalling the app removes it all. Copies on other door phones and files you shared must be deleted there.</p>
+<h2>The code scanner and Google ML Kit (Android)</h2>
+<p>On Android, codes are read by Google's ML Kit library, which runs on the phone. The picture and what the code says are processed on the phone and are not sent to Google. When the scanner is used, ML Kit does send Google technical information for diagnostics and usage analytics: the phone's manufacturer, model and Android version, the app's name and version, an identifier of this installation that Google says isn't meant to identify you or your phone, how long the reading took, the size and format of the picture (not the picture), the type of event (such as the scanner starting) and error codes. Google says it encrypts this in transit and doesn't pass it to third parties. We don't receive it, and there is no switch for it in the app. On iPhone, codes are read by Apple's own Vision component, without ML Kit. Details: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Internet use</h2>
 <p>Guest lists, tickets and check-ins work without internet. Once a day the app checks for a newer version by asking the Magmanet server (EU, Contabo). The request contains only the app name, its version number and how it was installed (site/Google Play); the server counts checks per app and version in aggregate and stores no identifiers and no IP address. If the server is unavailable the app downloads the public version file from GitHub Pages instead (GitHub may see your IP address). You can turn this off in Settings ("Check for updates automatically").</p>
 <h2>Anonymous usage statistics</h2>
@@ -34,7 +36,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <h2>Permissions</h2>
 <ul>
 <li><strong>Camera:</strong> scanning tickets at the door. The picture is read on the phone and never saved or sent.</li>
-<li><strong>Internet, Wi-Fi state and local network:</strong> finding the other door phones on the same Wi-Fi, the daily update check and the anonymous usage statistics.</li>
+<li><strong>Internet, Wi-Fi state and local network:</strong> finding the other door phones on the same Wi-Fi, the daily update check, the anonymous usage statistics and ML Kit's technical information.</li>
 <li><strong>Bluetooth, nearby devices and, on some Android versions, location:</strong> only if you turn on "Also use Bluetooth" for a door team. Android asks for the location permission for Bluetooth discovery; the app never reads or stores your location.</li>
 </ul>
 <p>The app does not have permission to read your contacts. "From contacts" opens the phone's own contact picker, and the app receives only the one person you pick. The clipboard is read only when you tap Paste.</p>

@@ -4,10 +4,10 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
 a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
 code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
 footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy — Pricepeg (מחיר על המדף)</h1>
-<p><em>Last updated: 2026-12-23</em></p>
+<p><em>Last updated: 2026-12-26</em></p>
 <p>Pricepeg is made by Magmanet. This policy explains what the app does with your information. The short version: <strong>your products and prices stay on your device until you print or send them</strong>. The app also sends anonymous usage statistics, which you can turn off.</p>
 <h2>What we collect</h2>
-<p>Only anonymous usage statistics (see below), which you can turn off. Pricepeg has no sign-up, no accounts, no advertising and no tracking. We never sell or share your data.</p>
+<p>Only anonymous usage statistics (see below), which you can turn off. On Android, the barcode scanner also sends technical information to Google (see "The code scanner and Google ML Kit"). Pricepeg has no sign-up, no accounts, no advertising and no tracking. We never sell or share your data.</p>
 <h2>Where your data is stored</h2>
 <p>Your products (names, sizes, barcodes, prices and earlier prices), the shop's name and your settings are saved only on your device, in the app's private storage. They are removed when you uninstall the app.</p>
 <p>The app's <strong>Copy backup</strong> feature (Settings → Your data) copies your data as text to your clipboard, so you can keep it somewhere you choose. Where you paste it is up to you; the app never uploads it.</p>
@@ -15,8 +15,10 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <p>Printing opens the phone's own print screen, where you choose a printer or save the file. Sending tags or the product list makes a PDF or CSV file on your phone and opens your phone's share sheet with it. Nothing is sent unless you choose where.</p>
 <h2>Camera and files</h2>
 <p>The camera is used only while the barcode scanner is open. Barcodes are read on the phone, and no picture is kept or sent. A price list you open is read on the phone; the app does not upload it.</p>
+<h2>The code scanner and Google ML Kit (Android)</h2>
+<p>On Android, codes are read by Google's ML Kit library, which runs on the phone. The picture and what the code says are processed on the phone and are not sent to Google. When the scanner is used, ML Kit does send Google technical information for diagnostics and usage analytics: the phone's manufacturer, model and Android version, the app's name and version, an identifier of this installation that Google says isn't meant to identify you or your phone, how long the reading took, the size and format of the picture (not the picture), the type of event (such as the scanner starting) and error codes. Google says it encrypts this in transit and doesn't pass it to third parties. We don't receive it, and there is no switch for it in the app. On iPhone, codes are read by Apple's own Vision component, without ML Kit. Details: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Internet use</h2>
-<p>The app works entirely offline. The only internet requests are the update check and the anonymous usage statistics below.</p>
+<p>The app works entirely offline. The only internet requests are the update check and the anonymous usage statistics below, and ML Kit's technical information above.</p>
 <p>Once a day the app checks for a newer version by asking the Magmanet server (EU, Contabo) — the request contains only the app name, its version number and how it was installed (site/Google Play); the server counts checks per app and version in aggregate, stores no identifiers and no IP address; if the server is unavailable the app downloads the public version file from GitHub Pages instead (GitHub may see your IP address). If a newer version exists, the app shows a notice and you choose whether to open the download link. You can turn this off in Settings ("Check for updates automatically").</p>
 <h2>Anonymous usage statistics</h2>
 <p>Pricepeg sends anonymous usage statistics over HTTPS (a short ping once a day; usage events a few times a day at most, batched) to Magmanet's own server, hosted in the EU (Contabo), not to Google or any other third party. It sends the app name and version, your Android version, your phone manufacturer and model (never the name you gave the phone), your language, how the app was installed (from Google Play, the website or elsewhere), a random install ID, and anonymous usage events (which screens are used and for how long) and counts of errors by type (a short code for the kind of error, never a message or any content). The random ID is made by the app when it is installed; it is not a device identifier. No personal content is sent.</p>
@@ -25,7 +27,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <p>This is on by default. You can turn it off in Settings ("Share anonymous usage statistics"). Turning it off stops sending immediately and deletes the random ID and any unsent usage events from your phone.</p>
 <h2>Permissions</h2>
 <ul>
-<li><strong>Internet and network state:</strong> for the update check and the anonymous usage statistics described above.</li>
+<li><strong>Internet and network state:</strong> for the update check, the anonymous usage statistics and ML Kit's technical information described above.</li>
 <li><strong>Camera:</strong> to scan barcodes, asked only when you open the scanner. You can refuse and type the number.</li>
 </ul>
 <p>The app requests no location, microphone, contacts, notifications or storage permissions.</p>

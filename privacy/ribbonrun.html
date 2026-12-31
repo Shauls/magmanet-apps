@@ -4,7 +4,7 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
 a{color:var(--link)}h1{font-size:1.7em;line-height:1.25}h2{margin-top:1.8em;border-top:1px solid var(--line);padding-top:1em}
 code{background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px}
 footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>Privacy Policy: Ribbon Run (סרט הסיום)</h1>
-<p><em>Last updated: 2026-12-23</em></p>
+<p><em>Last updated: 2026-12-26</em></p>
 <p>Ribbon Run is made by Magmanet. It is for people who organise and time a race. <strong>Races, runners' names and times stay on your phone.</strong> There is no account, no advertising, and we never receive or sell your data.</p>
 <h2>On your phone</h2>
 <ul>
@@ -17,6 +17,8 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 </ul>
 <h2>Names of children</h2>
 <p>A list of runners may hold names of children. They are kept only on the organiser's phone, and in files the organiser sends. Please share results the way your school or club has agreed on, and delete a race when you no longer need it.</p>
+<h2>The code scanner and Google ML Kit (Android)</h2>
+<p>On Android, codes are read by Google's ML Kit library, which runs on the phone. The picture and what the code says are processed on the phone and are not sent to Google. When the scanner is used, ML Kit does send Google technical information for diagnostics and usage analytics: the phone's manufacturer, model and Android version, the app's name and version, an identifier of this installation that Google says isn't meant to identify you or your phone, how long the reading took, the size and format of the picture (not the picture), the type of event (such as the scanner starting) and error codes. Google says it encrypts this in transit and doesn't pass it to third parties. We don't receive it, and there is no switch for it in the app. On iPhone, codes are read by Apple's own Vision component, without ML Kit. Details: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Update check and anonymous usage statistics</h2>
 <p>Once a day the app checks for a newer version by asking the Magmanet server (EU, Contabo) — the request contains only the app name, its version number and how it was installed (site/Google Play); the server counts checks per app and version in aggregate, stores no identifiers and no IP address; if the server is unavailable the app downloads the public version file from GitHub Pages instead (GitHub may see your IP address). If a newer version exists, the app shows a notice and you choose whether to open the download link. You can turn this off in Settings ("Check for updates automatically").</p>
 <p>The app sends anonymous usage statistics over HTTPS (a short ping once a day; usage events a few times a day at most, batched) to Magmanet's own server, hosted in the EU (Contabo), not to Google or any other third party. It sends the app name and version, your Android version, your phone manufacturer and model (never the name you gave the phone), your language, how the app was installed, a random install ID, and anonymous usage events: which screens are used and for how long, and counts of errors by type (a short code for the kind of error, never a message or any content). <strong>It never includes your races, runners, names, numbers, times or anything you typed.</strong> The random ID is made by the app when it is installed; it is not a device identifier.</p>
@@ -25,7 +27,7 @@ footer{margin-top:3em;color:var(--mut);font-size:.9em}</style></head><body><h1>P
 <p>This is on by default. You can turn it off in Settings ("Share anonymous usage statistics"). Turning it off stops sending immediately and deletes the random ID and any unsent usage events from your phone.</p>
 <h2>Permissions</h2>
 <ul>
-<li><strong>Internet:</strong> the update check and statistics above. The app itself works offline.</li>
+<li><strong>Internet:</strong> the update check, the statistics and ML Kit's technical information above. The app itself works offline.</li>
 <li><strong>Camera:</strong> asked when you first scan a code. Numbers can be typed instead.</li>
 </ul>
 <p>The app does not ask for your location, microphone or contacts.</p>
