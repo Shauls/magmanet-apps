@@ -519,6 +519,7 @@ body.lb-open { overflow: hidden; }
 html[dir="ltr"] .msg-back { transform: scaleX(-1); }
 .rq-list { list-style: none; margin: 0; padding: 0; }
 .rq-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.rq-item:has(.rq-talk) { flex-wrap: wrap; }
 .rq-item:first-child { border-top: 0; }
 .rq-main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .rq-text, .rq-reply { flex-basis: 100%; margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
@@ -526,6 +527,13 @@ html[dir="ltr"] .msg-back { transform: scaleX(-1); }
 .rq-vote { flex: none; min-height: 44px; min-width: 92px; justify-content: center; }
 .rq-vote[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); font-weight: 700; }
 .rq-vote:disabled { opacity: .55; cursor: default; }
+.rq-talk { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.rq-talkbtn { min-height: 44px; gap: 6px; }
+.rq-log { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 14px; }
+.rq-log p { margin: 0; }
+.rq-event { align-self: center; text-align: center; font-size: .92rem; padding: 6px 12px; border-radius: 12px; background: color-mix(in srgb, var(--brand) 8%, transparent); }
+.rq-event .msg-meta { justify-content: center; }
+.rq-hint { color: var(--muted); font-size: .86rem; }
 .rq-have ul { margin: 6px 0 0; padding-inline-start: 20px; }
 .rq-have li { padding: 4px 0; }
 .rq-have[hidden] { display: none; }

@@ -823,12 +823,19 @@
     request_shown: ['הבקשה כבר מוצגת ברשימה.', 'This request is already in the list.'],
     not_found: ['הבקשה כבר לא ברשימה.', 'This request is no longer in the list.'],
   };
+  /* The same codes about a message in the conversation. */
+  var QMERR = {
+    text_short: ['כתבו משהו לפני השליחה.', 'Write something first.'],
+    text_invalid: ['עד 1,000 תווים, טקסט בלבד.', 'Up to 1,000 characters, text only.'],
+    messages_today: ['הגעתם ל־30 הודעות ביממה. אפשר להמשיך מחר.', 'That’s 30 messages in a day. You can write again tomorrow.'],
+    not_found: ['הבקשה הזו כבר לא קיימת.', 'This request no longer exists.'],
+  };
   var QST = { 'new': ['פתוחה להצבעה', 'Open for votes'], planned: ['מתוכננת', 'Planned'], built: ['מוכנה', 'Built'], declined: ['לא נבנה אותה', 'Not planned'] };
   function initRequests(box) {
-    var root = box.getAttribute('data-root') || '../', names = null, index = null, timer = null;
+    var root = box.getAttribute('data-root') || '../', names = null, index = null, timer = null, talks = {}, wanted = '';
     function call(method, path, body) { return api(method, '/v1/account/requests' + path, body); }
-    function qfail(note, r) {
-      var m = QERR[(r && r.body && r.body.error) || ''];
+    function qfail(note, r, errs) {
+      var m = (errs || QERR)[(r && r.body && r.body.error) || ''];
       if (m) say(note, m[0], m[1], 'bad'); else fail(note, r);
     }
     function appLink(d, he, en) {
@@ -878,6 +885,81 @@
       li.appendChild(b); li.appendChild(main);
       return li;
     }
+    /* What a status change says in the conversation. `again`: the app was ready once before. */
+    function news(st, again) {
+      if (st === 'planned') return again ? ['אישרנו את השיפורים. עובדים עליהם.', 'We approved your changes and are working on them.'] : ['אישרנו! האפליקציה בתור לבנייה.', 'Approved! Your app is in line to be built.'];
+      if (st === 'built') return again ? ['🎉 העדכון מוכן. נסו וספרו לנו.', '🎉 The update is ready. Try it and tell us.'] : ['🎉 האפליקציה מוכנה! נסו אותה וכתבו כאן מה לשפר.', '🎉 Your app is ready! Try it and write here what to improve.'];
+      if (st === 'declined') return ['לא נבנה את האפליקציה הזו.', 'We won’t build this one.'];
+      return ['משהו השתנה בבקשה.', 'Something changed in this request.'];
+    }
+    /* The conversation about one of my requests. One per request, kept while the list is drawn again, so half-typed text stays. */
+    function talk(r) {
+      var box = el('div', 'rq-talk'), log = el('div', 'rq-log'), f = el('form', 'msg-compose'), ta = el('textarea'), b = el('button', 'btn'), note = el('p', 'acct-note'), last = -1, busy = false, st = r.status;
+      var lab = el('label', 'rq-hint');
+      ta.id = 'rqm' + r.id; ta.rows = 2; ta.maxLength = 1000; ta.dir = 'auto';
+      lab.htmlFor = ta.id;
+      lab.appendChild(B('איך היא צריכה להיראות? מה הכי חשוב? מה לשפר? בלי פרטים אישיים.', 'How should it look? What matters most? What should change? No personal details.'));
+      log.setAttribute('role', 'log'); log.tabIndex = 0;
+      log.setAttribute('aria-label', isEn() ? 'Conversation about this request' : 'השיחה על הבקשה');
+      note.setAttribute('role', 'status');
+      b.type = 'submit'; b.appendChild(B('שליחה', 'Send'));
+      f.appendChild(ta); f.appendChild(b);
+      box.appendChild(log); box.appendChild(lab); box.appendChild(f); box.appendChild(note);
+      function draw(x) {
+        var again = false, end = x.events.length ? x.events[x.events.length - 1].id : 0, bottom = last < 0 || log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+        if (x.request.status !== st && document.activeElement !== ta) { st = x.request.status; load(); }   /* the list above still shows the old one */
+        if (end === last) return;
+        last = end;
+        log.textContent = '';
+        if (!x.events.length) log.appendChild(el('p', 'acct-muted')).appendChild(B('כאן מדברים איתנו על האפליקציה. כל מה שתכתבו יגיע למי שבונה אותה.', 'Talk to us about your app here. What you write reaches the people and tools that build it.'));
+        x.events.forEach(function (e) {
+          var when = new Date(e.at).toLocaleString(isEn() ? 'en' : 'he', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          if (e.kind === 'status') {
+            var p = el('p', 'rq-event'), n = news(e.text, again);
+            p.appendChild(B(n[0], n[1]));
+            if (e.text === 'built') { again = true; if (x.request.appDir) { p.appendChild(document.createTextNode(' ')); p.appendChild(appLink(x.request.appDir, 'לאפליקציה', 'See the app')); } }
+            p.appendChild(el('span', 'msg-meta', when));
+            log.appendChild(p);
+            return;
+          }
+          var m = el('div', 'msg-bubble' + (e.by === 'person' ? ' mine' : '')), t = el('div', 'msg-text', e.text), meta = el('div', 'msg-meta');
+          t.dir = 'auto';
+          if (e.by !== 'person') meta.appendChild(el('span', null, 'Magmanet'));
+          meta.appendChild(el('span', null, when));
+          m.appendChild(t); m.appendChild(meta);
+          log.appendChild(m);
+        });
+        if (bottom) log.scrollTop = log.scrollHeight;
+        if (end) call('POST', '/' + r.id + '/read', { upTo: end });
+      }
+      function refresh() {
+        return call('GET', '/' + r.id + '/log').then(function (x) {
+          if (x.ok) draw(x.body);
+          else if (last < 0 || x.status === 404 || x.status === 401) qfail(note, x, QMERR);
+        });
+      }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = ta.value.trim();
+        if (busy) return;
+        if (!text) { say(note, QMERR.text_short[0], QMERR.text_short[1], 'bad'); ta.focus(); return; }
+        busy = b.disabled = true;
+        call('POST', '/' + r.id + '/messages', { text: text }).then(function (x) {
+          busy = b.disabled = false;
+          if (!x.ok) { qfail(note, x, QMERR); return; }
+          if (ta.value.trim() === text) ta.value = '';
+          say(note, '', '');
+          refresh().then(function () { log.scrollTop = log.scrollHeight; });
+        });
+      });
+      return { box: box, refresh: refresh, focus: function () { box.scrollIntoView({ block: 'end', behavior: 'instant' }); ta.focus({ preventScroll: true }); } };
+    }
+    /* requests/#r=<id>: from MagmaOS's bell, straight to that conversation. */
+    function fromHash() { var m = /^#r=(\d{1,18})$/.exec(location.hash); if (m) wanted = m[1]; return !!m; }
+    window.addEventListener('hashchange', function () { if (fromHash()) load(); });
+    document.addEventListener('visibilitychange', poll);
+    setInterval(poll, 20000);
+    function poll() { if (!document.hidden && !$('reqApp').hidden) Object.keys(talks).forEach(function (id) { if (talks[id].open) talks[id].refresh(); }); }
     function myItem(r) {
       var li = el('li', 'rq-item'), main = el('div', 'rq-main'), t = el('p', 'rq-text', r.text);
       t.dir = 'auto';
@@ -885,17 +967,35 @@
       main.appendChild(tag(r.status, !r.public));
       if (r.public) main.appendChild(el('span', 'acct-muted')).appendChild(votes(r.votes));
       details(main, r);
-      li.appendChild(main);
+      var tb = el('button', 'pill-btn rq-talkbtn'), c = talks[r.id];
+      tb.type = 'button';
+      function label(n) {
+        tb.textContent = '';
+        tb.appendChild(B('💬 שיחה על האפליקציה', '💬 Talk about this app'));
+        if (n) { var bd = el('span', 'msg-badge', String(n)); bd.setAttribute('aria-label', isEn() ? n + ' new' : n + ' חדשות'); tb.appendChild(bd); }
+        tb.setAttribute('aria-expanded', c && c.open ? 'true' : 'false');
+      }
+      function open(on, focus) {
+        if (!c) c = talks[r.id] = talk(r);
+        c.open = on;
+        if (on) { li.appendChild(c.box); c.refresh().then(function () { if (focus) c.focus(); }); } else c.box.remove();
+        label(on ? 0 : r.unread);
+        if (on) r.unread = 0;
+      }
+      tb.addEventListener('click', function () { open(!(c && c.open), true); });
+      main.appendChild(tb);
+      if (String(r.id) === wanted) { wanted = ''; open(true, true); } else if (c && c.open) open(true); else label(r.unread);
+      li.insertBefore(main, li.firstChild);
       if (!r.public) {
         var x = el('button', 'pill-btn');
         x.type = 'button';
         x.appendChild(B('מחיקה', 'Delete'));
         x.addEventListener('click', function () {
-          if (!window.confirm(isEn() ? 'Delete this request?' : 'למחוק את הבקשה?')) return;
+          if (!window.confirm(isEn() ? 'Delete this request and the conversation about it?' : 'למחוק את הבקשה ואת השיחה עליה?')) return;
           x.disabled = true;
           call('DELETE', '/' + r.id).then(function (y) { if (y.ok) load(); else { x.disabled = false; qfail($('reqVoteNote'), y); } });
         });
-        li.appendChild(x);
+        li.insertBefore(x, main.nextSibling);
       }
       return li;
     }
@@ -971,10 +1071,12 @@
         if (!r.ok) { if (r.status === 401) load(); else qfail(note, r); return; }
         $('reqText').value = '';
         similar();
-        say(note, 'קיבלנו, תודה! הבקשה מופיעה ב“הבקשות שלי”.', 'Got it, thank you! It’s under My requests.', 'ok');
+        say(note, 'קיבלנו, תודה! למטה אפשר להוסיף פרטים, ושם נודיע כשהאפליקציה מוכנה.', 'Got it, thank you! Add details below. We’ll tell you there when your app is ready.', 'ok');
+        wanted = String(r.body.request.id);
         load();
       });
     });
+    fromHash();
     load();
   }
 
