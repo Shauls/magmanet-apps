@@ -813,6 +813,171 @@
       return api('POST', '/v1/account/signout', {}).then(function (r) { hint(null); return r; });
     },
   };
+  /* ---------------------------------------------------------------- app requests (requests/)
+   * People's words go in with textContent only. */
+  var QERR = {
+    text_short: ['כתבו עוד כמה מילים, לפחות 10 תווים.', 'Write a little more, at least 10 characters.'],
+    text_invalid: ['עד 500 תווים, טקסט בלבד.', 'Up to 500 characters, text only.'],
+    requests_today: ['הגעתם ל־3 בקשות ביממה. אפשר להמשיך מחר.', 'That’s 3 requests in a day. You can ask again tomorrow.'],
+    request_closed: ['ההצבעה לבקשה הזו נסגרה.', 'Voting for this request is over.'],
+    request_shown: ['הבקשה כבר מוצגת ברשימה.', 'This request is already in the list.'],
+    not_found: ['הבקשה כבר לא ברשימה.', 'This request is no longer in the list.'],
+  };
+  var QST = { 'new': ['פתוחה להצבעה', 'Open for votes'], planned: ['מתוכננת', 'Planned'], built: ['מוכנה', 'Built'], declined: ['לא נבנה אותה', 'Not planned'] };
+  function initRequests(box) {
+    var root = box.getAttribute('data-root') || '../', names = null, index = null, timer = null;
+    function call(method, path, body) { return api(method, '/v1/account/requests' + path, body); }
+    function qfail(note, r) {
+      var m = QERR[(r && r.body && r.body.error) || ''];
+      if (m) say(note, m[0], m[1], 'bad'); else fail(note, r);
+    }
+    function appLink(d, he, en) {
+      var a = el('a');
+      a.href = root + 'apps/' + encodeURIComponent(d) + '/';
+      if (window.top !== window) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.appendChild(B(he, en));
+      return a;
+    }
+    function details(li, r) {
+      if (r.reply) { var p = el('p', 'rq-reply', r.reply); p.dir = 'auto'; li.appendChild(p); }
+      if (r.status === 'built' && r.appDir) li.appendChild(appLink(r.appDir, 'לאפליקציה', 'See the app'));
+    }
+    function votes(n) { return B(n === 1 ? 'קול אחד' : n + ' קולות', n === 1 ? '1 vote' : n + ' votes'); }
+    function tag(st, hidden) {
+      var s = el('span', 'msg-tag'), t = hidden && st === 'new' ? ['התקבלה', 'Received'] : QST[st] || QST['new'];
+      s.appendChild(B(t[0], t[1]));
+      return s;
+    }
+    function shownItem(r) {
+      var li = el('li', 'rq-item'), b = el('button', 'pill-btn rq-vote'), main = el('div', 'rq-main'), t = el('p', 'rq-text', r.text);
+      t.dir = 'auto';
+      t.id = 'rq' + r.id;
+      b.type = 'button';
+      function draw() {
+        b.textContent = '';
+        b.appendChild(el('span', null, r.voted ? '✓ ' : '▲ ')).setAttribute('aria-hidden', 'true');
+        b.appendChild(votes(r.votes));
+        b.setAttribute('aria-pressed', r.voted ? 'true' : 'false');
+      }
+      b.setAttribute('aria-describedby', t.id);
+      b.disabled = r.status === 'built';
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        call(r.voted ? 'DELETE' : 'PUT', '/' + r.id + '/vote').then(function (x) {
+          b.disabled = false;
+          if (!x.ok) { if (x.status === 401) { load(); return; } qfail($('reqVoteNote'), x); return; }
+          say($('reqVoteNote'), '', '');
+          r.voted = x.body.voted; r.votes = x.body.votes;
+          draw();
+        });
+      });
+      draw();
+      main.appendChild(t);
+      if (r.status !== 'new') main.appendChild(tag(r.status));
+      details(main, r);
+      li.appendChild(b); li.appendChild(main);
+      return li;
+    }
+    function myItem(r) {
+      var li = el('li', 'rq-item'), main = el('div', 'rq-main'), t = el('p', 'rq-text', r.text);
+      t.dir = 'auto';
+      main.appendChild(t);
+      main.appendChild(tag(r.status, !r.public));
+      if (r.public) main.appendChild(el('span', 'acct-muted')).appendChild(votes(r.votes));
+      details(main, r);
+      li.appendChild(main);
+      if (!r.public) {
+        var x = el('button', 'pill-btn');
+        x.type = 'button';
+        x.appendChild(B('מחיקה', 'Delete'));
+        x.addEventListener('click', function () {
+          if (!window.confirm(isEn() ? 'Delete this request?' : 'למחוק את הבקשה?')) return;
+          x.disabled = true;
+          call('DELETE', '/' + r.id).then(function (y) { if (y.ok) load(); else { x.disabled = false; qfail($('reqVoteNote'), y); } });
+        });
+        li.appendChild(x);
+      }
+      return li;
+    }
+    function load() {
+      return call('GET', '').then(function (r) {
+        if (!r.ok) {
+          $('reqApp').hidden = true;
+          $('reqOut').hidden = r.status !== 401;
+          if (r.status !== 401) qfail($('reqNote'), r);
+          return;
+        }
+        say($('reqNote'), '', '');
+        $('reqOut').hidden = true; $('reqApp').hidden = false;
+        var items = $('reqItems'), mine = $('reqMine');
+        items.textContent = ''; mine.textContent = '';
+        r.body.items.forEach(function (x) { items.appendChild(shownItem(x)); });
+        if (!r.body.items.length) items.appendChild(el('li', 'acct-muted')).appendChild(B('עוד אין בקשות ברשימה. אולי שלכם תהיה הראשונה?', 'No requests in the list yet. Yours could be the first.'));
+        r.body.mine.forEach(function (x) { mine.appendChild(myItem(x)); });
+        $('reqMineBox').hidden = !r.body.mine.length;
+      });
+    }
+
+    /* Apps we already have, from the home page's search text ("names | tagline | the rest"). */
+    function norm(s) { return s.toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[^0-9a-z\u00C0-\u024F\u05D0-\u05EA]+/g, ' ').trim(); }
+    var COMMON = ' app apps application that the and for with you your can want would like which this from have need make help helps me my אפליקציה אפליקציות של את עם על לא אני שלי זה גם או יש כל אפשר רוצה צריך שאפשר כדי לי שיש תוכנה ';
+    function loadIndex() {
+      if (index) return;
+      index = [];
+      var j = function (r) { return r.ok ? r.json() : {}; }, none = function () { return {}; };
+      Promise.all([fetch(root + 'assets/search.json').then(j, none), fetch(root + 'assets/app-names.json').then(j, none)]).then(function (x) {
+        names = x[1];
+        index = Object.keys(x[0]).map(function (d) {
+          var p = x[0][d].split('|');
+          return { d: d, n: ' ' + norm(p[0]) + ' ', t: ' ' + norm(p[1] || '') + ' ', r: ' ' + norm(p.slice(2).join(' ')) + ' ' };
+        });
+        similar();
+      });
+    }
+    /* A word counts more the fewer apps have it; an app must cover a good part of what was asked. */
+    function rank(words) {
+      var all = 0, got = index.map(function (a) { return { d: a.d, s: 0, c: 0, h: 0, n: 0 }; });
+      words.forEach(function (w) {
+        var forms = [w];                                                            // Hebrew: also without a leading ha-, le-, she-...
+        if (w.length > 4 && /^[\u05D5\u05D4\u05D1\u05DB\u05DC\u05DE\u05E9]/.test(w)) forms.push(w.slice(1));
+        if (w.length > 4 && /[^s]s$/.test(w)) forms.push(w.slice(0, -1));
+        var p = index.map(function (a) {
+          var has = function (t) { return forms.some(function (f) { return t.indexOf(' ' + f + (f.length < 5 ? ' ' : '')) >= 0; }); };
+          return has(a.n) ? 3 : has(a.t) ? 2 : has(a.r) ? 1 : 0;
+        });
+        var df = p.filter(Boolean).length, rare = Math.log((index.length + 1) / (df + 1));
+        all += rare;
+        p.forEach(function (x, i) { if (x) { got[i].s += x * rare; got[i].c += rare; got[i].h++; if (x > 1 && df * 20 < index.length) got[i].n++; } });
+      });
+      return got.filter(function (g) { return names[g.d] && g.c >= all * 0.4 && g.s >= 6 && g.n && (g.h > 1 || words.length < 3); }).sort(function (a, b) { return b.s - a.s; });
+    }
+    function similar() {
+      var words = norm($('reqText').value).split(' ').filter(function (w, i, all) { return w.length > 2 && COMMON.indexOf(' ' + w + ' ') < 0 && all.indexOf(w) === i; });
+      var best = names ? rank(words).slice(0, 3) : [];
+      var list = $('reqHaveList');
+      list.textContent = '';
+      best.forEach(function (a) { list.appendChild(el('li')).appendChild(appLink(a.d, names[a.d][0], names[a.d][1])); });
+      $('reqHave').hidden = !best.length;
+    }
+    $('reqText').addEventListener('focus', loadIndex);
+    $('reqText').addEventListener('input', function () { loadIndex(); clearTimeout(timer); timer = setTimeout(similar, 300); });
+    $('reqForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var note = $('reqSendNote'), btn = $('reqSend'), text = $('reqText').value.trim();
+      if (text.length < 10) { say(note, QERR.text_short[0], QERR.text_short[1], 'bad'); $('reqText').focus(); return; }
+      btn.disabled = true;
+      call('POST', '', { text: text }).then(function (r) {
+        btn.disabled = false;
+        if (!r.ok) { if (r.status === 401) load(); else qfail(note, r); return; }
+        $('reqText').value = '';
+        similar();
+        say(note, 'קיבלנו, תודה! הבקשה מופיעה ב“הבקשות שלי”.', 'Got it, thank you! It’s under My requests.', 'ok');
+        load();
+      });
+    });
+    load();
+  }
+
   /* Inside a MagmaOS window: no site header or footer. */
   if (window.top !== window && /(?:^|[?&])embed=1(?:&|$)/.test(location.search.slice(1))) {
     doc.classList.add('embed');
@@ -822,8 +987,9 @@
   /* account/#next=magmaos: back to the desktop once signed in. */
   if (/^#next=magmaos$/.test(location.hash)) { try { sessionStorage.setItem('mg-next', 'magmaos'); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); }
 
-  var acct = $('acctPage'), prof = $('profPage'), msgs = $('msgPage');
+  var acct = $('acctPage'), prof = $('profPage'), msgs = $('msgPage'), reqs = $('reqPage');
   if (acct) initAccount();
   if (prof) initProfile(prof);
   if (msgs) initMessages(msgs);
+  if (reqs) initRequests(reqs);
 })();
