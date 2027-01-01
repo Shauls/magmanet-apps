@@ -491,7 +491,7 @@
   // the site works the same when the beacon fails. See docs/attribution.md.
   var mgMeta = function (n) { var m = $('meta[name="' + n + '"]'); return m ? m.getAttribute('content') : ''; };
   var statsApi = mgMeta('mg-api'), statsPage = mgMeta('mg-page');
-  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|chatgpt|email|uptodown|apkpure|play|appstore|microsoft|github|home|collection|guide|referral|other)$/;
+  var KNOWN_SRC = /^(direct|search|share|qr|invite|update|whatsapp|telegram|facebook|instagram|tiktok|twitter|youtube|reddit|chatgpt|email|uptodown|apkpure|play|appstore|microsoft|github|home|collection|guide|magmatunes|melodytonotes|referral|other)$/;
   // Common spellings of tagged links -> the canonical source. Same table as the server's
   // site_stats.SOURCE_ALIASES (test_build.py checks they match), applied here so the beacon
   // and the Play install referrer both carry the canonical name.
