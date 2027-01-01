@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../../../assets/style.css?v=c0e399dc38">
-<script>(function(){var d=document.documentElement,c=d.classList.contains('en')?'en':'he',w='',t='',u;try{u=new URL(location.href);w=u.searchParams.get('lang')||'';if(w==='en'||w==='he')localStorage.setItem('mg-lang',w);else w=c==='he'&&localStorage.getItem('mg-lang')==='en'?'en':'';t=localStorage.getItem('mg-theme')||''}catch(e){}
+<script>(function(){var d=document.documentElement,c=d.classList.contains('en')?'en':'he',w='',t='',u;try{u=new URL(location.href);w=u.searchParams.get('lang')||'';if(w==='en'||w==='he')localStorage.setItem('mg-lang',w);else if(c==='he'){var v=localStorage.getItem('mg-lang');w=v==='en'||(!v&&/^#[jc]=/.test(u.hash)&&!/^(he|iw)\b/i.test(navigator.language||''))?'en':''}t=localStorage.getItem('mg-theme')||''}catch(e){}
 if(t)d.setAttribute('data-theme',t);if(!w)return;
 u.searchParams.delete('lang');
 if(w===c){try{history.replaceState(history.state,'',u.href)}catch(e){}return}
