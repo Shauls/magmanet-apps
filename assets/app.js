@@ -39,7 +39,10 @@
   // Web apps on the VPS (play.magmanet.app, a[data-play]) can't read this site's language: pass it.
   function playLang(e) {
     var a = e.target && e.target.closest && e.target.closest('a[data-play]');
-    if (a) a.setAttribute('href', a.getAttribute('href').split('?')[0] + '?lang=' + (isEn() ? 'en' : 'he'));
+    if (!a) return;
+    // The fragment (an invite's code) stays last, after ?lang=.
+    var h = a.getAttribute('href').split('#'), hash = h.length > 1 ? '#' + h.slice(1).join('#') : '';
+    a.setAttribute('href', h[0].split('?')[0] + '?lang=' + (isEn() ? 'en' : 'he') + hash);
   }
   document.addEventListener('pointerdown', playLang, true);
   document.addEventListener('click', playLang, true);

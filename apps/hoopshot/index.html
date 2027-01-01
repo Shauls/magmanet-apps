@@ -70,7 +70,8 @@ window.mgMoved=1;location.replace(u.href)})();</script><script>(function(){var u
   <div class="invite-card">
     <p class="invite-title"><span class="invite-j"><span class="t-he">הוזמנת! קוד</span></span><span class="invite-c" hidden><span class="t-he">הוזמנת! קוד שיתוף:</span></span> <code id="inviteCode" dir="ltr"></code></p>
     <div class="invite-btns">
-      <a class="btn btn-lg" id="inviteOpen" href="#download"><span class="t-he">פתיחה באפליקציה</span></a>
+      <a class="btn btn-lg" id="invitePlay" href="https://play.magmanet.app/play/hoopshot/" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span class="t-he">משחקים עכשיו, בלי להתקין</span></a>
+      <a class="btn btn-lg btn-light" id="inviteOpen" href="#download"><span class="t-he">פתיחה באפליקציה</span></a>
       <button type="button" class="btn btn-lg btn-light" id="inviteCopy" data-copied-he="הקוד הועתק" data-copied-en="Code copied"><span class="t-he">העתקת הקוד</span></button>
     </div>
     <p class="invite-hint"><span class="t-he">אין לך את האפליקציה? מתקינים, ואז מקישים שוב על הקישור (או מדביקים את הקוד).</span></p>
@@ -204,6 +205,7 @@ shown=v.length>40?v.slice(0,36)+'\u2026':v;
 var app=s.getAttribute('data-app'),pkg=s.getAttribute('data-pkg'),o=document.getElementById('inviteOpen'),cp=document.getElementById('inviteCopy');
 document.getElementById('inviteCode').textContent=shown;
 if(k==='c'){s.querySelector('.invite-j').hidden=true;s.querySelector('.invite-c').hidden=false}
+var pl=document.getElementById('invitePlay');if(pl)pl.setAttribute('href',pl.getAttribute('href').split('#')[0]+'#'+k+'='+encodeURIComponent(v)+x);
 s.hidden=false;
 function fallback(done){try{var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);if(done)done()}catch(e){}}
 function copy(done){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){fallback(done)});return}}catch(e){}fallback(done)}
@@ -231,6 +233,6 @@ cp.addEventListener('click',function(){copy(function(){var l=document.documentEl
   </div>
   <div class="wrap copy">© 2026 Magmanet</div>
 </footer>
-<script src="../../assets/app.js?v=c0e399dc38" defer></script>
+<script src="../../assets/app.js?v=d6aa04cd86" defer></script>
 </body>
 </html>
