@@ -24,7 +24,7 @@
   --line: #e3e5ee; --brand: #5b4bdb; --brand-2: #ff5c8a; --ok: #0f8a5f; --ok-bg: #e3f6ee;
   --shadow: 0 1px 2px rgba(20, 22, 40, .06), 0 6px 20px rgba(20, 22, 40, .07);
   --shadow-lg: 0 4px 12px rgba(20, 22, 40, .08), 0 18px 48px rgba(20, 22, 40, .14);
-  --r: 20px; --r-sm: 12px; --accent: var(--brand);
+  --r: 20px; --r-sm: 12px; --accent: var(--brand); --accent-ink: var(--accent); --on-accent: #fff;
   --glass: rgba(255, 255, 255, .72); --glass-line: rgba(255, 255, 255, .6); --scrim: rgba(15, 16, 30, .28);
   color-scheme: light;
 }
@@ -49,7 +49,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); overflow: hidden;
-  font: 15px/1.5 "Heebo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  font: 15px/1.5 var(--os-font, "Heebo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif); -webkit-text-size-adjust: 100%; }
 button { font: inherit; color: inherit; }
 input { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
@@ -121,8 +121,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .streak { display: flex; gap: 4px; margin-top: 10px; }
 .streak i { flex: 1; height: 8px; border-radius: 99px; background: var(--line); }
 .streak i.on { background: linear-gradient(90deg, #ff9a3c, var(--brand-2)); }
-.soon { font-size: .68rem; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); text-transform: none; letter-spacing: 0; white-space: nowrap; }
-:root[data-theme="dark"] .soon { color: #b9aeff; }
+.soon { font-size: .68rem; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-ink); text-transform: none; letter-spacing: 0; white-space: nowrap; }
 
 /* ---- dock ---- */
 .dock { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 900; display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px; border-radius: 22px; box-shadow: var(--shadow-lg); max-width: calc(100vw - 24px); }
@@ -195,7 +194,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .pad { padding: 20px 22px; }
 .h1 { font-size: 1.35rem; font-weight: 800; margin: 0; line-height: 1.2; }
 .h2 { font-size: 1rem; font-weight: 800; margin: 18px 0 8px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 700; border-radius: 999px; padding: 9px 18px; border: 0; cursor: pointer; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent); white-space: nowrap; text-decoration: none; }
+.studio .h2 { font-weight: 700; } /* Windows has no Hebrew at 800 and falls back to a serif */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 999px; padding: 9px 18px; border: 0; cursor: pointer; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent); white-space: nowrap; text-decoration: none; }
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: scale(.97); }
 .btn.ghost { background: var(--surface-2); color: var(--text); box-shadow: none; border: 1px solid var(--line); }
@@ -252,7 +252,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .side { display: flex; height: 100%; }
 .side nav { width: 190px; flex: none; border-inline-end: 1px solid var(--line); padding: 12px 8px; background: var(--surface-2); display: grid; align-content: start; gap: 2px; }
 .side nav button { border: 0; background: transparent; text-align: start; padding: 9px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-.side nav button[aria-current="true"] { background: var(--surface); box-shadow: var(--shadow); color: var(--accent); }
+.side nav button[aria-current="true"] { background: var(--surface); box-shadow: var(--shadow); color: var(--accent-ink); }
 .side .content { flex: 1; overflow: auto; }
 .empty { text-align: center; padding: 34px 24px; }
 .empty .em { font-size: 54px; line-height: 1; }
@@ -286,7 +286,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .lapp .l { font-size: .8rem; font-weight: 600; text-align: center; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lchips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 6px; }
 .lfoot { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--line); font-size: .86rem; }
-.lfoot a, .lfoot button.link { color: var(--accent); font-weight: 700; background: none; border: 0; cursor: pointer; text-decoration: none; padding: 4px; }
+.lfoot a, .lfoot button.link { color: var(--accent-ink); font-weight: 700; background: none; border: 0; cursor: pointer; text-decoration: none; padding: 4px; }
 
 /* ---- popovers (notifications, avatar menu) ---- */
 .pop { position: fixed; top: 46px; inset-inline-end: 8px; z-index: 970; width: min(380px, calc(100vw - 16px)); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; animation: drop .18s cubic-bezier(.2,.9,.3,1.1); max-height: calc(100vh - 160px); display: flex; flex-direction: column; }
@@ -367,7 +367,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .phone .launcher { inset: 0; left: 0; bottom: 0; transform: none; width: auto; height: auto; border-radius: 0; animation: sheetIn .22s; padding-top: env(safe-area-inset-top); }
 .phone .lgrid { grid-template-columns: repeat(4, 1fr); }
 .phone .lsearch { padding-inline-end: 84px; }
-.link-cancel { position: absolute; inset-inline-end: 12px; top: 50%; margin-top: 4px; transform: translateY(-50%); border: 0; background: none; color: var(--accent); font-weight: 700; padding: 8px 6px; cursor: pointer; }
+.link-cancel { position: absolute; inset-inline-end: 12px; top: 50%; margin-top: 4px; transform: translateY(-50%); border: 0; background: none; color: var(--accent-ink); font-weight: 700; padding: 8px 6px; cursor: pointer; }
 .phone .lfoot .muted { display: none; }
 .phone .lapp .tile { --s: 52px; }
 .phone .pop { inset: 0; top: 0; width: auto; max-height: none; border-radius: 0; padding-top: env(safe-area-inset-top); }
@@ -411,7 +411,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .int .e { font-size: 28px; line-height: 1; }
 .int small { display: block; color: var(--muted); font-weight: 500; font-size: .78rem; }
 .int[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
-.int[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 6px; inset-inline-end: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; display: grid; place-items: center; }
+.int[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 6px; inset-inline-end: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 12px; display: grid; place-items: center; }
 .picks h4 { margin: 14px 2px 8px; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; }
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px 10px; border-radius: 16px; border: 2px solid transparent; background: var(--surface-2); cursor: pointer; }
@@ -420,7 +420,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .pick .s { font-size: .7rem; color: var(--muted); }
 .pick[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
 .pick .ck { position: absolute; top: 6px; inset-inline-start: 6px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); font-size: 11px; display: grid; place-items: center; color: transparent; }
-.pick[aria-pressed="true"] .ck { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pick[aria-pressed="true"] .ck { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .ess { display: grid; gap: 10px; }
 .ess .card { display: flex; align-items: center; gap: 14px; }
 .ess .card .tile { --s: 46px; }
@@ -483,8 +483,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .cal .dow { text-align: center; font-size: .74rem; font-weight: 800; color: var(--muted); padding: 4px 0; }
 .cal button { height: 44px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-weight: 700; font-size: .88rem; padding: 2px; }
 .cal button.out { opacity: .38; }
-.cal button.today { color: var(--accent); border-color: var(--accent); }
-.cal button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cal button.today { color: var(--accent-ink); border-color: var(--accent); }
+.cal button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .cal .dots { display: flex; gap: 2px; height: 6px; font-size: 9px; line-height: 6px; }
 .cal .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-2); }
 .cal .dots i.bd { background: #f2a31b; }
@@ -506,7 +506,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .ai-log { flex: 1; min-height: 0; overflow: auto; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
 .ai-msg { max-width: 86%; padding: 9px 13px; border-radius: 18px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; unicode-bidi: plaintext; }
 .ai-log .new { animation: aiIn .22s cubic-bezier(.2,.9,.3,1.1); }   /* only items not shown before: re-renders don't replay it */
-.ai-msg.u { align-self: flex-end; background: var(--accent); color: #fff; border-end-end-radius: 6px; }
+.ai-msg.u { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-end-end-radius: 6px; }
 .ai-msg.a { align-self: flex-start; background: var(--surface-2); border-end-start-radius: 6px; }
 .ai-msg code { font-size: .86em; background: color-mix(in srgb, var(--text) 9%, transparent); padding: 1px 5px; border-radius: 5px; }
 @keyframes aiIn { from { opacity: 0; transform: translateY(6px) scale(.98); } }
@@ -525,7 +525,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .ai-offer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 4px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
 .ai-offer > div { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 2px; }
 .ai-offer small { opacity: .75; }
-.ai-act .link { border: 0; background: none; color: var(--accent); font-weight: 700; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+.ai-act .link { border: 0; background: none; color: var(--accent-ink); font-weight: 700; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
 .ai-act .link:active { transform: scale(.95); }
 .ai-err { align-self: stretch; padding: 10px 12px; border-radius: 14px; font-size: .88rem; background: color-mix(in srgb, #d93b47 10%, var(--surface)); color: color-mix(in srgb, #d93b47 80%, var(--text)); display: flex; gap: 10px; align-items: center; }
 .ai-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 2px; padding: 4px; border-radius: 14px; background: var(--surface-2); }
@@ -533,14 +533,14 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .ai-in { flex: none; display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surface-2); }
 .ai-in textarea { flex: 1; min-height: 42px; max-height: 140px; resize: none; border-radius: 21px; border: 1px solid var(--line); background: var(--surface); padding: 10px 16px; outline: none; font: inherit; line-height: 1.4; unicode-bidi: plaintext; }
 .ai-in textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
-.ai-send { width: 42px; height: 42px; flex: none; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer; display: grid; place-items: center; transition: transform .12s, filter .12s, opacity .15s; }
+.ai-send { width: 42px; height: 42px; flex: none; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; display: grid; place-items: center; transition: transform .12s, filter .12s, opacity .15s; }
 .ai-send:active { transform: scale(.88); filter: brightness(.9); }
 .ai-send svg { font-size: 1.2rem; stroke-width: 2.6; }
 .ai-send.stop { background: var(--text); color: var(--bg); }
 .ai-send.stop i { width: 12px; height: 12px; border-radius: 3px; background: currentColor; }
 .ai-foot { flex: none; display: flex; gap: 8px; align-items: center; padding: 4px 14px 8px; font-size: .74rem; color: var(--muted); background: var(--surface-2); }
 .ai-foot .grow { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ai-foot button { border: 0; background: none; color: var(--accent); font-weight: 700; cursor: pointer; font-size: .78rem; padding: 2px 4px; }
+.ai-foot button { border: 0; background: none; color: var(--accent-ink); font-weight: 700; cursor: pointer; font-size: .78rem; padding: 2px 4px; }
 .ai-hello { margin: auto; text-align: center; max-width: 380px; padding: 10px; }
 .ai-hello .tile { --s: 64px; margin: 0 auto 12px; }
 .ai-sugg { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
@@ -560,6 +560,54 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .note-wrap { position: relative; height: 100%; }
 .note-ai { position: absolute; bottom: 10px; inset-inline-end: 10px; display: flex; gap: 6px; }
 .note-ai .btn { box-shadow: var(--shadow); }
+/* ======== the look (Theme Studio; applyLook sets the variables) ======== */
+.wall::before { content: ""; position: absolute; inset: 0; background-image: var(--pat, none); background-size: var(--pat-size, auto); }
+.win:not(.max) { border-radius: var(--win-r, 14px); }
+.tile { border-radius: calc(var(--s) * var(--ir, .26)); }
+.desktop .desk .dicon .tile, .tablet .desk .dicon .tile { --s: var(--icon-s, 52px); }
+.icons { grid-template-rows: repeat(auto-fill, calc(var(--icon-s, 52px) + 48px)); grid-auto-columns: max(92px, calc(var(--icon-s, 52px) + 32px)); }
+.no-labels .dicon span.l { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.dock-bar .dock { left: 0; right: 0; bottom: 0; transform: none; max-width: none; justify-content: center; border-radius: 0; border-width: 1px 0 0; }
+.dock-bar .hdock { left: 0; right: 0; bottom: 0; border-radius: 0; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.tile.sys.thm { background: linear-gradient(145deg, #ff5c8a, #5b4bdb 55%, #1b98e0); }
+.thst { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); margin-bottom: 14px; }
+.thst .grow { flex: 1; min-width: 160px; }
+.thst small { color: var(--muted); display: block; }
+.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 10px; }
+.lookb { border: 2px solid var(--line); border-radius: 14px; background: var(--surface); padding: 6px; cursor: pointer; text-align: start; font-weight: 700; font-size: .84rem; }
+.lookb:hover { border-color: var(--accent); }
+.lookb:disabled { cursor: default; opacity: .55; }
+.lookb .mdesk { margin-bottom: 6px; }
+.mdesk { position: relative; display: block; height: 74px; border-radius: 9px; overflow: hidden; background: var(--wp); flex: none; }
+.mdesk::before { content: ""; position: absolute; inset: 0; background-image: var(--pat, none); background-size: var(--pat-size, auto); }
+.mdesk.dk::after { content: ""; position: absolute; inset: 0; background: rgba(6, 7, 14, .45); }
+.mdesk i { position: absolute; z-index: 1; }
+.mdesk .mw { left: 32%; top: 14%; width: 52%; height: 50%; background: var(--ms); border-radius: var(--mr); box-shadow: 0 3px 10px rgba(0,0,0,.3); border-top: 7px solid var(--ma); }
+.mdesk .md { left: 28%; right: 28%; bottom: 6px; height: 11px; border-radius: 6px; background: var(--ms); opacity: .85; }
+.mdesk.bar .md { left: 0; right: 0; bottom: 0; border-radius: 0; }
+.mdesk .mi { left: 8%; width: 14px; height: 14px; border-radius: var(--mi); background: var(--ma); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.list .mdesk { width: 104px; height: 64px; }
+.join .mdesk { height: 170px; border-radius: 16px; margin: 14px 0; }
+.join .mdesk .md { height: 18px; } .join .mdesk .mi { width: 28px; height: 28px; }
+.ctl { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ctl:last-child { border-bottom: 0; }
+.ctl .r { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-top: 8px; }
+.ctl > b { display: block; }
+.sl { display: grid; grid-template-columns: 120px 1fr 52px; align-items: center; gap: 12px; padding: 6px 0; }
+.sl input { width: 100%; accent-color: var(--accent); }
+.sl output { color: var(--muted); font-variant-numeric: tabular-nums; text-align: end; direction: ltr; }
+.cin { width: 46px; height: 38px; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: none; cursor: pointer; overflow: hidden; }
+.cin::-webkit-color-swatch-wrapper { padding: 0; } .cin::-webkit-color-swatch { border: 0; } .cin::-moz-color-swatch { border: 0; }
+.studio fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.studio fieldset:disabled { opacity: .55; }
+.studio .btn:disabled { opacity: .45; cursor: default; }
+.studio .seg { flex-wrap: wrap; border-radius: 18px; }
+.seg button:disabled, .swatch:disabled, .cin:disabled { cursor: default; }
+.studio .list li { flex-wrap: wrap; }
+.studio .list .grow { min-width: 130px; }
+.wz.join { width: min(460px, calc(100vw - 32px)); height: auto; max-height: calc(100vh - 32px); }
+.phone .wz.join { inset: auto 0 0 0; transform: none; width: auto; border-radius: 26px 26px 0 0; animation: none; padding-bottom: env(safe-area-inset-bottom); }
+.phone .sl { grid-template-columns: 96px 1fr 44px; }
 </style>
 </head>
 <body>
@@ -613,6 +661,7 @@ const SYS = {
   messages: { he: 'הודעות', en: 'Messages', emoji: '✉️', page: 'messages/' },
   requests: { he: 'בקשת אפליקציה', en: 'Request an app', emoji: '💡', page: 'requests/' },
   settings: { he: 'הגדרות', en: 'Settings', emoji: '⚙️' },
+  themes:   { he: 'סטודיו לעיצוב', en: 'Theme Studio', emoji: '🎨' },
   /* desktop apps built into MagmaOS: pinned as "os-<name>" in prefs.pinned; their data stays in this browser for now */
   contacts: { he: 'אנשי קשר', en: 'Contacts', emoji: '👥', ess: 1 },
   calendar: { he: 'יומן', en: 'Calendar', emoji: '🗓️', ess: 1 },
@@ -688,7 +737,7 @@ function load() {
 /* Settings follow the account: cached in localStorage for the first paint, read once from
    GET /v1/account/prefs and written back (debounced, and when the tab hides) with PUT {prefs, rev}.
    A newer write from another browser (409) is taken as the base and this browser's copy sent again. */
-const SYNC = ['v', 'theme', 'lang', 'wallpaper', 'accent', 'motion', 'recentOn', 'pinned', 'dock', 'favorites', 'want', 'webwant', 'recent'];
+const SYNC = ['v', 'theme', 'lang', 'wallpaper', 'accent', 'motion', 'recentOn', 'pinned', 'dock', 'favorites', 'want', 'webwant', 'recent', 'look', 'osTheme'];
 let rev = 0, dirty = false, saveT, putT;
 /* Kids and no-account apps never go to the account (the server's contract, routers/account.py _check_prefs):
    they stay pinned on this device's desk only. */
@@ -714,11 +763,13 @@ async function push(retry) {
   if (r.status === 409 && r.body && !retry) { rev = r.body.rev; dirty = true; return push(true); }
   dirty = true;   /* offline: try again on the next change or when the tab hides */
 }
+/* without the wait: following or leaving a shared theme. Lost in a quick reload, one's next edits would land on friends' desktops. */
+function saveNow() { save(); clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} clearTimeout(putT); putT = setTimeout(push, 0); }
 async function pull() {
   const r = await MgAccount.call('GET', '/v1/account/prefs');
   if (!r.ok) return;
   rev = r.body.rev || 0;
-  if (rev > 0) { const kept = P.pinned.filter(deviceOnly); Object.assign(P, r.body.prefs || {}); P.pinned = P.pinned.concat(kept.filter(d => !P.pinned.includes(d))); try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  if (rev > 0) { const kept = P.pinned.filter(deviceOnly); delete P.look; delete P.osTheme; Object.assign(P, r.body.prefs || {}); P.pinned = P.pinned.concat(kept.filter(d => !P.pinned.includes(d))); try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
   else if (onboardedHere()) { dirty = true; push(); }   /* set up here but the first save never landed: save it now, don't wipe it */
   else firstRun = true;   /* a new account: the walkthrough builds the desk, and finishing it saves the first prefs */
 }
@@ -744,7 +795,7 @@ async function checkMsgs() {
   if (fresh && !msgWin) toast('✉️ ' + (fresh.request ? t('בקשת הודעה מ־', 'Message request from ') : t('הודעה חדשה מ־', 'New message from ')) + fresh.who);
   const changed = n !== msgN || key !== notifs.map(i => i.thread + ':' + i.at).join();
   notifs = next; msgN = n; msgSeen = next.map(i => i.thread + ':' + i.at);
-  if (changed) render();
+  if (changed) softRender();
 }
 function watchMsgs() {
   checkMsgs(); clearInterval(msgT); msgT = setInterval(checkMsgs, 20000);
@@ -765,7 +816,7 @@ async function checkReqs() {
   const fresh = next.find(i => reqSeen ? !reqSeen.includes(key(i)) : i.last.text === 'built' && i.last.kind === 'status');
   if (fresh && !wins.find(w => w.key === 'sys:requests' && !w.min && w.id === focused)) toast(fresh.last.kind === 'message' ? t('💡 תשובה על האפליקציה שביקשתם', '💡 An answer about the app you asked for') : reqLine(fresh));
   reqNews = next; reqSeen = next.map(key);
-  if (reqSeen.join() !== was) render();
+  if (reqSeen.join() !== was) softRender();
 }
 function watchReqs() {
   checkReqs(); clearInterval(reqT); reqT = setInterval(checkReqs, 60000);
@@ -793,14 +844,14 @@ const t = (he, e) => en() ? e : he;
 const tt = pair => Array.isArray(pair) ? (en() ? pair[1] : pair[0]) : pair;
 const nm = a => en() ? a.en : a.he;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const tile = (a, extra = '') => a.sys ? `<span class="tile sys${SYS[a.sys] && SYS[a.sys].ess ? ' ess-' + a.sys : ''}${a.sys === 'assistant' ? ' ai-tile' : ''}" aria-hidden="true">${a.emoji}${a.sys === 'messages' && msgN ? `<i class="badge">${msgN > 99 ? '99+' : msgN}</i>` : ''}</span>` :
+const tile = (a, extra = '') => a.sys ? `<span class="tile sys${SYS[a.sys] && SYS[a.sys].ess ? ' ess-' + a.sys : ''}${a.sys === 'assistant' ? ' ai-tile' : a.sys === 'themes' ? ' thm' : ''}" aria-hidden="true">${a.emoji}${a.sys === 'messages' && msgN ? `<i class="badge">${msgN > 99 ? '99+' : msgN}</i>` : ''}</span>` :
   `<span class="tile" style="--h:${a.h}" aria-hidden="true"><img src="${ROOT}img/icons/${a.dir}-192.png" alt="" loading="lazy" decoding="async">${a.web ? '<i class="web">▶</i>' : ''}${a.kids ? `<i class="kid">${t('ילדים', 'Kids')}</i>` : ''}${extra}</span>`;
 const on = pref => pref === 'showStats' ? P.showStats !== false : !!P[pref];
 const sysApp = k => Object.assign({ sys: k }, SYS[k], { he: SYS[k].he, en: SYS[k].en }, k === 'profile' && USER.avEmoji ? { emoji: USER.avEmoji } : {});
 /* the desk: pinned apps and pinned desktop apps ("os-contacts"), then My apps, Profile, Messages, Settings */
 function deskItems() {
   const pins = P.pinned.map(d => d.startsWith('os-') ? (SYS[d.slice(3)] && SYS[d.slice(3)].ess ? sysApp(d.slice(3)) : null) : BY[d]).filter(Boolean);
-  return pins.concat(['myapps', 'profile', 'messages', 'settings'].map(sysApp));
+  return pins.concat(['myapps', 'profile', 'messages', 'themes', 'settings'].map(sysApp));
 }
 const essOn = k => P.pinned.includes('os-' + k);
 
@@ -826,15 +877,335 @@ const I = {
   dots: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>',
 };
 
+/* ======================================================================== the look (Theme Studio)
+   One flat object, the same keys as the server's app/os_look.py (change both together): P.look, saved with the
+   account's settings. Without one the desktop keeps the plain wallpaper + accent settings. A shared theme
+   (P.osTheme, /v1/account/web/themes) is a look its members use together: changes go up key by key and everyone's
+   desktop follows. Looks come from other people, so every value passes cleanLook() before it reaches a style. */
+const LOOK_ENUM = { mode: ['system', 'light', 'dark'], fill: ['linear', 'radial', 'mesh'], pattern: ['none', 'dots', 'grid', 'stripes', 'waves', 'stars'],
+  icon: ['rounded', 'circle', 'square'], dock: ['float', 'bar'], font: ['sans', 'serif', 'playful', 'mono'] };
+const LOOK_RANGE = { angle: [0, 360], tint: [0, 24], glass: [30, 100], radius: [0, 28], iconSize: [40, 68] };
+const LOOK_BASE = { mode: 'system', accent: '#5b4bdb', wall: 'preset:aurora', colors: ['#5b4bdb', '#ff5c8a'], fill: 'linear', angle: 125, pattern: 'none',
+  tint: 0, glass: 72, radius: 14, icon: 'rounded', iconSize: 52, labels: true, dock: 'float', font: 'sans' };
+const LOOK_KEYS = Object.keys(LOOK_BASE);
+const isHex = c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c);
+function lookOk(k, v) {
+  if (LOOK_ENUM[k]) return LOOK_ENUM[k].includes(v);
+  if (LOOK_RANGE[k]) return Number.isInteger(v) && v >= LOOK_RANGE[k][0] && v <= LOOK_RANGE[k][1];
+  if (k === 'accent') return isHex(v);
+  if (k === 'wall') return v === 'gradient' || (typeof v === 'string' && v.startsWith('preset:') && Object.hasOwn(WALLS, v.slice(7)));
+  if (k === 'colors') return Array.isArray(v) && v.length >= 2 && v.length <= 4 && v.every(isHex);
+  return k === 'labels' && typeof v === 'boolean';
+}
+function cleanLook(l, base) { const o = Object.assign({}, base || LOOK_BASE); for (const k of LOOK_KEYS) if (l && lookOk(k, l[k])) o[k] = l[k]; return o; }
+/* what the desktop shows now */
+function lookNow() { const plain = cleanLook({ accent: P.accent, wall: 'preset:' + P.wallpaper, mode: P.theme }); return P.look ? cleanLook(P.look, plain) : plain; }
+const LOOKS = [
+  [['ניאון', 'Neon night'], { mode: 'dark', accent: '#ff3d9a', wall: 'gradient', colors: ['#12002e', '#5a00b8', '#ff3d9a'], fill: 'linear', angle: 150, pattern: 'grid', tint: 10, glass: 60, radius: 6, icon: 'square', dock: 'bar', font: 'mono' }],
+  [['קיץ', 'Summer'], { mode: 'light', accent: '#e8590c', wall: 'gradient', colors: ['#ffd166', '#ff8fa3', '#48cae4'], fill: 'mesh', angle: 120, pattern: 'waves', tint: 6, glass: 70, radius: 22, icon: 'circle', dock: 'float', font: 'playful' }],
+  [['יער', 'Forest'], { mode: 'dark', accent: '#7bc96f', wall: 'gradient', colors: ['#0b2e1f', '#1f6f4a', '#a3b18a'], fill: 'radial', angle: 90, pattern: 'none', tint: 8, glass: 78, radius: 16, icon: 'rounded', dock: 'float', font: 'sans' }],
+  [['נייר', 'Paper'], { mode: 'light', accent: '#8a4b2a', wall: 'gradient', colors: ['#efe3cd', '#d9c3a0'], fill: 'linear', angle: 160, pattern: 'dots', tint: 8, glass: 92, radius: 4, icon: 'rounded', dock: 'bar', font: 'serif' }],
+  [['חלל', 'Space'], { mode: 'dark', accent: '#8ab4ff', wall: 'gradient', colors: ['#05060f', '#141b41', '#3a1c71'], fill: 'mesh', angle: 120, pattern: 'stars', tint: 6, glass: 55, radius: 18, icon: 'circle', dock: 'float', font: 'sans' }],
+  [['סוכרייה', 'Candy'], { mode: 'light', accent: '#d6336c', wall: 'gradient', colors: ['#ffc2e2', '#c8b6ff', '#b8f2e6'], fill: 'linear', angle: 45, pattern: 'stripes', tint: 10, glass: 66, radius: 26, icon: 'circle', dock: 'float', font: 'playful' }],
+  [['אוקיינוס', 'Ocean'], { mode: 'system', accent: '#0077b6', wall: 'gradient', colors: ['#023e8a', '#0096c7', '#90e0ef'], fill: 'radial', angle: 90, pattern: 'waves', tint: 5, glass: 68, radius: 14, icon: 'rounded', dock: 'float', font: 'sans' }],
+];
+
+/* ---- colour maths ---- */
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hexOf = a => '#' + a.map(x => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join('');
+function mix(a, b, f) { const x = rgbOf(a), y = rgbOf(b); return hexOf(x.map((v, i) => v * (1 - f) + y[i] * f)); }
+function lum(h) { const [r, g, b] = rgbOf(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; }
+function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+/* the accent, moved towards black or white until it reads as text on bg: any colour a person picks stays legible */
+function inkOn(c, bg) { const to = lum(bg) > .3 ? '#000000' : '#ffffff'; for (let f = 0; f <= 1; f += .08) { const x = mix(c, to, f); if (contrast(x, bg) >= 4.5) return x; } return to; }
+
+function wallCss(l) {
+  if (l.wall !== 'gradient') return WALLS[l.wall.slice(7)] || WALLS.aurora;
+  const c = l.colors;
+  if (l.fill === 'radial') return `radial-gradient(circle at 30% 20%, ${c.slice().reverse().join(', ')})`;
+  if (l.fill === 'mesh') { const at = ['18% 20%', '82% 28%', '55% 88%']; return c.slice(1).map((x, i) => `radial-gradient(circle at ${at[i]}, ${x}, transparent 58%)`).join(', ') + `, linear-gradient(${c[0]}, ${c[0]})`; }
+  return `linear-gradient(${l.angle}deg, ${c.join(', ')})`;
+}
+const W1 = 'rgba(255,255,255,.2)', W2 = 'rgba(255,255,255,.75)';
+const PATTERNS = {
+  none: ['none', 'auto'],
+  dots: [`radial-gradient(${W1} 2px, transparent 2.6px)`, '24px 24px'],
+  grid: [`linear-gradient(${W1} 1px, transparent 1px), linear-gradient(90deg, ${W1} 1px, transparent 1px)`, '40px 40px'],
+  stripes: [`repeating-linear-gradient(45deg, rgba(255,255,255,.13) 0 18px, transparent 18px 36px)`, 'auto'],
+  waves: [`radial-gradient(circle at 50% 100%, transparent 16px, ${W1} 17px 19px, transparent 20px)`, '40px 20px'],
+  stars: [`radial-gradient(${W2} 1px, transparent 1.6px), radial-gradient(${W2} 1.4px, transparent 2px), radial-gradient(${W1} 1px, transparent 1.8px)`, '130px 130px, 210px 190px, 70px 80px'],
+};
+const FONTS = { sans: '"Heebo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif', serif: '"Frank Ruhl Libre", "David", Georgia, "Times New Roman", serif',
+  playful: '"Comic Sans MS", "Chalkboard SE", casual, "Heebo", cursive', mono: 'ui-monospace, "Cascadia Mono", Consolas, Menlo, "Courier New", monospace' };
+const ICON_R = { rounded: .26, circle: .5, square: .08 };
+const paleWall = l => l.wall === 'gradient' ? l.colors.reduce((s, c) => s + lum(c), 0) / l.colors.length > .5 : ['preset:plain', 'preset:mint'].includes(l.wall);
+
+function applyLook() {
+  const l = lookNow(), dark = isDark(), set = (k, v) => html.style.setProperty(k, v), f = l.tint / 100;
+  const [bg, s1, s2, line] = (dark ? ['#0e0f14', '#171920', '#20232c', '#2a2d38'] : ['#f6f7fb', '#ffffff', '#f0f1f7', '#e3e5ee']).map(c => mix(c, l.accent, f));
+  set('--bg', bg); set('--surface', s1); set('--surface-2', s2); set('--line', line);
+  set('--muted', inkOn(dark ? '#a2a6b6' : '#5d6070', s2));
+  set('--accent', l.accent); set('--accent-ink', inkOn(l.accent, s2)); set('--on-accent', contrast('#ffffff', l.accent) >= 3 ? '#ffffff' : '#15161c');
+  set('--glass', `rgba(${rgbOf(s1).join(', ')}, ${l.glass / 100})`);
+  set('--wp', wallCss(l)); set('--pat', PATTERNS[l.pattern][0]); set('--pat-size', PATTERNS[l.pattern][1]);
+  set('--win-r', l.radius + 'px'); set('--ir', ICON_R[l.icon]); set('--icon-s', l.iconSize + 'px'); set('--os-font', FONTS[l.font]);
+  html.classList.toggle('no-labels', !l.labels); html.classList.toggle('dock-bar', l.dock === 'bar');
+  html.classList.toggle('wp-light', paleWall(l));   /* pale tops: dark greeting text in light mode */
+  document.querySelector('meta[name=theme-color]').content = bg;   /* Safari's bar behind the notch follows the chosen theme */
+}
+function miniDesk(l) {
+  l = cleanLook(l);
+  const dark = l.mode === 'dark' || (l.mode === 'system' && isDark()), s = mix(dark ? '#171920' : '#ffffff', l.accent, l.tint / 100), [p, ps] = PATTERNS[l.pattern];
+  return `<span class="mdesk${dark ? ' dk' : ''}${l.dock === 'bar' ? ' bar' : ''}" aria-hidden="true" style="--wp:${wallCss(l)};--pat:${p};--pat-size:${ps};--ms:${s};--ma:${l.accent};--mr:${Math.round(l.radius / 2)}px;--mi:${ICON_R[l.icon] * 100}%"><i class="mi" style="top:14%"></i><i class="mi" style="top:46%"></i><i class="mw"></i><i class="md"></i></span>`;
+}
+
+/* ---- changing it ---- */
+let TH = null;            /* the shared theme this desktop follows, as the server last answered */
+let thPend = {}, thT = null, thBusy = false, thToastAt = 0, thTick = 0, thLate = false;
+let THL = null;           /* my themes, for the window's list */
+let lookUndo = [], lookUndoAt = 0;
+const themesApi = (m, p, b) => MgAccount.call(m, '/v1/account/web/themes' + p, b);
+const lookLocked = () => !!P.osTheme && !(TH && TH.canEdit);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const personName = p => p ? (p.displayName || (p.handle ? '@' + p.handle : t('חבר', 'A friend'))) : '';
+/* a colour picker or a slider in use: a full render would close it */
+let sliding = false;
+const lookBusy = () => sliding || (document.activeElement && document.activeElement.type === 'color');
+function softRender() { if (lookBusy()) { thLate = true; applyGlobal(); } else { thLate = false; render(); } }
+function setLook(next) {   /* the look, here only; keeps the plain settings in step for the places that read them */
+  const was = lookNow(), modeWas = P.look ? P.look.mode : null;
+  P.look = cleanLook(next, was); P.accent = P.look.accent; if (P.look.wall !== 'gradient') P.wallpaper = P.look.wall.slice(7);
+  const dark = isDark(); if (P.look.mode !== modeWas) P.theme = P.look.mode;
+  save();
+  if (isDark() !== dark) broadcast(); else { applyGlobal(); if (was.accent !== P.accent) for (const w of wins) post(w, { type: 'theme', dark, accent: P.accent }); }
+}
+function editLook(patch, noUndo) {
+  if (lookLocked()) { toast(TH ? t('רק מי שיצר את העיצוב יכול לשנות אותו. אפשר ליצור עותק משלכם.', 'Only its owner can change this theme. You can make your own copy.') : t('עוד רגע, טוענים את העיצוב המשותף', 'One moment, loading the shared theme')); return false; }
+  const was = lookNow(), ch = {};
+  for (const k of Object.keys(patch)) if (lookOk(k, patch[k]) && !same(was[k], patch[k])) ch[k] = patch[k];
+  const keys = Object.keys(ch); if (!keys.length) return true;
+  if (!noUndo) {   /* one drag is one step back */
+    const last = lookUndo[lookUndo.length - 1], sig = keys.join();
+    if (!last || last.sig !== sig || Date.now() - lookUndoAt > 1500) { lookUndo.push({ sig, back: Object.fromEntries(keys.map(k => [k, was[k]])) }); if (lookUndo.length > 40) lookUndo.shift(); }
+    lookUndoAt = Date.now();
+  }
+  setLook(ch);
+  if (P.osTheme) { Object.assign(thPend, ch); clearTimeout(thT); thT = setTimeout(pushTheme, 900); }
+  return true;
+}
+function surprise() {
+  const r = n => Math.floor(Math.random() * n), h = r(360), hsl = (a, s, l) => { const f = n => { const k = (n + a / 30) % 12, q = s * Math.min(l, 1 - l); return 255 * (l - q * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return hexOf([f(0), f(8), f(4)]); };
+  const dark = r(2), step = [30, 120, 150, 180][r(4)], pick = k => LOOK_ENUM[k][r(LOOK_ENUM[k].length)];
+  return { mode: dark ? 'dark' : 'light', accent: hsl((h + step) % 360, .7, dark ? .62 : .42), wall: 'gradient', colors: [0, 1, 2].map(i => hsl((h + step * i / 2) % 360, .65, dark ? .14 + i * .14 : .6 + i * .1)),
+    fill: pick('fill'), angle: r(361), pattern: pick('pattern'), tint: r(13), glass: 55 + r(40), radius: r(29), icon: pick('icon'), dock: pick('dock'), font: LOOK_ENUM.font[r(3)] };
+}
+
+/* ---- shared themes ---- */
+async function pushTheme() {
+  if (thBusy || !P.osTheme || !Object.keys(thPend).length) return;
+  const id = P.osTheme, look = thPend; thPend = {}; thBusy = true;
+  const r = await themesApi('PATCH', '/' + id, { look });
+  thBusy = false;
+  if (P.osTheme !== id) return;
+  if (r.ok) adoptTheme(r.body.theme);
+  else if (r.status === 404) return themeGone();
+  else if (r.status === 403) { toast(t('בעל העיצוב סגר את העריכה לחברים', 'The owner turned off editing for friends')); TH = null; return pullTheme(); }
+  else if (r.status === 422) return pullTheme();
+  else thPend = Object.assign(look, thPend);   /* offline or too fast: again shortly */
+  if (Object.keys(thPend).length) { clearTimeout(thT); thT = setTimeout(pushTheme, r.ok ? 300 : 6000); }
+}
+function adoptTheme(x) {
+  if (x.id !== P.osTheme || (TH && TH.id === x.id && x.rev < TH.rev)) return;   /* a slower, older answer */
+  const first = !TH; TH = x;
+  const next = Object.assign(cleanLook(x.look), thPend), was = lookNow(), ch = LOOK_KEYS.filter(k => !same(next[k], P.look ? was[k] : undefined));
+  if (ch.length) setLook(next);
+  if (ch.length && !first && x.lastBy !== x.me && Date.now() - thToastAt > 12000) { thToastAt = Date.now(); const m = x.members.find(i => i.mid === x.lastBy);
+    toast('🎨 ' + t(`שינוי בעיצוב, מאת ${personName(m) || 'חבר'}`, `${personName(m) || 'A friend'} changed the theme`)); }
+  softRender();
+}
+async function pullTheme() {
+  const id = P.osTheme; if (!id || thBusy) return;
+  const r = await themesApi('GET', `/${id}?rev=${TH && TH.id === id ? TH.rev : 0}`);
+  if (P.osTheme !== id) return;
+  if (r.ok && r.body.changed) adoptTheme(r.body.theme); else if (r.status === 404) themeGone();
+}
+function themeGone() { unfollow(); toast(t('העיצוב המשותף נסגר עבורכם. המראה נשאר אצלכם.', 'This shared theme is no longer open to you. Your desktop keeps the look.')); loadThemes(); softRender(); }
+function unfollow() { P.osTheme = undefined; TH = null; thPend = {}; lookUndo = []; clearTimeout(thT); saveNow(); }
+function follow(x) {
+  if (!P.osTheme) { try { localStorage.setItem(prevKey(), JSON.stringify({ look: P.look || null, wallpaper: P.wallpaper, accent: P.accent, theme: P.theme })); } catch (e) {} }   /* one's own look, to go back to */
+  P.osTheme = x.id; TH = null; thPend = {}; lookUndo = []; adoptTheme(x); saveNow();
+}
+const prevKey = () => 'mgos-look-' + (ACC ? ACC.id : 'x');
+const prevLook = () => { try { return JSON.parse(localStorage.getItem(prevKey())); } catch (e) { return null; } };
+function backToMine() {
+  const p = prevLook(); unfollow(); if (!p) return;
+  P.look = p.look ? cleanLook(p.look) : undefined; if (Object.hasOwn(WALLS, p.wallpaper)) P.wallpaper = p.wallpaper; if (isHex(p.accent)) P.accent = p.accent; if (LOOK_ENUM.mode.includes(p.theme)) P.theme = p.theme;
+  saveNow(); broadcast();
+}
+const studioOpen = () => wins.some(w => w.key === 'sys:themes' && !w.min);
+function watchTheme() {   /* every 4 s while Theme Studio is open (working together), else every 32 s */
+  pullTheme();
+  setInterval(() => { if (!document.hidden && P.osTheme && (studioOpen() || ++thTick % 8 === 0)) pullTheme(); }, 4000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pullTheme(); else pushTheme(); });
+}
+async function loadThemes() { const r = await themesApi('GET', ''); THL = r.ok ? r.body.items : THL || []; if (studioOpen()) softRender(); }
+async function thCall(m, p, b) {   /* an owner's or member's action from the window; a refusal is said in a toast */
+  const r = await themesApi(m, p, b);
+  if (!r.ok) toast(errText(r));
+  return r.ok ? r.body : null;
+}
+const inviteLink = c => location.origin + location.pathname + '#join=' + c;
+
+/* ---- an invite link: magmaos/#join=<code>. It waits in this browser through sign-in and the walkthrough. */
+const JOIN = 'mgos-join', JOIN_RE = /[#&/]join=([A-Za-z0-9]{10})(?![A-Za-z0-9])/;
+function joinFromHash() {
+  const m = JOIN_RE.exec(location.hash || ''); if (!m) return false;
+  try { localStorage.setItem(JOIN, JSON.stringify({ c: m[1].toUpperCase(), exp: Date.now() + 24 * 36e5 })); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search + '#/'); return true;
+}
+function pendingJoin() { try { const j = JSON.parse(localStorage.getItem(JOIN)); if (j && /^[A-Z0-9]{10}$/.test(j.c) && j.exp > Date.now()) return j.c; localStorage.removeItem(JOIN); } catch (e) {} return null; }
+function forgetJoin() { try { localStorage.removeItem(JOIN); } catch (e) {} }
+async function showJoin() {
+  const c = pendingJoin(); if (!c || !ACC || ui.wz || ui.coach >= 0) return;
+  const r = await themesApi('GET', '/invites/' + c);
+  if (r.status === 0 || r.status === 429) { toast(errText(r)); return; }   /* kept: the next visit asks again */
+  if (!r.ok) { forgetJoin(); toast(errText(r)); return; }
+  ui.launcher = false; ui.pop = null; ui.join = { c, x: r.body }; render(); const b = $('.join [data-thj="yes"]'); if (b) b.focus();
+}
+async function answerJoin(yes) {
+  const j = ui.join; if (!j || j.busy) return;
+  if (!yes) { ui.join = null; forgetJoin(); render(); return; }
+  j.busy = true; render();
+  const r = await themesApi('POST', `/invites/${j.c}/join`);
+  if (!r.ok) { j.busy = false; if (r.status === 404) { ui.join = null; forgetJoin(); } render(); toast(errText(r)); return; }
+  await pushTheme(); ui.join = null; forgetJoin(); follow(r.body.theme); THL = null; openApp('sys:themes');
+  const w = wins.find(x => x.key === 'sys:themes'); if (w) w.tab = 0; render();
+  toast(t('הצטרפתם! השולחן שלכם עכשיו בעיצוב של ', 'You\'re in! Your desktop now wears ') + `“${r.body.theme.name}”`);
+}
+function joinView() {
+  const { x, busy } = ui.join, [e, c] = avatarOf(x.owner);
+  return `<div class="wz-scrim still" aria-hidden="true"></div><div class="wz join still" role="dialog" aria-modal="true" aria-labelledby="jt"><div class="wz-body">
+    <div class="row"><span class="avatar md" style="--av:${c}">${e}</span><div><b dir="auto">${esc(personName(x.owner))}</b><div class="muted">${t('הזמנה לעיצוב משותף', 'invites you to a shared theme')}</div></div></div>
+    ${miniDesk(x.look)}<h2 class="h1" id="jt" dir="auto">${esc(x.name)}</h2>
+    <p style="margin:6px 0">${x.friendsEdit ? t('השולחן שלכם ילבש את העיצוב הזה, ותוכלו לעצב אותו ביחד, בזמן אמת.', 'Your desktop takes on this theme, and you can design it together, live.') : t('השולחן שלכם ילבש את העיצוב הזה ויתעדכן כשהוא משתנה.', 'Your desktop takes on this theme and follows its changes.')}</p>
+    <p class="muted" style="font-size:.86rem">🔒 ${t('רק המראה משותף. האפליקציות, ההודעות והפתקים נשארים שלכם. מי שבעיצוב רואה את השם, הדמות והכינוי שלכם.', 'Only the look is shared. Your apps, messages and notes stay yours. People in the theme see your name, avatar and @handle.')}</p></div>
+    <div class="wz-foot"><button class="btn ghost" data-thj="no">${t('לא עכשיו', 'Not now')}</button><span class="grow"></span><button class="btn" data-thj="yes"${busy ? ' disabled' : ''}>${x.joined ? t('להשתמש בו', 'Use it') : t('להצטרף', 'Join')}</button></div></div>`;
+}
+
+/* ---- the window ---- */
+function themesView(w) {
+  const tabs = [t('עיצוב', 'Design'), t('חברים', 'Friends') + (TH && TH.members.length > 1 ? ` (${TH.members.length})` : ''), t('העיצובים שלי', 'My themes')];
+  return `<div class="tabs" role="tablist">${tabs.map((l, i) => `<button role="tab" aria-selected="${w.tab === i}" data-tab="${i}">${l}</button>`).join('')}</div><div class="pad studio">${[thDesign, thFriends, thMine][w.tab](w)}</div>`;
+}
+function thStatus() {
+  if (!P.osTheme) return '';
+  if (!TH) return `<div class="thst"><div class="grow">${t('טוענים את העיצוב המשותף…', 'Loading the shared theme…')}</div></div>`;
+  const own = TH.members.find(m => m.owner);
+  return `<div class="thst"><div class="grow"><b dir="auto">${esc(TH.name)}</b><small>${TH.mine ? t('העיצוב שלכם', 'Your theme') : t('העיצוב של ', 'By ') + esc(personName(own))} · ${TH.members.length === 1 ? t('רק אתם', 'just you') : t(`${TH.members.length} אנשים`, `${TH.members.length} people`)} · ${TH.canEdit ? (TH.members.length > 1 ? t('כל שינוי מופיע אצל כולם', 'every change shows for everyone') : t('נשמר תוך כדי', 'saved as you go')) : t('לשימוש בלבד', 'view only')}</small></div>
+    ${TH.canEdit ? '' : `<button class="btn sm" data-tha="copy">${t('עותק משלי', 'Make my own copy')}</button>`}</div>`;
+}
+function thDesign() {
+  const l = lookNow(), off = lookLocked() ? ' disabled' : '';
+  const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, n]) => `<button aria-pressed="${l[k] === v}" data-lk="${k}:${v}">${n}</button>`).join('')}</div>`;
+  const sl = (k, n, u) => `<label class="sl"><span>${n}</span><input type="range" data-lki="${k}" min="${LOOK_RANGE[k][0]}" max="${LOOK_RANGE[k][1]}" value="${l[k]}"><output>${l[k]}${u}</output></label>`;
+  const grad = l.wall === 'gradient';
+  return `${thStatus()}<fieldset${off}>
+    <div class="btns" style="margin-bottom:12px"><button class="btn ghost sm" data-tha="undo"${lookUndo.length ? '' : ' disabled'}>↶ ${t('ביטול', 'Undo')}</button><button class="btn ghost sm" data-tha="dice">🎲 ${t('תפתיעו אותי', 'Surprise me')}</button><button class="btn ghost sm" data-tha="base">${t('חזרה למראה הרגיל', 'Back to the standard look')}</button></div>
+    <div class="ctl"><b>${t('להתחיל ממראה מוכן', 'Start from a look')}</b><div class="looks" style="margin-top:8px">${LOOKS.map(([n, k], i) => `<button class="lookb" data-lookn="${i}">${miniDesk(k)}${esc(tt(n))}</button>`).join('')}</div></div>
+    <div class="ctl"><b>${t('רקע', 'Wallpaper')}</b><div class="r swatches">${Object.keys(WALLS).map(k => `<button class="swatch" style="--wp:${WALLS[k]}" aria-pressed="${l.wall === 'preset:' + k}" data-lk="wall:preset:${k}" aria-label="${k}"></button>`).join('')}
+        <button class="swatch" style="--wp:${wallCss(Object.assign({}, l, { wall: 'gradient' }))}" aria-pressed="${grad}" data-lk="wall:gradient" aria-label="${t('צבעים משלי', 'My own colours')}" title="${t('צבעים משלי', 'My own colours')}"></button></div>
+      ${grad ? `<div class="r">${l.colors.map((c, i) => `<input type="color" class="cin" data-lci="${i}" value="${c}" aria-label="${t('צבע', 'Colour')} ${i + 1}">`).join('')}
+        ${l.colors.length < 4 ? `<button class="btn ghost sm" data-tha="addc">+ ${t('צבע', 'Colour')}</button>` : ''}${l.colors.length > 2 ? `<button class="btn ghost sm" data-tha="delc">− ${t('צבע', 'Colour')}</button>` : ''}
+        ${seg('fill', [['linear', t('פסים', 'Linear')], ['radial', t('עיגול', 'Radial')], ['mesh', t('עננים', 'Clouds')]])}</div>${l.fill === 'linear' ? sl('angle', t('זווית', 'Angle'), '°') : ''}` : ''}
+      <div class="r">${seg('pattern', [['none', t('בלי דוגמה', 'No pattern')], ['dots', t('נקודות', 'Dots')], ['grid', t('רשת', 'Grid')], ['stripes', t('אלכסונים', 'Stripes')], ['waves', t('גלים', 'Waves')], ['stars', t('כוכבים', 'Stars')]])}</div></div>
+    <div class="ctl"><b>${t('צבעים', 'Colours')}</b><div class="r"><input type="color" class="cin" data-lki="accent" value="${l.accent}" aria-label="${t('צבע הדגשה', 'Accent colour')}">${ACCENTS.map(c => `<button class="swatch acc" style="--wp:${c}" aria-pressed="${l.accent === c}" data-lk="accent:${c}" aria-label="${c}"></button>`).join('')}
+        ${seg('mode', [['system', t('אוטומטי', 'Auto')], ['light', t('בהיר', 'Light')], ['dark', t('כהה', 'Dark')]])}</div>${sl('tint', t('גוון בחלונות', 'Window tint'), '%')}</div>
+    <div class="ctl"><b>${t('חלונות', 'Windows')}</b>${sl('radius', t('פינות', 'Corners'), 'px')}${sl('glass', t('אטימות', 'Solidness'), '%')}</div>
+    <div class="ctl"><b>${t('אייקונים', 'Icons')}</b><div class="r">${seg('icon', [['rounded', t('מעוגל', 'Rounded')], ['circle', t('עיגול', 'Circle')], ['square', t('מרובע', 'Square')]])}${seg('labels', [[true, t('עם שמות', 'With names')], [false, t('בלי שמות', 'No names')]])}</div>${mode === 'phone' ? '' : sl('iconSize', t('גודל', 'Size'), 'px')}</div>
+    <div class="ctl"><b>${t('רציף', 'Dock')}</b><div class="r">${seg('dock', [['float', t('צף', 'Floating')], ['bar', t('לכל הרוחב', 'Full width')]])}</div></div>
+    <div class="ctl"><b>${t('גופן', 'Font')}</b><div class="r">${seg('font', [['sans', t('נקי', 'Clean')], ['serif', t('ספרותי', 'Bookish')], ['playful', t('שובב', 'Playful')], ['mono', t('מכונה', 'Typewriter')]])}</div></div></fieldset>`;
+}
+function thFriends(w) {
+  if (!P.osTheme) return `<div class="empty"><div class="em">🎨</div><h2 class="h1">${t('מעצבים ביחד', 'Design it together')}</h2>
+      <p class="muted" style="max-width:420px;margin:10px auto">${t('נותנים שם למראה שלכם ושולחים לחברים קישור. מי שמצטרף מקבל את אותו עיצוב בשולחן שלו, ואפשר לעבוד עליו יחד.', 'Name your look and send friends a link. Whoever joins gets the same theme on their desktop, and you can work on it together.')}</p>
+      <div class="row" style="max-width:420px;margin:0 auto"><input class="inp" id="thn" maxlength="40" dir="auto" placeholder="${t('שם לעיצוב', 'Theme name')}" aria-label="${t('שם לעיצוב', 'Theme name')}"><button class="btn" data-tha="create">${t('יצירה', 'Create')}</button></div></div>`;
+  if (!TH) return thStatus();
+  const mg = DATA.contacts.filter(c => c.handle && !TH.members.some(m => m.handle === c.handle)).slice(0, 8), sure = w.sure;
+  const people = `<h3 class="h2">${t('בעיצוב הזה', 'In this theme')}</h3><ul class="list">${TH.members.map(m => { const [e, c] = avatarOf(m);
+    return `<li><span class="avatar md" style="--av:${c}">${e}</span><div class="grow"><b dir="auto">${esc(personName(m))}${m.mid === TH.me ? ` (${t('אתם', 'you')})` : ''}</b><small class="ltr">${m.handle ? '@' + esc(m.handle) : ''}</small></div>${m.owner ? `<span class="tag ok">${t('בעלים', 'Owner')}</span>` : ''}
+      ${TH.mine && !m.owner ? `<button class="btn ghost sm" data-thx="${m.mid}">${sure === 'm' + m.mid ? t('בטוח? להסיר', 'Sure? Remove') : t('הסרה', 'Remove')}</button>` : ''}</li>`; }).join('')}</ul>`;
+  if (!TH.mine) return `${thStatus()}${people}<div class="btns" style="margin-top:16px"><button class="btn ghost sm" data-tha="copy">${t('עותק משלי', 'Make my own copy')}</button><button class="btn danger sm" data-tha="leave">${sure === 'leave' ? t('בטוח? לעזוב', 'Sure? Leave') : t('לעזוב את העיצוב', 'Leave this theme')}</button></div>`;
+  const link = TH.code && inviteLink(TH.code);
+  return `${thStatus()}<h3 class="h2" style="margin-top:0">${t('להזמין חברים', 'Invite friends')}</h3>
+    ${link ? `<code class="ltr card" style="font-size:.8rem;word-break:break-all;display:block">${esc(link)}</code>
+      <div class="btns" style="margin-top:8px"><button class="btn sm" data-copy="${esc(link)}">${I.share}${t('שיתוף הקישור', 'Share the link')}</button><button class="btn ghost sm" data-tha="code">${t('קישור חדש', 'New link')}</button><button class="btn ghost sm" data-tha="nocode">${t('כיבוי הקישור', 'Turn link off')}</button></div>
+      <div class="field"><label for="thh">${t('או בהודעה ב־MagmaOS', 'Or in a MagmaOS message')}</label><div class="row"><div class="prefix ltr" style="flex:1"><input class="inp" id="thh" dir="ltr" maxlength="21" autocomplete="off" spellcheck="false" placeholder="their.handle"></div><button class="btn sm" data-tha="send">✉️ ${t('כתיבה', 'Write')}</button></div>
+        ${mg.length ? `<div class="btns">${mg.map(c => `<button class="chip" data-thsend="${esc(c.handle)}">${esc(c.name)}</button>`).join('')}</div>` : ''}<span class="hint">${t('ההודעה נפתחת מוכנה, ואתם שולחים.', 'The message opens ready; you press send.')}</span></div>`
+      : `<button class="btn sm" data-tha="code">${I.share}${t('יצירת קישור הזמנה', 'Create an invite link')}</button>`}
+    <div class="set-row"><div class="lbl"><b>${t('חברים יכולים לעצב', 'Friends can change it')}</b><small>${t('כבוי: הם משתמשים בעיצוב ורק אתם משנים', 'Off: they use the theme and only you change it')}</small></div><button class="sw" role="switch" aria-checked="${TH.friendsEdit}" data-tha="fedit" aria-label="${t('חברים יכולים לעצב', 'Friends can change it')}"></button></div>
+    ${people}<div class="field" style="margin-top:16px"><label for="thr">${t('שם העיצוב', 'Theme name')}</label><div class="row"><input class="inp" id="thr" dir="auto" maxlength="40" value="${esc(TH.name)}"><button class="btn ghost sm" data-tha="rename">${t('שמירה', 'Save')}</button></div></div>`;
+}
+function thMine(w) {
+  if (!THL) { THL = []; loadThemes(); }
+  const back = P.osTheme ? `<div class="btns" style="margin-bottom:14px"><button class="btn ghost sm" data-tha="back">↩ ${t('חזרה למראה האישי שלי', 'Back to my own look')}</button></div>` : '';
+  return `${back}${THL.length ? `<ul class="list">${THL.map(x => `<li>${miniDesk(x.id === P.osTheme ? lookNow() : x.look)}<div class="grow"><b dir="auto">${esc(x.name)}</b><small>${x.mine ? t('שלי', 'Mine') : t('של ', 'By ') + esc(personName(x.owner))} · ${x.people === 1 ? t('רק אני', 'just me') : t(`${x.people} אנשים`, `${x.people} people`)}</small></div>
+      ${x.id === P.osTheme ? `<span class="tag ok">${t('בשימוש ✓', 'In use ✓')}</span>` : `<button class="btn sm" data-thuse="${x.id}">${t('להשתמש', 'Use')}</button>`}
+      ${x.mine ? `<button class="btn ghost sm" data-thdel="${x.id}">${w.sure === 'd' + x.id ? (x.people > 1 ? t('בטוח? למחוק לכולם', 'Sure? Delete for everyone') : t('בטוח? למחוק', 'Sure? Delete')) : t('מחיקה', 'Delete')}</button>` : ''}</li>`).join('')}</ul>`
+    : `<div class="empty"><div class="em">🖼️</div><p class="muted">${t('עוד אין עיצובים. נותנים שם למראה שלכם בלשונית "חברים", או מצטרפים עם קישור.', 'No themes yet. Name your look under Friends, or join one with a link.')}</p></div>`}
+    <div class="field" style="margin-top:18px"><label for="thj">${t('קיבלתם קישור?', 'Got a link?')}</label><div class="row"><input class="inp" id="thj" dir="ltr" autocomplete="off" spellcheck="false" placeholder="…/magmaos/#join="><button class="btn ghost sm" data-tha="join">${t('פתיחה', 'Open')}</button></div></div>`;
+}
+function thSend(handle) {
+  messageTo(handle, t(`בואו לעצב איתי את MagmaOS! העיצוב "${TH.name}": `, `Come design MagmaOS with me! My theme “${TH.name}”: `) + inviteLink(TH.code));
+}
+/* first press asks, the second does it */
+function sureOf(w, k) { if (w.sure === k) { w.sure = null; return true; } w.sure = k; render(); setTimeout(() => { if (w.sure === k) { w.sure = null; softRender(); } }, 4000); return false; }
+async function themeAct(d, W) {
+  const val = id => (($('#' + id) || {}).value || '').trim(), clear = id => { const i = $('#' + id); if (i) i.value = ''; };
+  if (d.lk) { const i = d.lk.indexOf(':'), k = d.lk.slice(0, i), v = d.lk.slice(i + 1); editLook({ [k]: k === 'labels' ? v === 'true' : v }); render(); return; }
+  if (d.lookn) { editLook(Object.assign({}, LOOKS[+d.lookn][1])); render(); return; }
+  if (d.thsend) return thSend(d.thsend);
+  if (d.thuse) { const r = await thCall('GET', '/' + d.thuse); if (r) { await pushTheme(); follow(r.theme); render(); } return; }
+  if (d.thdel) { if (!sureOf(W, 'd' + d.thdel)) return; if (await thCall('DELETE', '/' + d.thdel)) { if (P.osTheme === d.thdel) unfollow(); THL = (THL || []).filter(x => x.id !== d.thdel); render(); } return; }
+  if (d.thx) { if (!sureOf(W, 'm' + d.thx)) return; const r = await thCall('DELETE', `/${P.osTheme}/members/${+d.thx}`); if (r) { adoptTheme(r.theme); toast(t('הוסר, והקישור הוחלף בחדש', 'Removed, and the link was replaced with a new one')); } return; }
+  const own = async (m, p, b) => { const r = await thCall(m, '/' + P.osTheme + p, b); if (r) { THL = null; adoptTheme(r.theme); } return r; };
+  switch (d.tha) {
+    case 'undo': { const u = lookUndo.pop(); if (u) editLook(u.back, true); render(); break; }
+    case 'dice': editLook(surprise()); render(); break;
+    case 'base': editLook(Object.assign({}, LOOK_BASE)); render(); break;
+    case 'addc': { const l = lookNow(); editLook({ colors: l.colors.concat(mix(l.colors[l.colors.length - 1], l.accent, .5)) }); render(); break; }
+    case 'delc': editLook({ colors: lookNow().colors.slice(0, -1) }); render(); break;
+    case 'create': { const name = val('thn'); if (!name) { const i = $('#thn'); if (i) i.focus(); return; }
+      const r = await thCall('POST', '', { name, look: lookNow() }); if (!r) return; clear('thn'); follow(r.theme); THL = null; await own('POST', '/code'); break; }
+    case 'copy': { const l = lookNow(), name = TH ? TH.name : ''; unfollow(); setLook(l); render(); toast(t(`עותק משלכם של "${name}". השינויים נשארים אצלכם.`, `Your own copy of “${name}”. Changes stay with you.`)); break; }
+    case 'code': await own('POST', '/code'); break;
+    case 'nocode': await own('DELETE', '/code'); break;
+    case 'fedit': await own('PATCH', '', { friendsEdit: !TH.friendsEdit }); break;
+    case 'rename': if (val('thr') && await own('PATCH', '', { name: val('thr') })) toast(t('נשמר', 'Saved')); break;
+    case 'send': { const h = val('thh').replace(/^@/, '').toLowerCase(); if (/^[a-z][a-z0-9_.]{0,19}$/.test(h)) { clear('thh'); thSend(h); } else { const i = $('#thh'); if (i) i.focus(); } break; }
+    case 'leave': if (sureOf(W, 'leave') && await thCall('POST', `/${P.osTheme}/leave`)) { unfollow(); THL = null; render(); toast(t('עזבתם. המראה נשאר אצלכם.', 'You left. Your desktop keeps the look.')); } break;
+    case 'back': await pushTheme(); backToMine(); render(); break;
+    case 'join': { const v = val('thj'), m = JOIN_RE.exec(v) || /^([A-Za-z0-9]{10})$/.exec(v); if (!m) { toast(t('זה לא נראה כמו קישור הזמנה', 'That doesn\'t look like an invite link')); return; }
+      clear('thj'); try { localStorage.setItem(JOIN, JSON.stringify({ c: m[1].toUpperCase(), exp: Date.now() + 36e5 })); } catch (e) {} showJoin(); break; }
+  }
+}
+document.addEventListener('input', e => {   /* sliders and colours: the whole desktop is the preview */
+  const d = e.target.dataset; if (d.lki === undefined && d.lci === undefined) return;
+  if (d.lci !== undefined) { const c = lookNow().colors.slice(); c[+d.lci] = e.target.value; editLook({ colors: c }); return; }
+  const v = e.target.type === 'range' ? +e.target.value : e.target.value; editLook({ [d.lki]: v });
+  const o = e.target.nextElementSibling; if (o && o.tagName === 'OUTPUT') o.textContent = v + o.textContent.replace(/^[\d.]+/, '');
+});
+document.addEventListener('change', e => { const d = e.target.dataset; if (d.lki === undefined && d.lci === undefined) return; if (e.target.type === 'color') e.target.blur(); sliding = false; softRender(); });
+document.addEventListener('pointerdown', e => { if (e.target.type === 'range') sliding = true; });
+for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, () => { if (!sliding) return; sliding = false; if (thLate) softRender(); });
+document.addEventListener('focusout', e => { if (e.target.type === 'color' && thLate) setTimeout(() => { if (thLate) softRender(); }, 50); });
+addEventListener('hashchange', () => { if (joinFromHash()) showJoin(); });
+
 /* ======================================================================== shell */
 function applyGlobal() {
   html.lang = P.lang; html.dir = en() ? 'ltr' : 'rtl'; html.classList.toggle('en', en());
   if (P.theme === 'system') html.removeAttribute('data-theme'); else html.setAttribute('data-theme', P.theme);
-  document.querySelector('meta[name=theme-color]').content = isDark() ? '#0e0f14' : '#f6f7fb';   /* Safari's bar behind the notch follows the chosen theme */
-  html.style.setProperty('--wp', WALLS[P.wallpaper] || WALLS.aurora);
-  html.style.setProperty('--accent', P.accent);
+  applyLook();
   html.classList.toggle('reduce', !P.motion);
-  html.classList.toggle('wp-light', ['plain', 'mint'].includes(P.wallpaper));   /* pale tops: dark greeting text in light mode */
   document.title = (msgN ? '(' + msgN + ') ' : '') + 'MagmaOS';
   $('#skip').textContent = t('דלג לרציף', 'Skip to dock');
 }
@@ -894,6 +1265,7 @@ function renderNow() {
   if (ui.pop === 'me') out += mePop();
   if (mode === 'phone') out += `<button class="homebar" data-act="home" aria-label="${t('מסך הבית', 'Home screen')}"></button>`;
   if (ui.wz && !ui.guest) out += wizard();
+  if (ui.join && !ui.wz && !ui.guest) out += joinView();
   if (ui.guest) out += guestView();
   const wzb = $('.wz-body'), wzScroll = wzb ? wzb.scrollTop : 0;
   os.innerHTML = out;
@@ -984,7 +1356,7 @@ function launcher() {
     body = `
       ${LINKED.length ? `<div class="lsec"><h4>${t('מחוברות לחשבון', 'Connected to your account')}</h4>${grid(LINKED.map(l => BY[l.dir]).filter(Boolean))}</div>` : ''}
       <div class="lsec"><h4>${t('משחקים כאן בדפדפן', 'Play here in the browser')}</h4>${grid(APPS.filter(a => a.web))}</div>
-      <div class="lsec"><h4>${t('אפליקציות שולחן', 'Desktop apps')}</h4><div class="lgrid" role="listbox" aria-label="${t('אפליקציות שולחן', 'Desktop apps')}">${ESS_ORDER.concat(aiAllowed() ? ['assistant'] : [], miraOn ? ['mira'] : [], 'messages', 'myapps', 'profile', 'requests', 'settings').map(sysApp).map(a => `<button class="lapp" role="option" data-open="sys:${a.sys}">${tile(a)}<span class="l">${esc(nm(a))}</span></button>`).join('')}</div></div>
+      <div class="lsec"><h4>${t('אפליקציות שולחן', 'Desktop apps')}</h4><div class="lgrid" role="listbox" aria-label="${t('אפליקציות שולחן', 'Desktop apps')}">${ESS_ORDER.concat(aiAllowed() ? ['assistant'] : [], miraOn ? ['mira'] : [], 'messages', 'myapps', 'profile', 'themes', 'requests', 'settings').map(sysApp).map(a => `<button class="lapp" role="option" data-open="sys:${a.sys}">${tile(a)}<span class="l">${esc(nm(a))}</span></button>`).join('')}</div></div>
       ${P.recentOn ? `<div class="lsec"><h4>${t('נפתחו לאחרונה', 'Recently opened')}</h4>${grid(P.recent.map(d => BY[d]).filter(Boolean))}</div>` : ''}
       <div class="lsec"><h4>${t('כל האפליקציות', 'All apps')} · ${APPS.length}</h4>${grid(sorted)}</div>`;
   }
@@ -1022,7 +1394,7 @@ function mePop() {
 function guestView() {
   return `<div class="guest" role="main"><div class="gtop"><a class="brandname" href="${ROOT}" style="font-weight:800;font-size:1.1rem;color:inherit;text-decoration:none">Magmanet <b>Apps</b></a>
     <a class="btn sm" href="${ROOT}account/#next=magmaos">${t('כניסה', 'Sign in')}</a></div>
-    <div class="gin"><h1>${t('שולחן עבודה משלכם', 'A desktop of your own')}</h1>
+    <div class="gin">${pendingJoin() ? `<div class="promo"><span style="font-size:34px">🎨</span><div style="flex:1"><b>${t('הזמינו אתכם לעיצוב משותף', 'You\'re invited to a shared theme')}</b><div class="muted">${t('נכנסים לחשבון (או פותחים אחד בחינם) וההזמנה מחכה בשולחן.', 'Sign in, or open a free account, and the invite is waiting on your desktop.')}</div></div><a class="btn sm" href="${ROOT}account/#next=magmaos">${t('כניסה', 'Sign in')}</a></div>` : ''}<h1>${t('שולחן עבודה משלכם', 'A desktop of your own')}</h1>
       <p class="muted">${t('MagmaOS נפתח אחרי כניסה לחשבון מגמנט: כל האפליקציות, משחקים בדפדפן, הכינוי שלכם וההודעות, בכל מחשב וטלפון. האתר הרגיל נשאר פתוח לכולם, בלי חשבון.', 'MagmaOS opens after you sign in to a Magmanet account: all the apps, games in the browser, your handle and messages, on any computer or phone. The normal site stays open to everyone, no account needed.')}</p>
       <div class="promo"><span style="font-size:34px">🖥️</span><div style="flex:1"><b>${t(`${APPS.length} אפליקציות חינם, בלי פרסומות`, `${APPS.length} free apps, no ads`)}</b></div><a class="btn sm" href="${ROOT}account/#next=magmaos">${t('כניסה', 'Sign in')}</a></div>
       <div class="ggrid">${D.daily.concat(D.fresh).map(d => BY[d]).filter(Boolean).slice(0, 12).map(a => `<a class="gcard" href="${ROOT}apps/${a.dir}/" style="color:inherit;text-decoration:none">${tile(a)}<span>${esc(nm(a))}</span></a>`).join('')}</div>
@@ -1042,7 +1414,7 @@ function openApp(k, from, behind) {   /* behind: the Assistant opened it on a on
   if (w) { if (w.min) w.min = false; if (w.susp) resume(w); focusWin(w.id); render(); return; }
   const kind = a.sys ? (SYS[a.sys].page ? 'page' : 'sys') : a.web ? 'web' : 'card';
   const W = innerWidth, H = innerHeight, n = wins.length;
-  const size = kind === 'web' ? { w: a.dir === 'matchup' ? 420 : 460, h: 640 } : kind === 'card' ? { w: 520, h: 560 } : a.sys === 'settings' || a.sys === 'contacts' ? { w: 720, h: 560 } : a.sys === 'stickies' ? { w: 340, h: 360 } : a.sys === 'calendar' ? { w: 560, h: 620 } : a.sys === 'assistant' || a.sys === 'mira' ? { w: 460, h: 640 } : { w: 600, h: 580 };
+  const size = kind === 'web' ? { w: a.dir === 'matchup' ? 420 : 460, h: 640 } : kind === 'card' ? { w: 520, h: 560 } : a.sys === 'settings' || a.sys === 'contacts' ? { w: 720, h: 560 } : a.sys === 'themes' ? { w: 600, h: 640 } : a.sys === 'stickies' ? { w: 340, h: 360 } : a.sys === 'calendar' ? { w: 560, h: 620 } : a.sys === 'assistant' || a.sys === 'mira' ? { w: 460, h: 640 } : { w: 600, h: 580 };
   const ww = Math.min(size.w, W - 40), hh = Math.min(size.h, H - 150);
   const fr = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
   w = { id: ++wid, key: k, app: a, kind, w: ww, h: hh, from: fr ? { x: fr.left + fr.width / 2, y: fr.top + fr.height / 2 } : null, x: Math.round((W - ww) / 2 + (n % 5 - 2) * 34), y: Math.max(52, Math.round((H - 88 - hh) / 2) + (n % 5 - 2) * 26), z: ++zTop, tab: 0 };
@@ -1186,6 +1558,7 @@ function sysView(w) {
   if (k === 'myapps') return myAppsView(w);
   if (k === 'profile') return profileView(w);
   if (k === 'settings') return settingsView(w);
+  if (k === 'themes') return themesView(w);
   if (k === 'contacts') return contactsView(w);
   if (k === 'calendar') return calendarView(w);
   if (k === 'stickies') return `<div class="note-wrap"><textarea class="notes-pad" data-note maxlength="4000" aria-label="${t('פתק', 'Sticky note')}" placeholder="${t('לקנות חלב · להתקשר לאמא · …', 'Buy milk · call Mom · …')}">${esc(DATA.note || '')}</textarea>${noteAiBar(w)}</div>`;
@@ -1235,8 +1608,9 @@ function settingsView(w) {
   let c;
   switch (w.tab) {
     case 0: c = row(t('ערכת צבעים', 'Theme'), t('מסונכרן לכל הדפדפנים שלך', 'Synced to all your browsers'), seg('theme', [['system', t('אוטומטי', 'Auto')], ['light', t('בהיר', 'Light')], ['dark', t('כהה', 'Dark')]]))
-      + `<div class="set-row" style="display:block"><div class="lbl"><b>${t('רקע', 'Wallpaper')}</b><small>${t('רקעים מוכנים בלבד, בלי העלאות', 'Presets only, no uploads')}</small></div><div class="swatches" style="margin-top:10px">${Object.keys(WALLS).map(k => `<button class="swatch" style="--wp:${WALLS[k]}" aria-pressed="${P.wallpaper === k}" data-set="wallpaper" data-val="${k}" aria-label="${k}"></button>`).join('')}</div></div>`
-      + `<div class="set-row" style="display:block"><div class="lbl"><b>${t('צבע הדגשה', 'Accent colour')}</b></div><div class="swatches" style="margin-top:10px">${ACCENTS.map(c => `<button class="swatch acc" style="--wp:${c}" aria-pressed="${P.accent === c}" data-set="accent" data-val="${c}" aria-label="${c}"></button>`).join('')}</div></div>`; break;
+      + row('🎨 ' + t('סטודיו לעיצוב', 'Theme Studio'), t('צבעים, רקע, חלונות, אייקונים וגופן, ואפשר לעצב עם חברים', 'Colours, wallpaper, windows, icons and font, and friends can design with you'), `<button class="btn sm" data-open="sys:themes">${t('פתיחה', 'Open')}</button>`)
+      + (P.osTheme ? '' : `<div class="set-row" style="display:block"><div class="lbl"><b>${t('רקע', 'Wallpaper')}</b><small>${t('רקעים מוכנים בלבד, בלי העלאות', 'Presets only, no uploads')}</small></div><div class="swatches" style="margin-top:10px">${Object.keys(WALLS).map(k => `<button class="swatch" style="--wp:${WALLS[k]}" aria-pressed="${lookNow().wall === 'preset:' + k}" data-set="wallpaper" data-val="${k}" aria-label="${k}"></button>`).join('')}</div></div>`
+      + `<div class="set-row" style="display:block"><div class="lbl"><b>${t('צבע הדגשה', 'Accent colour')}</b></div><div class="swatches" style="margin-top:10px">${ACCENTS.map(c => `<button class="swatch acc" style="--wp:${c}" aria-pressed="${P.accent === c}" data-set="accent" data-val="${c}" aria-label="${c}"></button>`).join('')}</div></div>`); break;
     case 1: c = row(t('שפת הממשק', 'Interface language'), t('האפליקציות בחלונות מקבלות את השפה דרך הגשר', 'Apps in windows get the language through the bridge'), seg('lang', [['he', 'עברית'], ['en', 'English']])); break;
     case 2: c = row(t('תנועה', 'Motion'), t('אנימציות פתיחה, הגדלה ברציף, רקע נע', 'Open animations, dock magnify, moving wallpaper'), sw('motion', t('תנועה', 'Motion')))
       + row(t('אפליקציות פעילות בבת אחת', 'Apps running at once'), t('3 במחשב, 1 בטאבלט ובטלפון. הישנות מושהות.', '3 on desktop, 1 on tablet and phone. Older ones are suspended.'), `<span class="tag">${LIVE_CAP()}</span>`)
@@ -1301,7 +1675,7 @@ function wizard() {
       <b>${t('בחרו דמות', 'Pick an avatar')}</b>
       <div class="av-pick" role="group" aria-label="${t('דמות', 'Avatar')}">${AVATARS.map(e => `<button data-wav="${e}" aria-pressed="${z.avatar === e}" aria-label="${e}">${e}</button>`).join('')}</div>
       <div class="swatches" style="justify-content:center;margin-top:8px">${AV_COLORS.map(c => `<button class="swatch acc" style="--wp:${c}" aria-pressed="${z.color === c}" data-wcol="${c}" aria-label="${c}"></button>`).join('')}</div>
-      <div class="wz-row"><div><b>${t('רקע', 'Wallpaper')}</b><div class="swatches">${Object.keys(WALLS).map(k => `<button class="swatch" style="--wp:${WALLS[k]}" aria-pressed="${P.wallpaper === k}" data-set="wallpaper" data-val="${k}" aria-label="${k}"></button>`).join('')}</div></div>
+      <div class="wz-row"><div${P.osTheme ? ' hidden' : ''}><b>${t('רקע', 'Wallpaper')}</b><div class="swatches">${Object.keys(WALLS).map(k => `<button class="swatch" style="--wp:${WALLS[k]}" aria-pressed="${lookNow().wall === 'preset:' + k}" data-set="wallpaper" data-val="${k}" aria-label="${k}"></button>`).join('')}</div></div>
         <div><b>${t('ערכת צבעים', 'Theme')}</b><div class="seg" role="group">${[['system', t('אוטומטי', 'Auto')], ['light', t('בהיר', 'Light')], ['dark', t('כהה', 'Dark')]].map(([v, l]) => `<button aria-pressed="${P.theme === v}" data-set="theme" data-val="${v}">${l}</button>`).join('')}</div></div></div></div>`;
   else if (n === 1) {
     body = `<h2 id="wzt" tabindex="-1">${t('מה אתם אוהבים?', 'What are you into?')}</h2><p class="lead">${t('בחרו כמה שרוצים. נציע אפליקציות לשולחן העבודה לפי זה.', 'Pick as many as you like. We\'ll suggest apps for your desktop.')}</p>
@@ -1369,6 +1743,7 @@ function finishWizard(tour, skipped) {
   try { localStorage.setItem(onbKey(), '1'); } catch (e) {}
   ui.wz = null; ui.coach = tour ? 0 : -1;
   render();
+  if (!tour) showJoin();
   if (!tour) toast(t('אפשר להריץ את ההגדרה שוב מהגדרות ← שולחן העבודה', 'Run setup again any time from Settings → Desktop'));
 }
 
@@ -1416,7 +1791,7 @@ function placeCoach() {
   $('#coacht').focus({ preventScroll: true });
 }
 function coachNext(end) { ui.coach = end || ui.coach >= coachSteps().length - 1 ? -1 : ui.coach + 1; placeCoach();
-  if (ui.coach < 0) toast(t('זהו! שולחן עבודה נעים 🙂', 'That\'s it! Enjoy your desktop 🙂')); }
+  if (ui.coach < 0) toast(t('זהו! שולחן עבודה נעים 🙂', 'That\'s it! Enjoy your desktop 🙂')), showJoin(); }
 function trapTab(e, sel) {
   const box = $(sel); if (!box) return;
   const f = [...box.querySelectorAll('button, input, textarea, a[href], [tabindex="-1"]')].filter(x => !x.disabled && x.offsetParent !== null && x.tabIndex >= 0);
@@ -1834,7 +2209,7 @@ function aiGrow(q) { q.style.height = ''; q.style.height = Math.min(140, q.scrol
 document.addEventListener('input', e => { if (e.target.id === 'aiq') { chat.draft = e.target.value; aiGrow(e.target); } });
 
 /* ---------------------------------------------------------------- tools */
-const AI_SYS_APPS = ['contacts', 'calendar', 'stickies', 'friends', 'messages', 'settings', 'profile', 'myapps', 'requests'];
+const AI_SYS_APPS = ['contacts', 'calendar', 'stickies', 'friends', 'messages', 'settings', 'themes', 'profile', 'myapps', 'requests'];
 const aiOk = d => !!(BY[d] && !BY[d].noacct && !BY[d].kids);   /* kids and no-account apps never reach the assistant */
 function aiKey(id) {
   id = String(id || '').trim();
@@ -1920,10 +2295,12 @@ const AI_IMPL = {
     return 'Done.';
   },
   set_appearance(o) {
-    const before = { theme: P.theme, wallpaper: P.wallpaper, accent: P.accent, lang: P.lang, motion: P.motion }, ch = [];
+    const before = { theme: P.theme, wallpaper: P.wallpaper, accent: P.accent, lang: P.lang, motion: P.motion, look: P.look }, ch = [];
+    if (P.osTheme && (o.wallpaper || o.accent)) throw new Error('This desktop uses a theme shared with friends, so its wallpaper and accent are changed by hand in Theme Studio (sys:themes).');
     if (o.theme && ['system', 'light', 'dark'].includes(o.theme)) { P.theme = o.theme; ch.push('theme'); }
     if (o.wallpaper && WALLS[o.wallpaper]) { P.wallpaper = o.wallpaper; ch.push('wallpaper'); }
     if (o.accent && ACCENTS.includes(o.accent)) { P.accent = o.accent; ch.push('accent'); }
+    if (P.look) P.look = Object.assign({}, P.look, ch.includes('wallpaper') ? { wall: 'preset:' + P.wallpaper } : {}, ch.includes('accent') ? { accent: P.accent } : {});
     if (o.lang === 'he' || o.lang === 'en') { P.lang = o.lang; ch.push('lang'); }
     if (typeof o.motion === 'boolean') { P.motion = o.motion; ch.push('motion'); }
     if (!ch.length) throw new Error('Nothing valid to change.');
@@ -2154,6 +2531,8 @@ document.addEventListener('click', e => {
   if (d.wpick) { const z = ui.wz; z.picks = z.picks.includes(d.wpick) ? z.picks.filter(x => x !== d.wpick) : z.picks.concat(d.wpick); render(); return; }
   if (d.wess) { const z = ui.wz; z.ess = z.ess.includes(d.wess) ? z.ess.filter(x => x !== d.wess) : z.ess.concat(d.wess); render(); return; }
   if (d.coach) { coachNext(d.coach === 'end'); return; }
+  if (d.thj) { answerJoin(d.thj === 'yes'); return; }
+  if (d.lk || d.lookn || d.tha || d.thuse || d.thdel || d.thx || d.thsend) { themeAct(d, W); return; }
   /* the Assistant */
   if (d.ask) { const q = ui.lq.trim(); closeLayers(true); openAssistant(q); return; }
   if (d.aisend !== undefined) { if (chat.busy) aiStop(); else aiSubmit(); return; }
@@ -2197,7 +2576,8 @@ document.addEventListener('click', e => {
   if (d.cat !== undefined) { ui.lcat = d.cat || null; refreshLauncher(); return; }
   if (d.resume) { const w = wins.find(w => w.id === +d.resume); if (w) { resume(w); focusWin(w.id); render(); } return; }
   if (d.copy) { copy(d.copy); return; }
-  if (d.tab !== undefined) { const el = b.closest('.win'); const w = wins.find(w => w.id === +el.dataset.id); w.tab = +d.tab; render(); return; }
+  if (d.tab !== undefined) { const el = b.closest('.win'); const w = wins.find(w => w.id === +el.dataset.id); w.tab = +d.tab; if (w.key === 'sys:themes' && w.tab === 2) loadThemes(); render(); return; }
+  if (d.set === 'wallpaper' || d.set === 'accent') { if (P.look || P.osTheme) { editLook(d.set === 'accent' ? { accent: d.val } : { wall: 'preset:' + d.val }); render(); return; } }
   if (d.set) { P[d.set] = d.val; save(); broadcast(); render(); return; }
   if (d.pref) { P[d.pref] = !on(d.pref); save(); render(); return; }
   if (d.pin) { P.pinned = P.pinned.includes(d.pin) ? P.pinned.filter(x => x !== d.pin) : P.pinned.concat(d.pin); if (P.pinned.includes(d.pin)) askWeb(d.pin); save(); render(); toast(P.pinned.includes(d.pin) ? t('הוצמד לשולחן העבודה', 'Pinned to the desktop') : t('הוסר משולחן העבודה', 'Removed from the desktop')); return; }
@@ -2262,6 +2642,8 @@ const ERRS = {
   handle_taken: ['הכינוי הזה תפוס.', 'That handle is taken.'], handle_reserved: ['הכינוי הזה שמור.', 'That handle is reserved.'],
   handle_offensive: ['הכינוי הזה לא מתאים.', 'That handle isn’t allowed.'], handle_change_too_soon: ['אפשר להחליף כינוי פעם ב־30 יום.', 'You can change your handle once every 30 days.'],
   handle_short: ['כינוי של 8 תווים ומטה שמור.', 'Handles of 8 characters or fewer are reserved.'], offline: ['אין חיבור לשרת.', 'Can’t reach the server.'],
+  invite_not_found: ['הקישור הזה כבר לא פעיל. בקשו מהחבר קישור חדש.', 'This invite link no longer works. Ask your friend for a new one.'], theme_not_found: ['העיצוב הזה כבר לא קיים.', 'This theme no longer exists.'],
+  theme_full: ['העיצוב מלא (30 אנשים).', 'This theme is full (30 people).'], too_many_themes: ['הגעתם למספר העיצובים המרבי.', 'You\'ve reached the most themes you can have.'], name_not_allowed: ['השם הזה לא מתאים.', 'That name isn’t allowed.'],
   text_not_allowed: ['יש בטקסט מילה שאינה מתאימה.', 'The text has a word that isn’t allowed.'], rate_limited: ['יותר מדי ניסיונות. נסו שוב עוד מעט.', 'Too many tries. Try again in a little while.'],
 };
 function errText(r, fallback) { const c = r && r.body && (r.body.reason || r.body.error); return ERRS[c] ? tt(ERRS[c]) : (fallback || t('משהו השתבש', 'Something went wrong') + (c ? ` (${c})` : '')); }
@@ -2282,6 +2664,7 @@ function copy(text) {
   (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast(t('הקישור הועתק', 'Link copied')), () => toast(text));
 }
 document.addEventListener('keydown', e => {
+  if (ui.join && !ui.wz) { if (e.key === 'Tab') trapTab(e, '.join'); else if (e.key === 'Escape') answerJoin(false); return; }
   if (ui.wz || ui.coach >= 0) {   /* the walkthrough and the tour are modal: no global shortcuts, focus stays inside */
     if (e.key === 'Tab') trapTab(e, ui.wz ? '.wz' : '.coach');
     else if (e.key === 'Escape' && ui.coach >= 0) coachNext(true);
@@ -2390,7 +2773,7 @@ function boot() {
 
 /* start: after static/account.js (deferred) has set window.MgAccount */
 async function start() {
-  mode = pickMode();
+  mode = pickMode(); joinFromHash();
   if (!window.MgAccount || !MgAccount.signedIn()) { ui.guest = true; render(); return; }
   render();   /* the cached layout at once; the account fills in */
   const r = await MgAccount.call('GET', '/v1/account');
@@ -2403,11 +2786,12 @@ async function start() {
   setUser(r.body); loadData(); aiLoad();
   const [apps] = await Promise.all([MgAccount.call('GET', '/v1/account/apps'), pull()]);
   if (apps.ok) LINKED = (apps.body.items || []).filter(i => BY[i.appId] && !BY[i.appId].noacct).map(i => ({ dir: i.appId, seen: i.lastSeenAt }));
-  if (firstRun) Object.assign(P, { pinned: [], dock: [], favorites: [], want: [], webwant: [], recent: [] });   /* a new account: no demo apps; the walkthrough fills the desk */
+  if (firstRun) Object.assign(P, { pinned: [], dock: [], favorites: [], want: [], webwant: [], recent: [], look: undefined, osTheme: undefined });   /* a new account: no demo apps; the walkthrough fills the desk */
   if (firstRun || qs.has('welcome')) startWizard();
   render();
   watchMsgs();
   watchReqs();
+  watchTheme(); showJoin();
   const go = !ui.wz && location.hash.match(/^#\/(?:app\/)?([a-z0-9-]+)$/);
   if (go) { history.replaceState(null, '', location.pathname + location.search + '#/'); openApp(BY[go[1]] ? go[1] : SYS[go[1]] ? 'sys:' + go[1] : null); }   /* back from a deep link lands on home, not off the site */
   else if (!ui.wz && !qs.has('noboot') && !sessionStorage.getItem('mgos-booted')) { sessionStorage.setItem('mgos-booted', '1'); boot(); }
